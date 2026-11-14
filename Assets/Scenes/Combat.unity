@@ -178,6 +178,8 @@ MonoBehaviour:
   player: {fileID: 763257308}
   muzzle: {fileID: 844504542}
   rangedWeapon: {fileID: 178404362}
+  bulletsDisplay: {fileID: 0}
+  warningDisplay: {fileID: 0}
   muzzleOffset: 0
   cooldown: 2
   fireRate: 1.5
@@ -2044,7 +2046,7 @@ Transform:
   m_GameObject: {fileID: 1243939403}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -4.86, z: 0}
+  m_LocalPosition: {x: 0, y: -10, z: 0}
   m_LocalScale: {x: 438.29, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2081,8 +2083,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   MeleeWeapon: {fileID: 2070576178}
   RangedWeapon: {fileID: 178404358}
-  Companion: {fileID: 1618566048}
   Player: {fileID: 763257304}
+  defaultPetPrefab: {fileID: 2222407619002118090, guid: ea844f98ecd5a61498b44bfcf09b1e7f, type: 3}
   EnemyPool:
   - {fileID: 148806587}
   - {fileID: 950538584}
@@ -2097,6 +2099,7 @@ MonoBehaviour:
   enemiesCalled: 0
   maxCoolDown: 10
   coolDown: 25
+  yOffsetEnemySpawn: 0
   swapWeapon: 0
   stopEnemies: 0
   cooldownReady: 0
