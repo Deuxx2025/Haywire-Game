@@ -7,14 +7,18 @@ public class PigPet : Pet
     public float moveSpeed = 6f;
 
     public LayerMask EnemyLayer;
+    [SerializeField] Collider2D killZone;
+    [SerializeField] Collider2D bodyCollider;
     private Rigidbody2D _rb;
     private Camera cam;
     public float dir;
     public float oppositeSide;
     public float spawnMargin = 2.1f;
+    private bool arrived;
     private float halfWidth;
     private float side;
     private float x;
+    private int damage = 9999;
 
     public override void Init(Transform playerTransform)
     {
@@ -48,7 +52,26 @@ public class PigPet : Pet
         else
         {
             _rb.linearVelocity = Vector2.zero;
+            Arrive();
         }
-        
+    }
+
+    void Arrive()
+    {
+        arrived = true;
+        killZone.enabled = false;
+        bodyCollider.includeLayers = EnemyLayer;
+    }
+
+    void OnTriggerEnter2D(Collider2D other)
+    {
+        if (arrived) return;
+
+
+        if (other.TryGetComponent(out Enemy enemy))
+        {
+            enemy.TakeDamage(damage);
+            print("collided");
+        }
     }
 }
