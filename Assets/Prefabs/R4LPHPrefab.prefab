@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: -4720745872315808518}
   - component: {fileID: -1808357716792202374}
   - component: {fileID: 2847459901732871121}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: R4LPHPrefab
   m_TagString: Enemy
   m_Icon: {fileID: 0}

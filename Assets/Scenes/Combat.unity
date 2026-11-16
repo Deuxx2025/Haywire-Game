@@ -2090,7 +2090,7 @@ MonoBehaviour:
   MeleeWeapon: {fileID: 2070576178}
   RangedWeapon: {fileID: 178404358}
   Player: {fileID: 763257304}
-  defaultPetPrefab: {fileID: 2222407619002118090, guid: 6c41e10469a45984f8965ee45205b2b4, type: 3}
+  defaultPetPrefab: {fileID: 2222407619002118090, guid: ea844f98ecd5a61498b44bfcf09b1e7f, type: 3}
   EnemyPool:
   - {fileID: 148806587}
   - {fileID: 950538584}

@@ -351,7 +351,7 @@ GameObject:
   - component: {fileID: 329127489}
   - component: {fileID: 329127488}
   - component: {fileID: 329127487}
-  m_Layer: 6
+  m_Layer: 10
   m_Name: Wall2
   m_TagString: Wall
   m_Icon: {fileID: 0}
@@ -374,7 +374,7 @@ BoxCollider2D:
     m_Bits: 0
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 128
   m_LayerOverridePriority: 0
   m_ForceSendLayers:
     serializedVersion: 2
@@ -1872,7 +1872,7 @@ GameObject:
   - component: {fileID: 1258592703}
   - component: {fileID: 1258592702}
   - component: {fileID: 1258592701}
-  m_Layer: 6
+  m_Layer: 10
   m_Name: Wall1
   m_TagString: Wall
   m_Icon: {fileID: 0}
@@ -1895,7 +1895,7 @@ BoxCollider2D:
     m_Bits: 0
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 128
   m_LayerOverridePriority: 0
   m_ForceSendLayers:
     serializedVersion: 2
