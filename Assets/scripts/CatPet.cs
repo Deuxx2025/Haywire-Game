@@ -9,6 +9,7 @@ public class CatPet : Pet
     [Header("Spawn")]
     public float spawnMargin = 2.1f;
 
+    public bool reachedPlayer;
     private Rigidbody2D _rb;
     private float direction;
 
@@ -38,12 +39,21 @@ public class CatPet : Pet
 
         float distanceX = goal.position.x - transform.position.x;
 
+        if (!reachedPlayer)
+        {
+            if (Mathf.Abs(player.position.x - transform.position.x) < arriveDistance)
+            {
+                reachedPlayer = true;
+            }
+        }
+
         if (Mathf.Abs(distanceX) > arriveDistance)
         {
             direction = Mathf.Sign(distanceX);
             _rb.linearVelocity = new Vector2(direction * moveSpeed, _rb.linearVelocity.y);
         }
-        else
+
+        if (reachedPlayer)
         {
             _rb.linearVelocity = Vector2.zero;
         }
