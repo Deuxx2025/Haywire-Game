@@ -61,6 +61,7 @@ public class PigPet : Pet
         arrived = true;
         killZone.enabled = false;
         bodyCollider.includeLayers = EnemyLayer;
+        _rb.bodyType = RigidbodyType2D.Static;
     }
 
     void OnTriggerEnter2D(Collider2D other)
