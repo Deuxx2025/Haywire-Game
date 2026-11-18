@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class CatPet : Pet
@@ -10,7 +11,13 @@ public class CatPet : Pet
     public float spawnMargin = 2.1f;
 
     public bool reachedPlayer;
+    [SerializeField] Transform healAura;
+    public MeowlMovement playerHeal;
+    public float healTimer;
+    public float healInterval;
+    public float healamount;
     private Rigidbody2D _rb;
+    private float healRadius = 4f;
     private float direction;
 
     public override void Init(Transform playerTransform)
@@ -24,6 +31,10 @@ public class CatPet : Pet
 
         transform.position = new Vector3(x, player.position.y, 0f);
         _rb.linearVelocity = Vector2.zero;
+
+        healAura.localScale = Vector3.one * healRadius * 2f;
+
+        playerHeal = player.GetComponent<MeowlMovement>();
     }
 
     void Awake()
@@ -56,6 +67,20 @@ public class CatPet : Pet
         if (reachedPlayer)
         {
             _rb.linearVelocity = Vector2.zero;
+        }
+
+        float dist = Vector2.Distance(transform.position, player.position);
+        bool inAura = dist <= healRadius;
+
+        healTimer -= Time.fixedDeltaTime;
+
+        healAura.gameObject.SetActive(inAura);
+
+        if (inAura && healTimer <= 0f)
+        {
+            print("healing");
+            playerHeal.Heal(healamount);
+            healTimer = healInterval;
         }
     }
 }

@@ -6,7 +6,8 @@ public class MeowlMovement : MonoBehaviour
     public Rigidbody2D rb;
 
     public float xInput;
-    public float hp = 3f;
+    public float hp;
+    public float maxHp;
     public Enemy Enemy;
 
     [Header("Speed")]
@@ -39,6 +40,7 @@ public class MeowlMovement : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
         currentMax = baseMaxSpeed;
+        hp = maxHp;
     }
 
     void Update()
@@ -145,5 +147,17 @@ public class MeowlMovement : MonoBehaviour
         {
             hp -= Enemy.damage;
         }
+    }
+
+    public void Heal(float amount)
+    {
+        
+        if (hp >= maxHp){
+            print("Healed the max amount, returning");
+            return;
+        }
+
+        print("healing:" + amount);
+        hp = Mathf.Min(hp + amount, maxHp);
     }
 }
