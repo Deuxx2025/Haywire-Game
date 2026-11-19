@@ -70,6 +70,11 @@ public class PlayerAttack : MonoBehaviour
             print("This has collided with the Enemy");
         }
 
+        if (collider.TryGetComponent(out Enemy enemy))
+        {
+            enemy.TakeDamage(damage);
+        }
+
         print("the player has attacked something");
     }
 }

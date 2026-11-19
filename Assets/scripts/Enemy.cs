@@ -79,23 +79,6 @@ public class Enemy : MonoBehaviour
             if (Bullet != null)
                 TakeDamage(Bullet.damage);
         }
-
-        if (collision.gameObject.CompareTag("Companion"))
-        {
-            if (Pet != null)
-                TakeDamage(Pet.damage);
-        }
-    }
-
-    void OnTriggerEnter2D(Collider2D collision)
-    {
-        if (isDead) return;
-
-        if (collision.gameObject.CompareTag("Weapon"))
-        {
-            if (MeleeAttack != null)
-                TakeDamage(MeleeAttack.damage);
-        }
     }
 
     public void TakeDamage(int amount)

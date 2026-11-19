@@ -702,6 +702,7 @@ MonoBehaviour:
   rb: {fileID: 0}
   xInput: 0
   hp: 10
+  maxHp: 10
   Enemy: {fileID: -4720745872315808518, guid: ab1d1cdabdfe7894b8e93cc27b22cd29, type: 3}
   minSpeed: 5
   baseMaxSpeed: 15
