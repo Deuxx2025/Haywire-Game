@@ -8,12 +8,7 @@ public class Enemy : MonoBehaviour
 
     [Header("References")]
     public Rigidbody2D _rb;
-    public Collider2D enemy;
-    public Collider2D wall;
-    public Collider2D otherWall;
     public Bullet Bullet;
-    public PlayerAttack MeleeAttack;
-    public Companion Pet;
 
     [Header("Stats")]
     public int maxHp = 1;
@@ -25,7 +20,6 @@ public class Enemy : MonoBehaviour
     void Awake()
     {
         _rb = GetComponent<Rigidbody2D>();
-        enemy = GetComponent<Collider2D>();
     }
 
     public void Initialize(EnemyData enemyData, Transform player)
@@ -79,6 +73,13 @@ public class Enemy : MonoBehaviour
             if (Bullet != null)
                 TakeDamage(Bullet.damage);
         }
+    }
+
+    public void powerScale(float multiplier)
+    {
+        maxHp = Mathf.RoundToInt(data.maxHp + multiplier - 1);
+        damage = Mathf.RoundToInt(data.damage + multiplier - 1);
+        hp = maxHp;
     }
 
     public void TakeDamage(int amount)

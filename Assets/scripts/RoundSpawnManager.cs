@@ -153,6 +153,7 @@ public class RoundSpawnManager : MonoBehaviour
         }
 
         enemy.Initialize(selectedData, player);
+        enemy.powerScale(currentRound);
         activeEnemies.Add(instance);
 
         Debug.Log($"Spawned {selectedData.enemyName} in Round {currentRound}.");
