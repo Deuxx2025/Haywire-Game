@@ -45,6 +45,8 @@ public class PigPet : Pet
     {
         if (player == null) return;
 
+        if (arrived) return;
+
         if ((oppositeSide - transform.position.x) * dir > 0)
         {
             _rb.linearVelocity = new Vector3(moveSpeed * -side, _rb.linearVelocity.y, 0);
@@ -56,12 +58,13 @@ public class PigPet : Pet
         }
     }
 
-    void Arrive()
+    private bool Arrive()
     {
         arrived = true;
         killZone.enabled = false;
         bodyCollider.includeLayers = EnemyLayer;
         _rb.bodyType = RigidbodyType2D.Static;
+        return true;
     }
 
     void OnTriggerEnter2D(Collider2D other)
