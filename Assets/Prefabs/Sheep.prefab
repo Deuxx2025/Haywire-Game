@@ -115,6 +115,7 @@ MonoBehaviour:
   moveSpeed: 6
   arriveDistance: 2.5
   spawnMargin: 2.1
+  bounceForce: 10
   bounceBox: {fileID: 2793798827589490395}
 --- !u!1 &7195108881671205032
 GameObject:
