@@ -1531,7 +1531,7 @@ MonoBehaviour:
   currentMax: 0
   boostsDone: 0
   boostTimer: 0
-  jumpForce: 5
+  jumpForce: 10
   feetPos: {fileID: 814243007}
   isGrounded: 0
   groundLayer:

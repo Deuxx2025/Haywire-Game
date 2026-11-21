@@ -5,8 +5,10 @@ public class SheepPet : Pet
     public float moveSpeed = 6f;
     public float arriveDistance = 2.5f;
     public float spawnMargin = 2.1f;
+    public float bounceForce = 5;
     public Collider2D bounceBox;
     private Rigidbody2D _rb;
+    private Rigidbody2D player_rb;
     private Transform target;
     private float direction = 1f;
 
@@ -23,6 +25,7 @@ public class SheepPet : Pet
         _rb.linearVelocity = Vector2.zero;
 
         target = player;
+        player_rb = player.GetComponent<Rigidbody2D>();
     }
 
     void Awake()
@@ -32,6 +35,12 @@ public class SheepPet : Pet
 
     void FixedUpdate()
     {
+
+        if (player_rb == null)
+        {
+            Debug.Log("No rb to the player");
+        }
+        
         float distanceX = target.position.x - transform.position.x;
 
 
@@ -49,6 +58,13 @@ public class SheepPet : Pet
     void OnCollisionEnter2D(Collision2D collision)
     {
         if (collision.otherCollider != bounceBox) return;
+
+        ContactPoint2D contact = collision.GetContact(0);
+        bool landedOnTop = contact.normal.y < -0.5f;
+
+        if (!landedOnTop) return;
+
+        player_rb.linearVelocity = new Vector2(player_rb.linearVelocity.x, bounceForce);
 
         Debug.Log($"mine: {collision.otherCollider.name}  other: {collision.collider.name}");
     }
