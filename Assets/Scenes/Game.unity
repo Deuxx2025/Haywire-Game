@@ -151,7 +151,7 @@ MonoBehaviour:
   MeleeWeapon: {fileID: 1099815417}
   RangedWeapon: {fileID: 397769866}
   Player: {fileID: 366307498}
-  defaultPetPrefab: {fileID: 2222407619002118090, guid: 484c804e729b351418c4fcba88907a96, type: 3}
+  defaultPetPrefab: {fileID: 2222407619002118090, guid: 2e50f34a0bfbb31418f781950f98524d, type: 3}
   EnemyPool:
   - {fileID: 0}
   - {fileID: 0}
@@ -1018,8 +1018,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 'Bullets:'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 67714628ede5d96458752dd7a1459203, type: 2}
+  m_sharedMaterial: {fileID: 4744968737599292550, guid: 67714628ede5d96458752dd7a1459203, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1169,8 +1169,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 0
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 67714628ede5d96458752dd7a1459203, type: 2}
+  m_sharedMaterial: {fileID: 4744968737599292550, guid: 67714628ede5d96458752dd7a1459203, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1311,8 +1311,8 @@ MonoBehaviour:
 
 '
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 67714628ede5d96458752dd7a1459203, type: 2}
+  m_sharedMaterial: {fileID: 4744968737599292550, guid: 67714628ede5d96458752dd7a1459203, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1462,8 +1462,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 0
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 67714628ede5d96458752dd7a1459203, type: 2}
+  m_sharedMaterial: {fileID: 4744968737599292550, guid: 67714628ede5d96458752dd7a1459203, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2632,8 +2632,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Press "R" to reload the gun
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 67714628ede5d96458752dd7a1459203, type: 2}
+  m_sharedMaterial: {fileID: 4744968737599292550, guid: 67714628ede5d96458752dd7a1459203, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
