@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class MeowlMovement : MonoBehaviour
 {
@@ -7,8 +8,10 @@ public class MeowlMovement : MonoBehaviour
 
     public float xInput;
     public float hp;
+    private float unitHP;
     public float maxHp;
     public Enemy Enemy;
+    public Image healthBar;
 
     [Header("Speed")]
     public float minSpeed = 5;
@@ -41,6 +44,7 @@ public class MeowlMovement : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         currentMax = baseMaxSpeed;
         hp = maxHp;
+        healthBar.fillAmount = maxHp;
     }
 
     void Update()
@@ -58,6 +62,9 @@ public class MeowlMovement : MonoBehaviour
             gameObject.SetActive(false);
             SceneManager.LoadScene("MainMenu");
         }
+
+        unitHP = hp/maxHp;
+        healthBar.fillAmount = unitHP;
     }
 
     void FixedUpdate()
