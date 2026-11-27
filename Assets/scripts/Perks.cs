@@ -1,17 +1,10 @@
-//using UnityEditor.AdaptivePerformance.Editor;
-//using UnityEngine;
-//
-//public class Perks : MonoBehaviour
-//{
-//public int damageAugment = 3;
-//public float healthAugment = 0.1f;
-//public void Adrenaline(int currentDamage)
-//{
-//currentDamage += damageAugment;
-//    }
-//
-//public void Meditation(float currentHealth)
-//{
-//currentHealth += healthAugment;
-//    }
-//}
+using UnityEngine;
+
+[CreateAssetMenu(menuName = "Perks/Perk")]
+public class Perks : ScriptableObject
+{
+    [SerializeField]public StatType stat;
+    public float add;
+    public float mult = 1f;
+    public float duration;
+}
