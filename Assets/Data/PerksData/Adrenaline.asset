@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 69749fc227052be49b67bfa2163cce02, type: 3}
   m_Name: Adrenaline
   m_EditorClassIdentifier: Assembly-CSharp::Perk
-  add: 0
+  stat: 0
+  add: 3
   mult: 1
-  duration: 0
+  duration: 15

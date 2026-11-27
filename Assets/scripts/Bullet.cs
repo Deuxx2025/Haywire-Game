@@ -3,7 +3,8 @@ using UnityEngine;
 public class Bullet : MonoBehaviour
 {
     public float speed = 5f; //speed of the bullet
-    public int damage = 5;
+    public int damage;
+    public int baseDamage = 5;
     public Rigidbody2D rb; //rigidBody of the bullet
     public Enemy Enemy;
 

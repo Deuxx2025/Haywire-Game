@@ -9,6 +9,7 @@ public class RangedAttack : MonoBehaviour
     public SpriteRenderer rangedWeapon;
     public TMP_Text bulletsDisplay;
     public TMP_Text warningDisplay;
+    private PlayerStats playerStats;
     public float muzzleOffset = 0.492f; //offset value to put the muzzle at the tip of the object
     public float cooldown = 2;  //cooldown for the next shot      
     public float fireRate = 2;
@@ -24,6 +25,7 @@ public class RangedAttack : MonoBehaviour
         bulletsLeft = maxBullets;
         cooldown = fireRate;
         rangedWeapon.color = Color.green;
+        playerStats = GetComponentInParent<PlayerStats>();
     }
 
     void Update()
@@ -90,12 +92,14 @@ public class RangedAttack : MonoBehaviour
     public void Shoot()
     {
         GameObject bullet = BulletPool.instance.GetPooledBullets(); //using the singleton to read how many objects there are
+        Bullet b = bullet.GetComponent<Bullet>();
 
         if (bullet != null)
         {
             bullet.transform.position = muzzle.transform.position;  //placing the bullet at the muzzle
             bullet.SetActive(true); //activating the object for the Bullet script to run
-            bullet.GetComponent<Bullet>().Fire(new Vector2(normal, 0)); //giving the direction to the Bullet script
+            b.damage = Mathf.RoundToInt(playerStats.Get(StatType.WeaponDamage, b.baseDamage));
+            b.Fire(new Vector2(normal, 0)); //giving the direction to the Bullet script
         }
     }
 

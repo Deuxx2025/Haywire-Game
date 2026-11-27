@@ -262,6 +262,8 @@ MonoBehaviour:
   stopEnemies: 0
   cooldownReady: 0
   screenPos: {x: 0, y: 0, z: 0}
+  playerStats: {fileID: 366307506}
+  adrenaline: {fileID: 11400000, guid: 11cc0069a67377945a7b08eb2cc7c833, type: 2}
 --- !u!4 &178340660
 Transform:
   m_ObjectHideFlags: 0
@@ -630,6 +632,7 @@ GameObject:
   - component: {fileID: 366307503}
   - component: {fileID: 366307504}
   - component: {fileID: 366307505}
+  - component: {fileID: 366307506}
   m_Layer: 9
   m_Name: Character
   m_TagString: Enemy
@@ -851,6 +854,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAnimation
   minAnimSpeed: 0.8
   maxAnimSpeed: 1.5
+--- !u!114 &366307506
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 366307498}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aebaf386a683293469380b14e80b1e53, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerStats
 --- !u!1 &397769866
 GameObject:
   m_ObjectHideFlags: 0
@@ -1924,7 +1939,7 @@ MonoBehaviour:
   countdownReady: 0
   normal: 0
   xOffset: 1.5
-  damage: 1
+  baseDamage: 1
   mousePos: {x: 0, y: 0}
   characterPos: {x: 0, y: 0}
   pointDirection: {x: 0, y: 0}

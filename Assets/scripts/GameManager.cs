@@ -14,6 +14,9 @@ public class GameManager : MonoBehaviour
     public bool swapWeapon, stopEnemies, cooldownReady;
     public Vector3 screenPos;
 
+    [SerializeField] PlayerStats playerStats;
+    [SerializeField] Perks adrenaline;
+
     private GameObject activePet;
     private Coroutine spawnRoutine;
 
@@ -64,6 +67,12 @@ public class GameManager : MonoBehaviour
                 activePet = Instantiate(prefab, Player.transform.position + Vector3.right * 3f, Quaternion.identity);
                 activePet.GetComponent<Pet>().Init(Player.transform);
             }
+        }
+
+        if (Input.GetKeyDown(KeyCode.Alpha4))
+        {
+            Modifier m = new Modifier { add = adrenaline.add, mult = adrenaline.mult};
+            playerStats.AddModifier(adrenaline.stat, m);
         }
     }
 

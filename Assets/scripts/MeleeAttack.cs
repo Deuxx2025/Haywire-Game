@@ -5,14 +5,21 @@ public class PlayerAttack : MonoBehaviour
 {
     private SpriteRenderer weaponRender;    //getting the visual of the game object
     private Collider2D weaponCollider;  //getting the collider of the game object
+    private PlayerStats playerStats;
     public Transform player;    //player location
     public float time;  //number to keep the object active for a while
     public bool countdownReady; //boolean to help with the time logic
     public float normal;    //force a normalize value for the trasform
     public float xOffset;
-    public int damage = 1;
+    public int baseDamage = 1;
+    private int dmg;
     public Vector2 mousePos, characterPos, pointDirection;  //Vector 2 for mouse, player and direction location
-    
+
+
+    void Awake()
+    {
+        playerStats = GetComponentInParent<PlayerStats>();
+    }
     void Start()
     {
         weaponRender = GetComponent<SpriteRenderer>();  //getting the components for the visual and the collider
@@ -72,7 +79,8 @@ public class PlayerAttack : MonoBehaviour
 
         if (collider.TryGetComponent(out Enemy enemy))
         {
-            enemy.TakeDamage(damage);
+            dmg = Mathf.RoundToInt(playerStats.Get(StatType.WeaponDamage, baseDamage));
+            enemy.TakeDamage(dmg);
         }
 
         print("the player has attacked something");

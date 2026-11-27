@@ -25,6 +25,18 @@ public class PlayerStats : MonoBehaviour
 
     public float Get(StatType type, float baseValue)
     {
-        return 0;
+        float totalAdd = 0f;
+        float totalMult = 1f;
+
+        if (mods.TryGetValue(type, out List<Modifier> list))
+        {
+            foreach (Modifier m in list)
+            {
+                totalAdd += m.add;
+                totalMult *= m.mult;
+            }
+        }
+
+        return (baseValue + totalAdd) * totalMult;
     }
 }
