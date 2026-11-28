@@ -11,11 +11,11 @@ public class GameManager : MonoBehaviour
     public float maxCoolDown;
     public float coolDown;
     public float yOffsetEnemySpawn;
-    public bool swapWeapon, stopEnemies, cooldownReady;
+    public bool swapWeapon, stopEnemies, cooldownReady, perkActive;
     public Vector3 screenPos;
 
     [SerializeField] PlayerStats playerStats;
-    [SerializeField] Perks adrenaline;
+    [SerializeField] Perks PerkA;
 
     private GameObject activePet;
     private Coroutine spawnRoutine;
@@ -71,9 +71,34 @@ public class GameManager : MonoBehaviour
 
         if (Input.GetKeyDown(KeyCode.Alpha4))
         {
-            Modifier m = new Modifier { add = adrenaline.add, mult = adrenaline.mult};
-            playerStats.AddModifier(adrenaline.stat, m);
+            ApplyPerk(PerkA);
         }
+    }
+
+    public void ApplyPerk(Perks perk)
+    {
+        if (perkActive) return;
+
+        perkActive = true;
+
+        Modifier m = new Modifier { add = PerkA.add, mult = PerkA.mult};
+        playerStats.AddModifier(PerkA.stat, m);
+
+        if (perk.duration > 0f)
+        {
+            StartCoroutine(RemoveAfter(perk, m));
+        }
+
+        Debug.Log("The player has received a boost of +" + PerkA.add + " damage");
+    }
+    
+
+    public IEnumerator RemoveAfter(Perks perk, Modifier m)
+    {
+        yield return new WaitForSeconds(perk.duration);
+        playerStats.RemoveModifier(perk.stat, m);
+        perkActive = false;
+        Debug.Log("The player returns back to normal");
     }
 
     public IEnumerator InstantiateEnemies(float seconds)

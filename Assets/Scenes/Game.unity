@@ -261,9 +261,10 @@ MonoBehaviour:
   swapWeapon: 0
   stopEnemies: 0
   cooldownReady: 0
+  perkActive: 0
   screenPos: {x: 0, y: 0, z: 0}
   playerStats: {fileID: 366307506}
-  adrenaline: {fileID: 11400000, guid: 11cc0069a67377945a7b08eb2cc7c833, type: 2}
+  PerkA: {fileID: 11400000, guid: 11cc0069a67377945a7b08eb2cc7c833, type: 2}
 --- !u!4 &178340660
 Transform:
   m_ObjectHideFlags: 0
