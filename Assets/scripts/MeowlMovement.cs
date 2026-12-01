@@ -12,6 +12,7 @@ public class MeowlMovement : MonoBehaviour
     public float hp;
     private float unitHP;
     public float maxHp;
+    public float baseGravity = 1f;
     public PlayerStats stats;
     public Enemy Enemy;
     public Image healthBar;
@@ -70,6 +71,9 @@ public class MeowlMovement : MonoBehaviour
             gameObject.SetActive(false);
             SceneManager.LoadScene("MainMenu");
         }
+
+        float lessDense = stats.Get(StatType.GravityScale, baseGravity);
+        rb.gravityScale = lessDense;
 
         regenBuffer += stats.Get(StatType.HealthRegen, 0f) * Time.deltaTime;
         if (regenBuffer > 1f)

@@ -265,7 +265,7 @@ MonoBehaviour:
   screenPos: {x: 0, y: 0, z: 0}
   playerStats: {fileID: 366307506}
   PerkA: {fileID: 11400000, guid: 11cc0069a67377945a7b08eb2cc7c833, type: 2}
-  PerkB: {fileID: 11400000, guid: df9a6cc7a9f35be43a970f8250f52c96, type: 2}
+  PerkB: {fileID: 11400000, guid: 52b34afdb129d494bb356ecd963cca6f, type: 2}
 --- !u!4 &178340660
 Transform:
   m_ObjectHideFlags: 0
@@ -799,6 +799,7 @@ MonoBehaviour:
   xInput: 0
   hp: 10
   maxHp: 10
+  baseGravity: 1
   stats: {fileID: 0}
   Enemy: {fileID: -4720745872315808518, guid: ab1d1cdabdfe7894b8e93cc27b22cd29, type: 3}
   healthBar: {fileID: 1063471984}

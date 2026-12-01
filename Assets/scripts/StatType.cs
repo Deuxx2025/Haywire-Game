@@ -1,5 +1,6 @@
 public enum StatType
     {
         WeaponDamage,
-        HealthRegen
+        HealthRegen,
+        GravityScale
     }
