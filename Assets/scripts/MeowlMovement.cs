@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.AI;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
@@ -6,10 +7,12 @@ public class MeowlMovement : MonoBehaviour
 {
     public Rigidbody2D rb;
 
+    private float regenBuffer;
     public float xInput;
     public float hp;
     private float unitHP;
     public float maxHp;
+    public PlayerStats stats;
     public Enemy Enemy;
     public Image healthBar;
 
@@ -39,6 +42,11 @@ public class MeowlMovement : MonoBehaviour
 
     public float damageCD;
 
+    void Awake()
+    {
+        stats = GetComponent<PlayerStats>();
+    }
+
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -61,6 +69,14 @@ public class MeowlMovement : MonoBehaviour
         {
             gameObject.SetActive(false);
             SceneManager.LoadScene("MainMenu");
+        }
+
+        regenBuffer += stats.Get(StatType.HealthRegen, 0f) * Time.deltaTime;
+        if (regenBuffer > 1f)
+        {
+            Heal(1);
+            regenBuffer -= 1f;
+            print("Perk Activated, heling");
         }
 
         unitHP = hp/maxHp;

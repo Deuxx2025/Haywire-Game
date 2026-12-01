@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Collections;
 using UnityEngine;
+using Unity.VisualScripting;
 
 public class GameManager : MonoBehaviour
 {
@@ -15,10 +16,24 @@ public class GameManager : MonoBehaviour
     public Vector3 screenPos;
 
     [SerializeField] PlayerStats playerStats;
-    [SerializeField] Perks PerkA;
+    [SerializeField] Perks PerkA, PerkB;
 
     private GameObject activePet;
     private Coroutine spawnRoutine;
+
+    void Start()
+    {
+        if (PerkA.duration == 0)
+        {
+            print("PerkA is passive");
+            ApplyPerk(PerkA);
+        }
+        else if (PerkB.duration == 0)
+        {
+            print("PerkB is passive");
+            ApplyPerk(PerkB);
+        }
+    }
 
     void Update()
     {
@@ -69,27 +84,31 @@ public class GameManager : MonoBehaviour
             }
         }
 
-        if (Input.GetKeyDown(KeyCode.Alpha4))
+        if (Input.GetKeyDown(KeyCode.Alpha4) && PerkA.duration != 0)
         {
             ApplyPerk(PerkA);
+        }
+
+        if (Input.GetKeyDown(KeyCode.Alpha5) && PerkB.duration != 0)
+        {
+            ApplyPerk(PerkB);
         }
     }
 
     public void ApplyPerk(Perks perk)
     {
         if (perkActive) return;
+        if (perk.duration != 0) perkActive = true;
 
-        perkActive = true;
-
-        Modifier m = new Modifier { add = PerkA.add, mult = PerkA.mult};
-        playerStats.AddModifier(PerkA.stat, m);
+        Modifier m = new Modifier { add = perk.add, mult = perk.mult };
+        playerStats.AddModifier(perk.stat, m);
 
         if (perk.duration > 0f)
         {
             StartCoroutine(RemoveAfter(perk, m));
         }
 
-        Debug.Log("The player has received a boost of +" + PerkA.add + " damage");
+        Debug.Log("The player has recieved a boost on: " + perk.stat + "and adds this amount: " + perk.add);
     }
     
 
