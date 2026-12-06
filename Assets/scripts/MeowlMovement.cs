@@ -86,7 +86,8 @@ public class MeowlMovement : MonoBehaviour
 
     void CheckGround()
     {
-        isGrounded = Physics2D.OverlapCircle(feetPos.position, 0.15f, groundLayer);
+        isGrounded = Physics2D.OverlapCircle(feetPos.position, 0.15f, groundLayer)
+                 && rb.linearVelocity.y <= 0.1f;
     }
 
     void HandleHorizontal()
