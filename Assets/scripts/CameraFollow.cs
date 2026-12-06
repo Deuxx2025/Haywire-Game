@@ -14,6 +14,15 @@ public class CameraFollow : MonoBehaviour
     void Start()
     {
         cam = GetComponent<Camera>();
+
+        if (target != null && mapBounds != null)
+        {
+            Vector3 start = new Vector3(
+                target.position.x + offset.x,
+                target.position.y + offset.y,
+                transform.position.z);
+            transform.position = ClampToBounds(start);
+        }
     }
 
     void LateUpdate()

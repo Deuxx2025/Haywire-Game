@@ -18,6 +18,7 @@ public class RangedAttack : MonoBehaviour
     public float yOffset = 0.282f;  //offset of the ranged weapon to be at the 'head' of the player
     public int bulletsLeft;
     public int maxBullets = 2;
+    public float range = 30f;
     public Vector2 mousePos, characterPos, pointDirection;  //Vector 2 for mouse, player and direction location
 
     void Awake()
@@ -88,18 +89,28 @@ public class RangedAttack : MonoBehaviour
         ReloadGun();
     }
 
-    //method to place the bullets on the muzzle
     public void Shoot()
     {
-        GameObject bullet = BulletPool.instance.GetPooledBullets(); //using the singleton to read how many objects there are
-        Bullet b = bullet.GetComponent<Bullet>();
+        Vector2 origin = new Vector2(player.position.x, player.position.y + yOffset);
+        Vector2 direction = new Vector2(normal, 0f);
 
-        if (bullet != null)
+        Debug.DrawRay(origin, direction * range, Color.red, 0.2f);
+
+        // RaycastAll returns hits sorted from nearest to farthest
+        RaycastHit2D[] hits = Physics2D.RaycastAll(origin, direction, range);
+
+        foreach (RaycastHit2D hit in hits)
         {
-            bullet.transform.position = muzzle.transform.position;  //placing the bullet at the muzzle
-            bullet.SetActive(true); //activating the object for the Bullet script to run
-            b.damage = Mathf.RoundToInt(playerStats.Get(StatType.WeaponDamage, b.baseDamage));
-            b.Fire(new Vector2(normal, 0)); //giving the direction to the Bullet script
+            // Walls block the shot
+            if (hit.collider.CompareTag("Wall"))
+                break;
+
+            Enemy enemy = hit.collider.GetComponentInParent<Enemy>();
+            if (enemy != null)
+            {
+                enemy.TakeDamage(enemy.hp);
+                break;
+            }
         }
     }
 
