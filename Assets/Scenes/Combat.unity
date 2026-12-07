@@ -245,6 +245,7 @@ MonoBehaviour:
   yOffset: 0.282
   bulletsLeft: 0
   maxBullets: 2
+  range: 30
   mousePos: {x: 0, y: 0}
   characterPos: {x: 0, y: 0}
   pointDirection: {x: 0, y: 0}
@@ -1353,6 +1354,7 @@ GameObject:
   - component: {fileID: 763257306}
   - component: {fileID: 763257305}
   - component: {fileID: 763257309}
+  - component: {fileID: 763257310}
   m_Layer: 9
   m_Name: Player
   m_TagString: Player
@@ -1518,6 +1520,8 @@ MonoBehaviour:
   xInput: 0
   hp: 100
   maxHp: 10
+  baseGravity: 1
+  stats: {fileID: 0}
   Enemy: {fileID: -4720745872315808518, guid: ab1d1cdabdfe7894b8e93cc27b22cd29, type: 3}
   minSpeed: 5
   baseMaxSpeed: 15
@@ -1538,6 +1542,18 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 64
   damageCD: 0
+--- !u!114 &763257310
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 763257304}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aebaf386a683293469380b14e80b1e53, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerStats
 --- !u!1 &814243006
 GameObject:
   m_ObjectHideFlags: 0
@@ -2338,7 +2354,11 @@ MonoBehaviour:
   swapWeapon: 0
   stopEnemies: 0
   cooldownReady: 0
+  perkActive: 0
   screenPos: {x: 0, y: 0, z: 0}
+  playerStats: {fileID: 763257310}
+  PerkA: {fileID: 11400000, guid: df9a6cc7a9f35be43a970f8250f52c96, type: 2}
+  PerkB: {fileID: 11400000, guid: df9a6cc7a9f35be43a970f8250f52c96, type: 2}
 --- !u!4 &1334965258
 Transform:
   m_ObjectHideFlags: 0
@@ -3379,7 +3399,7 @@ MonoBehaviour:
   countdownReady: 0
   normal: 0
   xOffset: 0
-  damage: 1
+  baseDamage: 1
   mousePos: {x: 0, y: 0}
   characterPos: {x: 0, y: 0}
   pointDirection: {x: 0, y: 0}

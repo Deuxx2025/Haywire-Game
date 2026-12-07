@@ -3,6 +3,8 @@ using UnityEngine;
 
 public class CatPet : Pet
 {
+    [SerializeField] private Animator animator;
+    
    [Header("Movement")]
     public float moveSpeed = 6f;
     public float arriveDistance;

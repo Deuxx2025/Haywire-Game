@@ -51,7 +51,7 @@ public class CowPet : Pet
         }
         else
         {
-            gameObject.SetActive(false);
+            Destroy(gameObject);
         }
     }
 

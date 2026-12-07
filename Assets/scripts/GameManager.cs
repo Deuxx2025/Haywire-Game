@@ -29,7 +29,8 @@ public class GameManager : MonoBehaviour
             print("PerkA is passive");
             ApplyPerk(PerkA);
         }
-        else if (PerkB.duration == 0)
+        
+        if (PerkB.duration == 0)
         {
             print("PerkB is passive");
             ApplyPerk(PerkB);
@@ -111,7 +112,7 @@ public class GameManager : MonoBehaviour
             StartCoroutine(RemoveAfter(perk, m));
         }
 
-        Debug.Log("The player has recieved a boost on: " + perk.stat + "and adds this amount: " + perk.add);
+        Debug.Log("The player has recieved a boost on: " + perk.stat + " and adds this amount: " + perk.add);
     }
     
 
