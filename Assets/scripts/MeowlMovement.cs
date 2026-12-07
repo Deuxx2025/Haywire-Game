@@ -15,7 +15,7 @@ public class MeowlMovement : MonoBehaviour
     public float baseGravity = 1f;
     public PlayerStats stats;
     public Enemy Enemy;
-    public Image healthBar;
+    //public Image healthBar;
 
     [Header("Speed")]
     public float minSpeed = 5;
@@ -53,7 +53,7 @@ public class MeowlMovement : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         currentMax = baseMaxSpeed;
         hp = maxHp;
-        healthBar.fillAmount = maxHp;
+        //healthBar.fillAmount = maxHp;
     }
 
     void Update()
@@ -84,7 +84,7 @@ public class MeowlMovement : MonoBehaviour
         }
 
         unitHP = hp/maxHp;
-        healthBar.fillAmount = unitHP;
+        //healthBar.fillAmount = unitHP;
     }
 
     void FixedUpdate()

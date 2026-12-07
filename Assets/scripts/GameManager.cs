@@ -8,6 +8,7 @@ public class GameManager : MonoBehaviour
     public GameObject MeleeWeapon, RangedWeapon, Player;
     public GameObject defaultPetPrefab;   // used when no pet was picked
     public List<GameObject> EnemyPool;
+    readonly List<Perks> activePerks = new List<Perks>();
     public int enemiesCalled;
     public float maxCoolDown;
     public float coolDown;
@@ -97,8 +98,10 @@ public class GameManager : MonoBehaviour
 
     public void ApplyPerk(Perks perk)
     {
-        if (perkActive) return;
-        if (perk.duration != 0) perkActive = true;
+        // if (perkActive) return;
+        // if (perk.duration != 0) perkActive = true;
+        if (activePerks.Contains(perk)) return;
+        activePerks.Add(perk);
 
         Modifier m = new Modifier { add = perk.add, mult = perk.mult };
         playerStats.AddModifier(perk.stat, m);
@@ -116,7 +119,8 @@ public class GameManager : MonoBehaviour
     {
         yield return new WaitForSeconds(perk.duration);
         playerStats.RemoveModifier(perk.stat, m);
-        perkActive = false;
+        activePerks.Remove(perk);
+        // perkActive = false;
         Debug.Log("The player returns back to normal");
     }
 
