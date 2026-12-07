@@ -4,7 +4,7 @@ using UnityEngine;
 public class CatPet : Pet
 {
     [SerializeField] private Animator animator;
-    
+
    [Header("Movement")]
     public float moveSpeed = 6f;
     public float arriveDistance;
@@ -59,6 +59,8 @@ public class CatPet : Pet
                 reachedPlayer = true;
             }
         }
+
+        animator.SetBool("reached", reachedPlayer);
 
         if (Mathf.Abs(distanceX) > arriveDistance)
         {

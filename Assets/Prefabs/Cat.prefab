@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 1627820604138881872}
   - component: {fileID: 557389097556271949}
   - component: {fileID: 5797341810355669277}
+  - component: {fileID: 8892932648979822214}
   m_Layer: 8
   m_Name: Cat
   m_TagString: Untagged
@@ -113,7 +114,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CatPet
   duration: 15
-  animator: {fileID: 0}
+  animator: {fileID: 3326796844354869398}
   moveSpeed: 6
   arriveDistance: 2
   spawnMargin: 2.1
@@ -123,6 +124,20 @@ MonoBehaviour:
   healTimer: 1
   healInterval: 1
   healamount: 1
+--- !u!114 &8892932648979822214
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2222407619002118090}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56afac9c3bc447948806c9b834267e63, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PetAnimation
+  animator: {fileID: 0}
+  spriteRenderer: {fileID: 0}
 --- !u!1 &3549188054093005997
 GameObject:
   m_ObjectHideFlags: 0
@@ -316,7 +331,7 @@ Animator:
   m_GameObject: {fileID: 7195108881671205032}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 3e33075d0c00b624fb283e619a211831, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
