@@ -7,10 +7,12 @@ public class PigPet : Pet
     public float moveSpeed = 6f;
 
     public LayerMask EnemyLayer;
+    [SerializeField] private Animator animator;
     [SerializeField] Collider2D killZone;
     [SerializeField] Collider2D bodyCollider;
     private Rigidbody2D _rb;
     private Camera cam;
+    private int result;
     public float dir;
     public float oppositeSide;
     public float spawnMargin = 2.1f;
@@ -34,6 +36,8 @@ public class PigPet : Pet
 
         transform.position = new Vector3(x, player.position.y, 0);
         _rb.linearVelocity = Vector2.zero;
+        
+        result = Random.value < 0.1f ? 0 : 1;
     }
 
     void Awake()
@@ -43,6 +47,9 @@ public class PigPet : Pet
 
     void FixedUpdate()
     {
+        animator.SetBool("reached", arrived);
+        animator.SetInteger("isVizeon", result);
+    
         if (player == null) return;
 
         if (arrived) return;
