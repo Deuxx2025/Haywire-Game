@@ -6,6 +6,7 @@ public class CowPet : Pet
     public float moveSpeed = 6f;
 
     public LayerMask EnemyLayer;
+    [SerializeField] private Animator animator;
     [SerializeField] Collider2D killZone;
     [SerializeField] Collider2D bodyCollider;
     private Rigidbody2D _rb;

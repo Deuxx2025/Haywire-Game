@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 1627820604138881872}
   - component: {fileID: 557389097556271949}
   - component: {fileID: 783199853776414481}
+  - component: {fileID: 7645973359949269833}
   m_Layer: 8
   m_Name: Cow
   m_TagString: Untagged
@@ -116,11 +117,26 @@ MonoBehaviour:
   EnemyLayer:
     serializedVersion: 2
     m_Bits: 128
+  animator: {fileID: 7457058313624284120}
   killZone: {fileID: 4045484371445084376}
   bodyCollider: {fileID: 557389097556271949}
   dir: 0
   oppositeSide: 0
   spawnMargin: 2.1
+--- !u!114 &7645973359949269833
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2222407619002118090}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56afac9c3bc447948806c9b834267e63, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PetAnimation
+  animator: {fileID: 0}
+  spriteRenderer: {fileID: 0}
 --- !u!1 &7195108881671205032
 GameObject:
   m_ObjectHideFlags: 0
@@ -132,6 +148,7 @@ GameObject:
   - component: {fileID: 5599640123954331432}
   - component: {fileID: 8678874516086858165}
   - component: {fileID: 4045484371445084376}
+  - component: {fileID: 7457058313624284120}
   m_Layer: 8
   m_Name: Visual
   m_TagString: Untagged
@@ -148,8 +165,8 @@ Transform:
   m_GameObject: {fileID: 7195108881671205032}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: 0, y: 1.49, z: 0}
+  m_LocalScale: {x: 7, y: 7, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1621945682400990079}
@@ -203,8 +220,8 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 3982249724695832056, guid: 5494953032ae74840a96574f9292a0ac, type: 3}
-  m_Color: {r: 0.63479805, g: 0, b: 1, a: 1}
+  m_Sprite: {fileID: -5391165190659727266, guid: 54d6901f85a9ebb44989307fce020474, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -250,3 +267,25 @@ CapsuleCollider2D:
   m_Offset: {x: 0.008141279, y: 0.9565064}
   m_Size: {x: 2.1025944, y: 2.1351593}
   m_Direction: 0
+--- !u!95 &7457058313624284120
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7195108881671205032}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: bfd8899534d502c40b39d776268ba77e, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
