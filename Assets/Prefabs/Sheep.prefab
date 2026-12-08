@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 1627820604138881872}
   - component: {fileID: 557389097556271949}
   - component: {fileID: 1369591932235300230}
+  - component: {fileID: -7759837123461777369}
   m_Layer: 8
   m_Name: Sheep
   m_TagString: Untagged
@@ -116,7 +117,22 @@ MonoBehaviour:
   arriveDistance: 2.5
   spawnMargin: 2.1
   bounceForce: 10
+  animator: {fileID: 7061986247655299046}
   bounceBox: {fileID: 2793798827589490395}
+--- !u!114 &-7759837123461777369
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2222407619002118090}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56afac9c3bc447948806c9b834267e63, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PetAnimation
+  animator: {fileID: 0}
+  spriteRenderer: {fileID: 0}
 --- !u!1 &7195108881671205032
 GameObject:
   m_ObjectHideFlags: 0
@@ -128,6 +144,7 @@ GameObject:
   - component: {fileID: 5599640123954331432}
   - component: {fileID: 8678874516086858165}
   - component: {fileID: 2793798827589490395}
+  - component: {fileID: 7061986247655299046}
   m_Layer: 8
   m_Name: Visual
   m_TagString: Untagged
@@ -144,8 +161,8 @@ Transform:
   m_GameObject: {fileID: 7195108881671205032}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: 0, y: 0.8, z: 0}
+  m_LocalScale: {x: 5, y: 5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1621945682400990079}
@@ -199,8 +216,8 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -6212364046878851043, guid: 5494953032ae74840a96574f9292a0ac, type: 3}
-  m_Color: {r: 1, g: 0, b: 0.65579176, a: 1}
+  m_Sprite: {fileID: 1003506894702332035, guid: 54d6901f85a9ebb44989307fce020474, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -243,15 +260,37 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.089007884, y: 1.163456}
+  m_Offset: {x: -0.027390212, y: 0.06414072}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0}
-    oldSize: {x: 2, y: 1.5}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 0.34, y: 0.32}
     newSize: {x: 0.16, y: 0.16}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1.3166487, y: 0.34002495}
+  m_Size: {x: 0.2819991, y: 0.09429552}
   m_EdgeRadius: 0
+--- !u!95 &7061986247655299046
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7195108881671205032}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: f2b7985e2b1fd8141ab4c1b8bf2fe9e1, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0

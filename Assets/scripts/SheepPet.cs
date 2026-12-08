@@ -6,11 +6,13 @@ public class SheepPet : Pet
     public float arriveDistance = 2.5f;
     public float spawnMargin = 2.1f;
     public float bounceForce = 5;
+    [SerializeField] private Animator animator;
     public Collider2D bounceBox;
     private Rigidbody2D _rb;
     private Rigidbody2D player_rb;
     private Transform target;
     private float direction = 1f;
+    private bool bouncyPlayer;
 
     public override void Init(Transform playerTransform)
     {
@@ -43,6 +45,9 @@ public class SheepPet : Pet
         
         float distanceX = target.position.x - transform.position.x;
 
+        animator.SetBool("isBouncing", bouncyPlayer);
+        print(bouncyPlayer);
+
 
         if (Mathf.Abs(distanceX) > arriveDistance)
         {
@@ -62,11 +67,24 @@ public class SheepPet : Pet
         ContactPoint2D contact = collision.GetContact(0);
         bool landedOnTop = contact.normal.y < -0.5f;
 
+        bouncyPlayer = true;
+        
         if (!landedOnTop) return;
 
         player_rb.linearVelocity = new Vector2(player_rb.linearVelocity.x, bounceForce);
 
         Debug.Log($"mine: {collision.otherCollider.name}  other: {collision.collider.name}");
+    }
+
+    void OnCollisionExit2D(Collision2D collision)
+    {
+
+        if (collision.otherCollider != bounceBox) return;
+
+        if (collision.collider.CompareTag("Player"))
+        {
+            bouncyPlayer = false;
+        }
     }
 
 }

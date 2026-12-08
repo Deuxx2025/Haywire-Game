@@ -114,6 +114,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PigPet
   duration: 15
   moveSpeed: 6
+  setWeight: 0.01
   EnemyLayer:
     serializedVersion: 2
     m_Bits: 128

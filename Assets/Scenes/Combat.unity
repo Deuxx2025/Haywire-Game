@@ -1535,7 +1535,7 @@ MonoBehaviour:
   currentMax: 0
   boostsDone: 0
   boostTimer: 0
-  jumpForce: 20
+  jumpForce: 10
   feetPos: {fileID: 814243007}
   isGrounded: 0
   groundLayer:
@@ -2335,7 +2335,7 @@ MonoBehaviour:
   MeleeWeapon: {fileID: 2070576178}
   RangedWeapon: {fileID: 178404358}
   Player: {fileID: 763257304}
-  defaultPetPrefab: {fileID: 2222407619002118090, guid: ea844f98ecd5a61498b44bfcf09b1e7f, type: 3}
+  defaultPetPrefab: {fileID: 2222407619002118090, guid: 2e50f34a0bfbb31418f781950f98524d, type: 3}
   EnemyPool:
   - {fileID: 148806587}
   - {fileID: 950538584}

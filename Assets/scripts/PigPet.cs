@@ -6,6 +6,9 @@ public class PigPet : Pet
     [Header("Movement")]
     public float moveSpeed = 6f;
 
+    [Header("The Vizeon Weight")]
+    [SerializeField] float setWeight;   //This number shouldn't exceed 1
+
     public LayerMask EnemyLayer;
     [SerializeField] private Animator animator;
     [SerializeField] Collider2D killZone;
@@ -37,7 +40,7 @@ public class PigPet : Pet
         transform.position = new Vector3(x, player.position.y, 0);
         _rb.linearVelocity = Vector2.zero;
         
-        result = Random.value < 0.1f ? 0 : 1;
+        result = Random.value < setWeight ? 0 : 1;
     }
 
     void Awake()
