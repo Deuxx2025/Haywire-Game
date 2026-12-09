@@ -6,6 +6,7 @@ using UnityEngine.UI;
 public class MeowlMovement : MonoBehaviour
 {
     public Rigidbody2D rb;
+    [SerializeField] Image healthBar;
 
     private float regenBuffer;
     public float xInput;
@@ -59,7 +60,6 @@ public class MeowlMovement : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         currentMax = baseMaxSpeed;
         hp = maxHp;
-        //healthBar.fillAmount = maxHp;
     }
 
     void Update()
@@ -90,7 +90,7 @@ public class MeowlMovement : MonoBehaviour
         }
 
         unitHP = hp/maxHp;
-        //healthBar.fillAmount = unitHP;
+        healthBar.fillAmount = unitHP;
     }
 
     void FixedUpdate()

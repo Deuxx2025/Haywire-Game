@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Collections;
 using UnityEngine;
 using Unity.VisualScripting;
+using UnityEngine.UI;
 
 public class GameManager : MonoBehaviour
 {
@@ -18,6 +19,14 @@ public class GameManager : MonoBehaviour
 
     [SerializeField] PlayerStats playerStats;
     [SerializeField] Perks PerkA, PerkB;
+    [SerializeField] Color disableColor;
+    [SerializeField] Color enableColor;
+    [SerializeField] Image meleeIcon;
+    [SerializeField] Image rangedIcon;
+    [SerializeField] Image petIcon;
+    [SerializeField] Image perkAIcon;
+    [SerializeField] Image perkBIcon;
+
 
     private GameObject activePet;
     private Coroutine spawnRoutine;
@@ -35,26 +44,44 @@ public class GameManager : MonoBehaviour
             print("PerkB is passive");
             ApplyPerk(PerkB);
         }
+
+        rangedIcon.color = disableColor;
     }
 
     void Update()
     {
         //toggle logic
-        if (Input.GetKeyDown(KeyCode.Tab))
-        {
-            swapWeapon = !swapWeapon;
-        }
+        // if (Input.GetKeyDown(KeyCode.Tab))
+        // {
+        //     swapWeapon = !swapWeapon;
+        // }
 
-        if (swapWeapon)
+        if (Input.GetKeyDown(KeyCode.Alpha1))
         {
-            RangedWeapon.SetActive(true);
-            MeleeWeapon.SetActive(false);
-        }
-        else
-        {
+            meleeIcon.color = enableColor;
+            rangedIcon.color = disableColor;
             RangedWeapon.SetActive(false);
             MeleeWeapon.SetActive(true);
         }
+
+        if (Input.GetKeyDown(KeyCode.Alpha2))
+        {
+            meleeIcon.color = disableColor;
+            rangedIcon.color = enableColor;
+            RangedWeapon.SetActive(true);
+            MeleeWeapon.SetActive(false);
+        }
+
+        // if (swapWeapon)
+        // {
+        //     RangedWeapon.SetActive(true);
+        //     MeleeWeapon.SetActive(false);
+        // }
+        // else
+        // {
+        //     RangedWeapon.SetActive(false);
+        //     MeleeWeapon.SetActive(true);
+        // }
 
         /*if (stopEnemies)
         {
@@ -83,16 +110,24 @@ public class GameManager : MonoBehaviour
             {
                 activePet = Instantiate(prefab, Player.transform.position + Vector3.right * 3f, Quaternion.identity);
                 activePet.GetComponent<Pet>().Init(Player.transform);
+                petIcon.color = disableColor;
             }
+        }
+
+        if (activePet.IsDestroyed())
+        {
+            petIcon.color = enableColor;
         }
 
         if (Input.GetKeyDown(KeyCode.Alpha4) && PerkA.duration != 0)
         {
+            perkAIcon.color = disableColor;
             ApplyPerk(PerkA);
         }
 
         if (Input.GetKeyDown(KeyCode.Alpha5) && PerkB.duration != 0)
         {
+            perkBIcon.color = disableColor;
             ApplyPerk(PerkB);
         }
     }
