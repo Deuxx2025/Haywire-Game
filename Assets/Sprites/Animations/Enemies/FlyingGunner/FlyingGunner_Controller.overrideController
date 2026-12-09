@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: FlyingGunner_Controller
+  m_Controller: {fileID: 9100000, guid: 6fe48bb72d7fc1842ba9bf8b0af587fd, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: 7ed359408e614ab44ac6bf19605c4d5d, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 47f236359af8db841855330a1264afa4, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 472589e464da0114da2861b7a9acedb2, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 47f236359af8db841855330a1264afa4, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: cc527d87dcce9f24eb719abd73e80a10, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 47f236359af8db841855330a1264afa4, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 1875d72403435bd4ba7da68e59c9e02d, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 21e518ee9caaeed49888927de855ebc7, type: 2}
