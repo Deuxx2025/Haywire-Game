@@ -23,8 +23,8 @@ TagManager:
   - Player
   - Wall
   - Bullet
-  - 
-  - 
+  - FlyingEnemy
+  - World
   - 
   - 
   - 
@@ -46,6 +46,21 @@ TagManager:
   m_SortingLayers:
   - name: Default
     uniqueID: 0
+    locked: 0
+  - name: Background
+    uniqueID: 548725793
+    locked: 0
+  - name: World
+    uniqueID: 218690529
+    locked: 0
+  - name: Characters
+    uniqueID: 2786994421
+    locked: 0
+  - name: Effects
+    uniqueID: 1991090161
+    locked: 0
+  - name: Overlay
+    uniqueID: 3144597379
     locked: 0
   m_RenderingLayers:
   - Default

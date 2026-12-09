@@ -177,7 +177,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 16
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -1163,7 +1163,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: attackdronfly6
+      name: attackdronefly6
       rect:
         serializedVersion: 2
         x: 190
@@ -1203,7 +1203,7 @@ TextureImporter:
       attackdronefly3: -1360573819756025394
       attackdronefly4: -5557010403634338699
       attackdronefly5: 3551148586647959576
-      attackdronfly6: -7452406817521087278
+      attackdronefly6: -7452406817521087278
       bomberwalk1: -8421458170528590454
       bomberwalk2: -1147401495359466748
       bomberwalk3: 8414478535512612329
@@ -1217,6 +1217,7 @@ TextureImporter:
       corebotwalk2: -8178165961756399743
       corebotwalk3: -3934682143293241471
       corebotwalk4: -4640851858021030223
+      e: -7452406817521087278
       flyinggunnerfly1: -4669921857946425314
       flyinggunnerfly2: -731756946235510198
       flyinggunnerfly3: 1621394836268213013
