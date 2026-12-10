@@ -24,9 +24,16 @@ public class Enemy : MonoBehaviour
     private bool isDead;
     private float escapeTimer;
 
+    // Contact damage
+    private Collider2D myCollider;
+    private Collider2D playerBody;
+    private MeowlMovement playerScript;
+    private float contactTimer;
+
     void Awake()
     {
         _rb = GetComponent<Rigidbody2D>();
+        myCollider = GetComponent<Collider2D>();
     }
 
     public void Initialize(EnemyData enemyData, Transform player)
@@ -38,6 +45,10 @@ public class Enemy : MonoBehaviour
         damage = data.damage;
         isDead = false;
         escapeTimer = data.escapeTime;
+        contactTimer = 0f;
+
+        playerScript = player.GetComponent<MeowlMovement>();
+        playerBody = FindBodyCollider(player);
 
         if (data.flies)
             _rb.gravityScale = 0f;
@@ -92,6 +103,18 @@ public class Enemy : MonoBehaviour
         gameObject.SetActive(true);
     }
 
+    // The player's body collider, not the melee weapon's trigger
+    static Collider2D FindBodyCollider(Transform root)
+    {
+        foreach (Collider2D c in root.GetComponentsInChildren<Collider2D>())
+        {
+            if (!c.isTrigger)
+                return c;
+        }
+
+        return null;
+    }
+
     void Update()
     {
         if (isDead) return;
@@ -108,6 +131,44 @@ public class Enemy : MonoBehaviour
             if (escapeTimer <= 0f)
                 Escape();
         }
+
+        if (isDead) return;
+
+        CheckPlayerContact();
+    }
+
+    // Contact is checked by overlapping the two colliders' bounds, so it works even when
+    // Enemy/Player collision is switched off in the Layer Collision Matrix.
+    void CheckPlayerContact()
+    {
+        if (data == null || myCollider == null || playerBody == null || playerScript == null)
+            return;
+
+        if (!playerScript.gameObject.activeInHierarchy)
+            return;
+
+        contactTimer -= Time.deltaTime;
+
+        if (!myCollider.bounds.Intersects(playerBody.bounds))
+            return;
+
+        // Trample: running at top speed through a trampleable enemy kills it and costs no HP
+        if (data.canBeTrampled && playerScript.IsAtMaxSpeed)
+        {
+            TakeDamage(hp);
+            return;
+        }
+
+        // Hits on the first touch, then once every contactDamageInterval seconds while still touching
+        if (contactTimer > 0f)
+            return;
+
+        playerScript.TakeDamage(damage);
+        contactTimer = data.contactDamageInterval;
+
+        // AttackDrone: crashes into the player and is destroyed
+        if (data.dieOnPlayerHit)
+            Die(false);
     }
 
     public void Die(bool awardPoints = true)
@@ -129,15 +190,6 @@ public class Enemy : MonoBehaviour
         isDead = true;
         Escaped?.Invoke(this);
         Destroy(gameObject);
-    }
-
-    void OnCollisionEnter2D(Collision2D collision)
-    {
-        if (isDead || data == null) return;
-
-        // AttackDrone: the player's own script applies the damage, the drone just goes away
-        if (data.dieOnPlayerHit && collision.gameObject.CompareTag("Player"))
-            Die(false);
     }
 
     public void powerScale(float multiplier)

@@ -36,6 +36,13 @@ public class MeowlMovement : MonoBehaviour
     public float boostAmount = 2f;
     public int maxBoosts = 1;
 
+    [Header("Slopes")]
+    public float slopeCheckDistance = 0.6f;   // how far below the feet to look for the ground
+    public float stickSpeed = 2f;             // push into the ground that keeps contact on slopes
+    private float jumpLockUntil;              // after a jump it'll stop sticking to the ground briefly
+    private Vector2 groundNormal = Vector2.up;
+    private readonly Collider2D[] groundHits = new Collider2D[4];
+
     [Header("Info/Debug")]
     public float velX;
     public float currentMax;
@@ -70,6 +77,7 @@ public class MeowlMovement : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.Space) && isGrounded)
         {
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
+            jumpLockUntil = Time.time + 0.2f;
         }
 
         if (hp <= 0)
@@ -107,7 +115,18 @@ public class MeowlMovement : MonoBehaviour
             }
 
             HandleHorizontal();
-            rb.linearVelocity = new Vector2(velX, rb.linearVelocity.y);
+            bool followGround = isGrounded && Time.time >= jumpLockUntil;
+
+            if (followGround)
+            {
+                // Move along the surface of the slope instead of straight sideways with a slight push into the ground so the player stays attached until the next jump
+                Vector2 tangent = new Vector2(groundNormal.y, -groundNormal.x);
+                rb.linearVelocity = tangent * velX - groundNormal * stickSpeed;
+            }
+            else
+            {
+                rb.linearVelocity = new Vector2(velX, rb.linearVelocity.y);
+            }
         }
         else
         {
@@ -119,8 +138,33 @@ public class MeowlMovement : MonoBehaviour
 
     void CheckGround()
     {
-        isGrounded = Physics2D.OverlapCircle(feetPos.position, 0.15f, groundLayer)
-                 && rb.linearVelocity.y <= 0.1f;
+        // checks if anything is touching the feet
+        ContactFilter2D filter = new ContactFilter2D();
+        filter.SetLayerMask(groundLayer);
+        filter.useTriggers = false;
+
+        int count = Physics2D.OverlapCircle(feetPos.position, 0.15f, filter, groundHits);
+
+        // the surface directly below, measured from just above the feet.
+        RaycastHit2D hit = Physics2D.Raycast(
+            (Vector2)feetPos.position + Vector2.up * 0.1f,
+            Vector2.down, slopeCheckDistance, groundLayer);
+
+        bool surfaceBelow = hit.collider != null && hit.fraction > 0f && hit.normal.y > 0.5f;
+
+        isGrounded = false;
+        for (int i = 0; i < count; i++)
+        {
+            // a one-way platform only counts when the player's standing on it
+            if (groundHits[i].usedByEffector && !(surfaceBelow && hit.collider == groundHits[i]))
+                continue;
+
+            isGrounded = true;
+            break;
+        }
+
+        // flat ground has a normal pointing straight up and a slope tilts it
+        groundNormal = (isGrounded && surfaceBelow) ? hit.normal : Vector2.up;
     }
 
     void HandleHorizontal()
@@ -186,7 +230,7 @@ public class MeowlMovement : MonoBehaviour
         if (enemy.data != null && enemy.data.canBeTrampled && IsAtMaxSpeed)
         {
             enemy.TakeDamage(enemy.hp);
-            rb.linearVelocity = new Vector2(velX, rb.linearVelocity.y);   // keep your momentum
+            rb.linearVelocity = new Vector2(velX, rb.linearVelocity.y);   // keep momentum
             return;
         }
 

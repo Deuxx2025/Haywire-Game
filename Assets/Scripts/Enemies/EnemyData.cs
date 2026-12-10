@@ -17,6 +17,8 @@ public class EnemyData : ScriptableObject
     public bool scalesWithRound = true;
     [Tooltip("Destroyed when it touches the player, no points given (AttackDrone).")]
     public bool dieOnPlayerHit;
+    [Tooltip("Seconds between hits while an enemy stays in contact with the player.")]
+    public float contactDamageInterval = 1f;
 
     [Header("Movement")]
     public SteeringAgent.Behavior movementBehavior =
