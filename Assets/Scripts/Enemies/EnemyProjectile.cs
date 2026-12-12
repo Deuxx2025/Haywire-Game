@@ -1,10 +1,12 @@
 using UnityEngine;
 
-// Put on the projectile prefab: Rigidbody2D + a Collider2D with "Is Trigger" ticked.
 [RequireComponent(typeof(Rigidbody2D))]
 public class EnemyProjectile : MonoBehaviour
 {
     public float lifetime = 5f;
+
+    [Tooltip("Layers that stop the projectile: the floor and walls. Don't include Platform.")]
+    public LayerMask blockingLayers;
 
     private int damage;
 
@@ -23,17 +25,26 @@ public class EnemyProjectile : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D other)
     {
-        // Ignore the player's melee trigger, other enemies and pets
+        Debug.Log($"Bullet touched {other.name} (layer {LayerMask.LayerToName(other.gameObject.layer)}, trigger {other.isTrigger})", other);
+        // Triggers never stop it (the player's melee weapon, pet kill zones...)
         if (other.isTrigger) return;
-        if (other.GetComponent<PlatformEffector2D>() != null) return;   // one-way platforms don't stop it
-        if (other.GetComponentInParent<Enemy>() != null) return;
-        if (other.GetComponentInParent<Pet>() != null) return;
 
+        // Hit the player: damage them and disappear
         MeowlMovement player = other.GetComponentInParent<MeowlMovement>();
         if (player != null)
+        {
             player.TakeDamage(damage);
+            Destroy(gameObject);
+            return;
+        }
 
-        // Hit the player or a wall/floor: either way the projectile is gone
-        Destroy(gameObject);
+        // One-way platforms let it through, even if they share a layer with the floor
+        if (other.usedByEffector) return;
+
+        // Hit the floor or a wall: disappear
+        if ((blockingLayers.value & (1 << other.gameObject.layer)) != 0)
+            Destroy(gameObject);
+
+        // Anything else (enemies, pets, decorations): fly straight through
     }
 }

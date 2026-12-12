@@ -174,9 +174,9 @@ TextureImporter:
       name: healthbar
       rect:
         serializedVersion: 2
-        x: 328
+        x: 330
         y: 834
-        width: 449
+        width: 448
         height: 96
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
@@ -219,9 +219,9 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 330
-        y: 760
+        y: 735
         width: 448
-        height: 64
+        height: 96
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -254,50 +254,6 @@ TextureImporter:
       bones: []
       spriteID: b2cb52d679eba2770800000000000000
       internalID: 8586885197115800619
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: enemiesleftbackground
-      rect:
-        serializedVersion: 2
-        x: 354
-        y: 702
-        width: 400
-        height: 32
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 4bcd3691f46e04170800000000000000
-      internalID: 8160775752198118580
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: enemieslefticon
-      rect:
-        serializedVersion: 2
-        x: 354
-        y: 653
-        width: 48
-        height: 39
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: d6a06f0b8a30d5760800000000000000
-      internalID: 7448113381798972013
       vertices: []
       indices: 
       edges: []
@@ -443,7 +399,7 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -465,7 +421,7 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -487,7 +443,7 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -496,6 +452,94 @@ TextureImporter:
       bones: []
       spriteID: ab0425f17868ef4459043d23ee68d4ee
       internalID: -1955989766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: perkiconpressed
+      rect:
+        serializedVersion: 2
+        x: 476
+        y: 660
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e37e0e02b9c9d8a4296bc29e03efbda2
+      internalID: -226628673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: peticonpressed
+      rect:
+        serializedVersion: 2
+        x: 508
+        y: 660
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b94dbd951b4ef6b4ab77685c8323d370
+      internalID: -25576828
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: meleeiconpressed
+      rect:
+        serializedVersion: 2
+        x: 476
+        y: 628
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cefdc8fe3c3d7654687ca7f4cccd7b20
+      internalID: -455394819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rangediconpressed
+      rect:
+        serializedVersion: 2
+        x: 508
+        y: 628
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b262ee2c8222197419fa150d7315533e
+      internalID: -1996723083
       vertices: []
       indices: 
       edges: []
@@ -523,11 +567,15 @@ TextureImporter:
       exitbutton: 8586885197115800619
       healthbar: 82707731993968007
       meleeicon: -1382506404
+      meleeiconpressed: -455394819
       optionsbutton: 1080825480604336155
       perkicon: 7843416716369364892
+      perkiconpressed: -226628673
       peticon: 1114808802
+      peticonpressed: -25576828
       points: -273060469431498887
       rangedicon: -1955989766
+      rangediconpressed: -1996723083
       shopbox: -4532114073746202998
       startbutton: -1557013538026691241
   mipmapLimitGroupName: 

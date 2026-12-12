@@ -55,7 +55,7 @@ public class EnemyExploder : MonoBehaviour
             {
                 if (!playerHit)
                 {
-                    playerScript.TakeDamage(enemy.damage);
+                    playerScript.TakeDamage(data.explosionDamage);
                     playerHit = true;
                 }
                 continue;
@@ -65,7 +65,7 @@ public class EnemyExploder : MonoBehaviour
             {
                 Enemy other = hit.GetComponentInParent<Enemy>();
                 if (other != null && other != enemy && enemiesHit.Add(other))
-                    other.TakeDamage(enemy.damage);
+                    other.TakeDamage(data.explosionDamage);
             }
         }
     }

@@ -26,8 +26,8 @@ TagManager:
   - FlyingEnemy
   - World
   - Platform
-  - 
-  - 
+  - PlayerWeapon
+  - EnemyProjectile
   - 
   - 
   - 

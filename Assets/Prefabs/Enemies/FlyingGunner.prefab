@@ -129,6 +129,7 @@ GameObject:
   - component: {fileID: 2112728489406804705}
   - component: {fileID: 7663820844381721431}
   - component: {fileID: 1802075785581661210}
+  - component: {fileID: -7305585092445675284}
   m_Layer: 12
   m_Name: FlyingGunner
   m_TagString: Enemy
@@ -167,7 +168,7 @@ Rigidbody2D:
   m_Mass: 1
   m_LinearDamping: 0
   m_AngularDamping: 0.05
-  m_GravityScale: 1
+  m_GravityScale: 0
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -238,7 +239,7 @@ MonoBehaviour:
   preferredDistance: 8
   distanceTolerance: 1
   flies: 1
-  hoverHeight: 0
+  hoverHeight: 2
   verticalGain: 2
   groundLayer:
     serializedVersion: 2
@@ -248,6 +249,12 @@ MonoBehaviour:
   obstacleCheckDistance: 0.6
   maxObstacleHeight: 2
   canJump: 1
+  walkableNormalY: 0.6
+  debugJumps: 0
+  platformJumpTrigger: 1.5
+  maxJumpHeight: 5
+  platformLookAhead: 1
+  jumpClearance: 0.4
   wanderNodes: []
   nodeReachDistance: 0.3
   wanderSpeedMultiplier: 0.5
@@ -296,3 +303,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyShooter
   firePoint: {fileID: 0}
+--- !u!114 &-7305585092445675284
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2958293348678545167}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 53e7f5d11bf24ac4cb4370325cca743d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyAnimation
+  spriteRenderer: {fileID: 0}
+  animator: {fileID: 0}

@@ -14,14 +14,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
   enemyName: Gunner
   prefab: {fileID: 8874413493924570871, guid: 8f90fa7308f9981478ef8ba31e0baafa, type: 3}
-  maxHp: 1
-  damage: 1
+  knockbackResistance: 0
+  maxHp: 8
+  damage: 5
   scalesWithRound: 1
   dieOnPlayerHit: 0
+  contactDamageInterval: 1
+  explosionDamage: 6
+  deathEffectPrefab: {fileID: 9107584873493893132, guid: ed9ea56c85bc9154c948c6f3707dcb8a, type: 3}
+  deathEffectScale: 1
   movementBehavior: 0
   speed: 10
   maxForce: 20
-  detectionRadius: 50
+  detectionRadius: 100
   canJump: 1
   hoverHeight: 0
   preferredDistance: 8
@@ -35,7 +40,7 @@ MonoBehaviour:
   lungeDuration: 0.8
   canBeTrampled: 0
   explodes: 0
-  shoots: 0
+  shoots: 1
   flies: 0
   projectilePrefab: {fileID: 3785862701378206343, guid: bc3bcf8ca79522545ae849364fa965bd, type: 3}
   projectileSpeed: 8
@@ -47,3 +52,5 @@ MonoBehaviour:
   explosionEffectPrefab: {fileID: 0}
   escapeTime: 0
   firstRound: 1
+  groupSize: 1
+  groupSpacing: 1.2

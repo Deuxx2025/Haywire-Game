@@ -127,6 +127,8 @@ GameObject:
   - component: {fileID: 2824288944199615283}
   - component: {fileID: 2977017147688035668}
   - component: {fileID: 159416565704628907}
+  - component: {fileID: 8820436126814469931}
+  - component: {fileID: -703351432562316521}
   m_Layer: 7
   m_Name: CoreBot
   m_TagString: Untagged
@@ -227,8 +229,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SteeringAgent
   target: {fileID: 0}
-  behavior: 0
-  detectionRadius: 600
+  behavior: 2
+  detectionRadius: 6
   maxSpeed: 5
   maxForce: 20
   slowingRadius: 3
@@ -246,10 +248,17 @@ MonoBehaviour:
   obstacleCheckDistance: 0.6
   maxObstacleHeight: 2
   canJump: 1
+  walkableNormalY: 0.6
+  debugJumps: 0
+  platformJumpTrigger: 1.5
+  maxJumpHeight: 5
+  platformLookAhead: 1
+  jumpClearance: 0.4
   wanderNodes: []
   nodeReachDistance: 0.3
   wanderSpeedMultiplier: 0.5
   pauseAtNode: 1
+  wanderGiveUpTime: 4
   maxPredictionTime: 1
 --- !u!114 &159416565704628907
 MonoBehaviour:
@@ -268,3 +277,31 @@ MonoBehaviour:
   maxHp: 1
   hp: 1
   damage: 1
+--- !u!114 &8820436126814469931
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6851036483430468051}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 53e7f5d11bf24ac4cb4370325cca743d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyAnimation
+  spriteRenderer: {fileID: 0}
+  animator: {fileID: 0}
+--- !u!114 &-703351432562316521
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6851036483430468051}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a43d90f0ce66b194f8c41e6fa1a1db42, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CoreBotBrain
+  currentStateName: 
+  offScreenMargin: 0.05

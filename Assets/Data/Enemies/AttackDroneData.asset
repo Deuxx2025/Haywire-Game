@@ -14,14 +14,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
   enemyName: Attack Drone
   prefab: {fileID: 691199924742332907, guid: 052561653ba71574b82d9ce726f5ff8d, type: 3}
-  maxHp: 1
+  knockbackResistance: 0
+  maxHp: 3
   damage: 1
   scalesWithRound: 1
   dieOnPlayerHit: 0
+  contactDamageInterval: 1
+  explosionDamage: 6
+  deathEffectPrefab: {fileID: 9107584873493893132, guid: ed9ea56c85bc9154c948c6f3707dcb8a, type: 3}
+  deathEffectScale: 0.5
   movementBehavior: 0
   speed: 10
   maxForce: 20
-  detectionRadius: 50
+  detectionRadius: 100
   canJump: 1
   hoverHeight: 0
   preferredDistance: 8
@@ -47,3 +52,5 @@ MonoBehaviour:
   explosionEffectPrefab: {fileID: 0}
   escapeTime: 0
   firstRound: 1
+  groupSize: 3
+  groupSpacing: 1.2

@@ -4,7 +4,8 @@ using UnityEngine;
 //   Gunner:        Shots Per Burst 1, a longer Windup Time (the charge)
 //   Flying Gunner: Shots Per Burst 3, Flies ticked, short Windup Time
 //
-// Approach -> Charge -> Fire -> Cooldown -> Approach ...
+// Approach -> (in range) Charge -> Fire -> Cooldown -> Charge again while in range, else Approach
+// It stands still while attacking. Attack Range in EnemyData is the shooting radius.
 // Needs EnemyShooter on the prefab and "Shoots" ticked in the EnemyData.
 public class ShooterBrain : EnemyBrain
 {
@@ -24,37 +25,48 @@ public class ShooterBrain : EnemyBrain
         ChangeState(new Approach(this));
     }
 
-    // Walk or fly toward the player, slowing down smoothly as it reaches its firing distance (Arrival)
+    // margin > 1 gives some leeway, so it doesn't flicker between standing and walking at the edge
+    public bool InRange(float margin = 1f)
+    {
+        return DistanceToPlayer() <= Data.attackRange * margin;
+    }
+
+    // Walk or fly toward the player until inside the shooting radius
     class Approach : EnemyState
     {
-        public Approach(EnemyBrain b) : base(b) { }
+        private readonly ShooterBrain owner;
+
+        public Approach(ShooterBrain b) : base(b) { owner = b; }
 
         public override void Enter()
         {
-            brain.Agent.behavior = SteeringAgent.Behavior.ArriveAtRange;
+            brain.Agent.behavior = SteeringAgent.Behavior.Seek;
         }
 
         public override void Tick()
         {
-            if (brain.DistanceToPlayer() <= brain.Data.attackRange)
-                brain.ChangeState(new Charge(brain));
+            if (owner.InRange())
+                brain.ChangeState(new Charge(owner));
         }
     }
 
-    // Flash yellow while the shot charges
+    // Stand still and flash while the shot charges
     class Charge : EnemyState
     {
-        public Charge(EnemyBrain b) : base(b) { }
+        private readonly ShooterBrain owner;
+
+        public Charge(ShooterBrain b) : base(b) { owner = b; }
 
         public override void Enter()
         {
+            brain.Agent.behavior = SteeringAgent.Behavior.Idle;
             brain.SetBool("isCharging", true);
         }
 
         public override void Tick()
         {
             if (brain.TimeInState >= brain.Data.windupTime)
-                brain.ChangeState(new Fire(brain));
+                brain.ChangeState(new Fire(owner));
         }
 
         public override void Exit()
@@ -66,12 +78,14 @@ public class ShooterBrain : EnemyBrain
     // Fire Shots Per Burst projectiles, one every Shot Interval seconds
     class Fire : EnemyState
     {
+        private readonly ShooterBrain owner;
         private int fired;
 
-        public Fire(EnemyBrain b) : base(b) { }
+        public Fire(ShooterBrain b) : base(b) { owner = b; }
 
         public override void Enter()
         {
+            brain.Agent.behavior = SteeringAgent.Behavior.Idle;
             fired = 0;
         }
 
@@ -79,28 +93,39 @@ public class ShooterBrain : EnemyBrain
         {
             if (fired >= brain.Data.shotsPerBurst)
             {
-                brain.ChangeState(new Cooldown(brain));
+                brain.ChangeState(new Cooldown(owner));
                 return;
             }
 
             if (brain.TimeInState >= fired * brain.Data.shotInterval)
             {
                 brain.Trigger("Attack");
-                ((ShooterBrain)brain).Shooter.Fire();
+                owner.Shooter.Fire();
                 fired++;
             }
         }
     }
 
-    // Recharge before the next burst
+    // Recharge, then shoot again if the player is still in range, otherwise go after them
     class Cooldown : EnemyState
     {
-        public Cooldown(EnemyBrain b) : base(b) { }
+        private readonly ShooterBrain owner;
+
+        public Cooldown(ShooterBrain b) : base(b) { owner = b; }
+
+        public override void Enter()
+        {
+            brain.Agent.behavior = SteeringAgent.Behavior.Idle;
+        }
 
         public override void Tick()
         {
-            if (brain.TimeInState >= brain.Data.attackCooldown)
-                brain.ChangeState(new Approach(brain));
+            if (brain.TimeInState < brain.Data.attackCooldown) return;
+
+            if (owner.InRange(1.15f))
+                brain.ChangeState(new Charge(owner));
+            else
+                brain.ChangeState(new Approach(owner));
         }
     }
 }

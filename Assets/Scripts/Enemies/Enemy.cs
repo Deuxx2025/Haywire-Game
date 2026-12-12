@@ -10,8 +10,8 @@ public class Enemy : MonoBehaviour
     public Rigidbody2D _rb;
 
     [Header("Stats")]
-    public int maxHp = 1;
-    public int hp = 1;
+    public float maxHp = 1;
+    public float hp = 1;
     public int damage = 1;
 
     // Fired just before the enemy is destroyed (EnemyExploder listens to this).
@@ -23,6 +23,7 @@ public class Enemy : MonoBehaviour
 
     private bool isDead;
     private float escapeTimer;
+    const float ContactTolerance = 0.05f;
 
     // Contact damage
     private Collider2D myCollider;
@@ -30,10 +31,16 @@ public class Enemy : MonoBehaviour
     private MeowlMovement playerScript;
     private float contactTimer;
 
+    // Centre of the body, not the pivot
+    Vector3 BodyCentre()
+    {
+        return myCollider != null ? myCollider.bounds.center : transform.position;
+    }
+
     void Awake()
     {
         _rb = GetComponent<Rigidbody2D>();
-        myCollider = GetComponent<Collider2D>();
+        myCollider = FindBodyCollider(transform);
     }
 
     public void Initialize(EnemyData enemyData, Transform player)
@@ -103,16 +110,17 @@ public class Enemy : MonoBehaviour
         gameObject.SetActive(true);
     }
 
-    // The player's body collider, not the melee weapon's trigger
     static Collider2D FindBodyCollider(Transform root)
     {
+        Collider2D fallback = null;
+
         foreach (Collider2D c in root.GetComponentsInChildren<Collider2D>())
         {
-            if (!c.isTrigger)
-                return c;
+            if (!c.isTrigger) return c;
+            if (fallback == null) fallback = c;
         }
 
-        return null;
+        return fallback;
     }
 
     void Update()
@@ -149,11 +157,13 @@ public class Enemy : MonoBehaviour
 
         contactTimer -= Time.deltaTime;
 
-        if (!myCollider.bounds.Intersects(playerBody.bounds))
+        // Real distance between the two shapes. Works whether or not they physically collide.
+        ColliderDistance2D gap = myCollider.Distance(playerBody);
+        if (!gap.isValid || gap.distance > ContactTolerance)
             return;
 
-        // Trample: running at top speed through a trampleable enemy kills it and costs no HP
-        if (data.canBeTrampled && playerScript.IsAtMaxSpeed)
+        // Trample: running fast enough kills a trampleable enemy and costs no HP
+        if (data.canBeTrampled && playerScript.CanTrample)
         {
             TakeDamage(hp);
             return;
@@ -174,20 +184,35 @@ public class Enemy : MonoBehaviour
     public void Die(bool awardPoints = true)
     {
         if (isDead) return;
-        isDead = true;
+        if (awardPoints && HitFeedback.Instance != null)
+            HitFeedback.Instance.EnemyKilled(BodyCentre());
 
         if (awardPoints && DataManager.Instance != null)
             DataManager.Instance.points++;
 
+        SpawnDeathEffect();
         Died?.Invoke(this);
 
         // Destroyed instead of disabled so finished enemies don't pile up in the scene
         Destroy(gameObject);
     }
 
-    void Escape()
+    void SpawnDeathEffect()
     {
+        if (data == null || data.deathEffectPrefab == null) return;
+
+        // Centre of the body, not the pivot (which is often at the feet)
+        Vector3 position = myCollider != null ? myCollider.bounds.center : transform.position;
+
+        GameObject fx = Instantiate(data.deathEffectPrefab, position, Quaternion.identity);
+        fx.transform.localScale *= data.deathEffectScale;
+    }
+
+    public void Escape()
+    {
+        if (isDead) return;
         isDead = true;
+
         Escaped?.Invoke(this);
         Destroy(gameObject);
     }
@@ -201,13 +226,49 @@ public class Enemy : MonoBehaviour
         hp = maxHp;
     }
 
-    public void TakeDamage(int amount)
+    public void TakeDamage(float amount)
     {
         if (isDead) return;
 
         hp -= amount;
 
         if (hp <= 0)
-            Die();
+        {
+            Die();          // the kill effect plays instead of the hit effect
+            return;
+        }
+
+        if (HitFeedback.Instance != null)
+            HitFeedback.Instance.EnemyHit(BodyCentre());
+    }
+
+    public void ApplyKnockback(Vector2 direction, float force, float stunTime)
+    {
+        if (isDead || _rb == null || force <= 0f) return;
+
+        float resistance = data != null ? data.knockbackResistance : 0f;
+        float strength = force * (1f - Mathf.Clamp01(resistance));
+        if (strength <= 0f) return;
+
+        Vector2 push = direction.normalized;
+
+        // Walkers get a small hop so they don't just grind along the floor
+        if (data == null || !data.flies)
+            push = (push + Vector2.up * 0.3f).normalized;
+
+        _rb.linearVelocity = Vector2.zero;
+        _rb.AddForce(push * strength * _rb.mass, ForceMode2D.Impulse);
+
+        SteeringAgent agent = GetComponent<SteeringAgent>();
+        if (agent != null) agent.Stun(stunTime);
+    }
+
+    public void AddBonus(int bonusHp, int bonusDamage)
+    {
+        if (data == null || !data.scalesWithRound) return;
+
+        maxHp += bonusHp;
+        hp += bonusHp;
+        damage += bonusDamage;
     }
 }

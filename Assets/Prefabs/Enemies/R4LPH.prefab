@@ -241,12 +241,14 @@ MonoBehaviour:
   verticalGain: 2
   groundLayer:
     serializedVersion: 2
-    m_Bits: 64
-  jumpForce: 12
+    m_Bits: 17472
+  jumpForce: 8
   jumpCooldown: 0.4
   obstacleCheckDistance: 0.6
   maxObstacleHeight: 2
   canJump: 1
+  walkableNormalY: 0.6
+  debugJumps: 0
   wanderNodes: []
   nodeReachDistance: 0.3
   wanderSpeedMultiplier: 0.5

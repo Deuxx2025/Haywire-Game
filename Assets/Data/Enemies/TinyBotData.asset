@@ -17,11 +17,14 @@ MonoBehaviour:
   maxHp: 1
   damage: 1
   scalesWithRound: 1
-  dieOnPlayerHit: 0
+  dieOnPlayerHit: 1
+  contactDamageInterval: 1
   movementBehavior: 0
+  deathEffectPrefab: {fileID: 9107584873493893132, guid: ed9ea56c85bc9154c948c6f3707dcb8a, type: 3}
+  deathEffectScale: 1
   speed: 10
   maxForce: 20
-  detectionRadius: 50
+  detectionRadius: 100
   canJump: 1
   hoverHeight: 0
   preferredDistance: 8

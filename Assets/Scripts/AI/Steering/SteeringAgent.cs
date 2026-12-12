@@ -4,7 +4,7 @@ using UnityEngine;
 public class SteeringAgent : MonoBehaviour
 {
     // New behaviours are added at the END so existing assets keep their values
-    public enum Behavior { Seek, Arrive, Wander, Flee, Evade, Pursue, KeepDistance, WanderEvade, Idle, ArriveAtRange }
+    public enum Behavior { Seek, Arrive, Wander, Flee, Evade, Pursue, KeepDistance, WanderEvade, Idle, ArriveAtRange, Strafe, MoveDirection }
 
     [Header("Setup")]
     public Transform target;
@@ -18,6 +18,7 @@ public class SteeringAgent : MonoBehaviour
     public float maxForce = 20f; //how sharply the enemy can change direction
     public float slowingRadius = 3f; //Arrive and ArriveAtRange
     public float stopDistance = 0.1f; //Arrive only
+    public float moveDirection = 1f;
 
     [Header("Keep Distance / Arrive At Range (Gunner, Flying Gunner)")]
     public float preferredDistance = 8f;
@@ -35,15 +36,34 @@ public class SteeringAgent : MonoBehaviour
     public float obstacleCheckDistance = 0.6f;
     public float maxObstacleHeight = 2f; // Maximum Height
     public bool canJump = true;
+    [Tooltip("Surfaces flatter than this (a ground normal's Y) are walked up, not jumped over. 0.6 is about 53 degrees.")]
+    public float walkableNormalY = 0.6f;
+    [Tooltip("Logs what each jump was for, to find out why an enemy jumps.")]
+    public bool debugJumps;
+
+    [Header("Platform jumping")]
+    public float platformJumpTrigger = 1.5f;
+    [Tooltip("Highest platform it will try to reach.")]
+    public float maxJumpHeight = 5f;
+    [Tooltip("Looks for platforms this far ahead, so it can jump while running.")]
+    public float platformLookAhead = 1f;
+    [Tooltip("Extra height so its feet clear the platform edge.")]
+    public float jumpClearance = 0.4f;
+
+    readonly RaycastHit2D[] rayHits = new RaycastHit2D[8];
 
     Collider2D col;
     float nextJumpTime;
+    Collider2D lastObstacle;
+    readonly RaycastHit2D[] castHits = new RaycastHit2D[8];
 
     [Header("Wander (waypoints)")]
     public Transform[] wanderNodes;             // optional. If empty, it wanders to random points on screen
     public float nodeReachDistance = 0.3f;
     public float wanderSpeedMultiplier = 0.5f;
     public float pauseAtNode = 1f;
+    public float wanderGiveUpTime = 4f;
+    float wanderGiveUpAt;
 
     [Header("Evade/Pursue")]
     public float maxPredictionTime = 1f; // How far to predict
@@ -52,6 +72,10 @@ public class SteeringAgent : MonoBehaviour
     float pauseUntil;
     float wanderTargetX;
     bool hasWanderTarget;
+
+    float stunnedUntil;
+
+    public bool IsStunned => Time.time < stunnedUntil;
 
     Rigidbody2D rb;
     Rigidbody2D targetRb;
@@ -70,6 +94,8 @@ public class SteeringAgent : MonoBehaviour
 
     void FixedUpdate()
     {
+        if (IsStunned) return;
+
         bool playerDetected = target != null &&
             Vector2.Distance(transform.position, target.position) <= detectionRadius;
 
@@ -83,10 +109,16 @@ public class SteeringAgent : MonoBehaviour
 
             case Behavior.Seek:
                 steering = playerDetected ? Seek() : Brake();
+
+                if (canJump && playerDetected)
+                    TryPlatformJump();
                 break;
 
             case Behavior.Arrive:
                 steering = playerDetected ? Arrive() : Brake();
+
+                if (canJump && playerDetected)
+                    TryPlatformJump();
                 break;
 
             case Behavior.Flee:
@@ -105,6 +137,9 @@ public class SteeringAgent : MonoBehaviour
 
                 if (canJump && Mathf.Abs(steering) > 0.1f)
                     TryJump(Mathf.Sign(steering));
+
+                if (canJump && playerDetected)
+                    TryPlatformJump();
                 break;
 
             case Behavior.KeepDistance:
@@ -130,6 +165,14 @@ public class SteeringAgent : MonoBehaviour
                     TryJump(Mathf.Sign(steering));
                 break;
 
+            case Behavior.MoveDirection:
+                // Runs one way at full speed, no matter where the player is (Core Bot fleeing)
+                steering = MoveInDirection();
+
+                if (canJump)
+                    TryJump(moveDirection);
+                break;
+
             case Behavior.Idle:
                 steering = Brake();     // stand still (used by the state machines)
                 break;
@@ -144,11 +187,54 @@ public class SteeringAgent : MonoBehaviour
         rb.AddForce(new Vector2(steering, steeringY));
     }
 
+    ContactFilter2D GroundFilter()
+    {
+        ContactFilter2D filter = new ContactFilter2D();
+        filter.SetLayerMask(groundLayer);
+        filter.useTriggers = false;
+        return filter;
+    }
+
+    // Standing on something? Never counts the enemy's own collider.
     bool IsGrounded()
     {
-        RaycastHit2D hit = Physics2D.BoxCast(
-            col.bounds.center, col.bounds.size, 0f, Vector2.down, 0.1f, groundLayer);
-        return hit.collider != null;
+        int count = Physics2D.BoxCast(
+            col.bounds.center, col.bounds.size, 0f, Vector2.down,
+            GroundFilter(), castHits, 0.1f);
+
+        for (int i = 0; i < count; i++)
+        {
+            if (castHits[i].collider.attachedRigidbody != rb)
+                return true;
+        }
+
+        return false;
+    }
+
+    // Finds something an enemy would have to JUMP over. Ignores:
+    //  - its own colliders,
+    //  - one-way platforms (it passes through their sides),
+    //  - gentle slopes (it walks up them).
+    bool HitsSolid(Vector2 origin, Vector2 size, Vector2 direction, out RaycastHit2D solid)
+    {
+        int count = Physics2D.BoxCast(
+            origin, size, 0f, direction,
+            GroundFilter(), castHits, obstacleCheckDistance);
+
+        for (int i = 0; i < count; i++)
+        {
+            Collider2D other = castHits[i].collider;
+
+            if (other.attachedRigidbody == rb) continue;                  // our own collider
+            if (other.usedByEffector) continue;                           // one-way platform
+            if (castHits[i].normal.y >= walkableNormalY) continue;        // walkable slope
+
+            solid = castHits[i];
+            return true;
+        }
+
+        solid = default;
+        return false;
     }
 
     // If there's a jumpable obstacle directly ahead
@@ -159,15 +245,16 @@ public class SteeringAgent : MonoBehaviour
         Vector2 origin = new Vector2(b.center.x, b.min.y + 0.1f + size.y * 0.5f);
         Vector2 direction = new Vector2(dir, 0f);
 
-        bool blocked = Physics2D.BoxCast(origin, size, 0f, direction,
-            obstacleCheckDistance, groundLayer).collider != null;
-        if (!blocked) return false;
+        if (!HitsSolid(origin, size, direction, out RaycastHit2D hit))
+            return false;
 
+        // Too tall to jump over?
         Vector2 raised = origin + Vector2.up * maxObstacleHeight;
-        bool tooTall = Physics2D.BoxCast(raised, size, 0f, direction,
-            obstacleCheckDistance, groundLayer).collider != null;
+        if (HitsSolid(raised, size, direction, out _))
+            return false;
 
-        return !tooTall;
+        lastObstacle = hit.collider;
+        return true;
     }
 
     void TryJump(float dir)
@@ -176,6 +263,13 @@ public class SteeringAgent : MonoBehaviour
 
         if (ObstacleAhead(dir))
         {
+            if (debugJumps && lastObstacle != null)
+            {
+                Debug.Log(
+                    $"{name} jumped because of '{lastObstacle.name}' (layer {LayerMask.LayerToName(lastObstacle.gameObject.layer)})",
+                    lastObstacle);
+            }
+
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
             nextJumpTime = Time.time + jumpCooldown;
         }
@@ -312,11 +406,13 @@ public class SteeringAgent : MonoBehaviour
                 cam.transform.position.x - halfW,
                 cam.transform.position.x + halfW);
             hasWanderTarget = true;
+            wanderGiveUpAt = Time.time + wanderGiveUpTime;
         }
 
         float offset = wanderTargetX - transform.position.x;
 
-        if (Mathf.Abs(offset) <= nodeReachDistance)
+        // Reached it, or it's out of reach (behind a wall, up on a platform): pause, then pick another
+        if (Mathf.Abs(offset) <= nodeReachDistance || Time.time >= wanderGiveUpAt)
         {
             hasWanderTarget = false;
             pauseUntil = Time.time + pauseAtNode;
@@ -386,5 +482,78 @@ public class SteeringAgent : MonoBehaviour
         targetRb = target != null
             ? target.GetComponent<Rigidbody2D>()
             : null;
+    }
+
+    void TryPlatformJump()
+    {
+        if (target == null || Time.time < nextJumpTime || !IsGrounded()) return;
+
+        float feetY = col.bounds.min.y;
+
+        // Only bother if the target is clearly above us
+        if (target.position.y - feetY < platformJumpTrigger) return;
+
+        float dir = Mathf.Sign(target.position.x - transform.position.x);
+
+        // Look for a platform right above us, then a bit ahead in the direction we're heading
+        if (FindPlatformAbove(transform.position.x, feetY, out float surfaceY) ||
+            FindPlatformAbove(transform.position.x + dir * platformLookAhead, feetY, out surfaceY))
+        {
+            // Exactly enough upward speed to reach the platform: v = sqrt(2 * g * h)
+            float height = surfaceY - feetY + jumpClearance;
+            float gravity = Mathf.Abs(Physics2D.gravity.y) * rb.gravityScale;
+            float jumpSpeed = Mathf.Sqrt(2f * gravity * height);
+
+            rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpSpeed);
+            nextJumpTime = Time.time + jumpCooldown;
+
+            if (debugJumps)
+                Debug.Log($"{name} jumped up to a platform at y={surfaceY:F1}", this);
+        }
+    }
+
+    // Looks straight down from just above the target's height to just above our feet.
+    // Returns the highest walkable surface in between (a platform we could land on).
+    bool FindPlatformAbove(float x, float feetY, out float surfaceY)
+    {
+        surfaceY = 0f;
+
+        float top = Mathf.Min(feetY + maxJumpHeight, target.position.y + 0.5f);
+        float bottom = feetY + 0.5f;      // ignores the ground we're standing on
+        if (top <= bottom) return false;
+
+        int count = Physics2D.Raycast(
+            new Vector2(x, top), Vector2.down, GroundFilter(), rayHits, top - bottom);
+
+        float best = float.NegativeInfinity;
+
+        for (int i = 0; i < count; i++)
+        {
+            RaycastHit2D hit = rayHits[i];
+
+            if (hit.collider.attachedRigidbody == rb) continue;   // our own collider
+            if (hit.fraction <= 0f) continue;                     // ray started inside it
+            if (hit.normal.y < walkableNormalY) continue;         // a wall or steep side, not a floor
+
+            if (hit.point.y > best)
+                best = hit.point.y;
+        }
+
+        if (float.IsNegativeInfinity(best)) return false;
+
+        surfaceY = best;
+        return true;
+    }
+
+    float MoveInDirection()
+    {
+        float desiredVelX = Mathf.Sign(moveDirection) * maxSpeed;
+        float steer = desiredVelX - rb.linearVelocity.x;
+        return Mathf.Clamp(steer, -maxForce, maxForce);
+    }
+
+    public void Stun(float seconds)
+    {
+        stunnedUntil = Mathf.Max(stunnedUntil, Time.time + seconds);
     }
 }

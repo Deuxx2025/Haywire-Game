@@ -13,7 +13,8 @@ public class MeowlMovement : MonoBehaviour
     public float hp;
     private float unitHP;
     public float maxHp;
-    public float baseGravity = 1f;
+    private float baseGravity;
+    private float jumpVelocity;
     public PlayerStats stats;
     public Enemy Enemy;
     //public Image healthBar;
@@ -22,7 +23,11 @@ public class MeowlMovement : MonoBehaviour
     public float invulnerabilityTime = 0.5f;
     private float invulnerableUntil;
 
-    public bool IsAtMaxSpeed => Mathf.Abs(velX) >= baseMaxSpeed - 0.01f;
+    [Header("Trample")]
+    [Tooltip("Running at least this fast runs over enemies that have Can Be Trampled ticked.")]
+    public float trampleSpeed = 14f;
+
+    public bool CanTrample => Mathf.Abs(velX) >= trampleSpeed;
 
     [Header("Speed")]
     public float minSpeed = 5;
@@ -50,7 +55,14 @@ public class MeowlMovement : MonoBehaviour
     public float boostTimer;
 
     [Header("Jump/Ground")]
-    public float jumpForce = 5;
+    [Tooltip("How high the jump goes, in world units.")]
+    public float jumpHeight = 4.6f;
+    [Tooltip("Seconds to reach the top of the jump. Lower = snappier.")]
+    public float timeToApex = 0.45f;
+    [Tooltip("Gravity is multiplied by this while falling, so the drop is faster than the rise.")]
+    public float fallGravityMultiplier = 1.5f;
+    [Tooltip("Top falling speed, so long drops don't get out of control.")]
+    public float maxFallSpeed = 25f;
     public Transform feetPos;
     public bool isGrounded;
     public LayerMask groundLayer;
@@ -60,11 +72,27 @@ public class MeowlMovement : MonoBehaviour
     void Awake()
     {
         stats = GetComponent<PlayerStats>();
+        rb = GetComponent<Rigidbody2D>();
+        CalculateJump();
+    }
+
+    void OnValidate()
+    {
+        CalculateJump();
+    }
+
+    void CalculateJump()
+    {
+        if (timeToApex <= 0f) return;
+
+        float gravity = 2f * jumpHeight / (timeToApex * timeToApex);
+        jumpVelocity = 2f * jumpHeight / timeToApex;
+
+        baseGravity = gravity / Mathf.Abs(Physics2D.gravity.y);
     }
 
     void Start()
     {
-        rb = GetComponent<Rigidbody2D>();
         currentMax = baseMaxSpeed;
         hp = maxHp;
     }
@@ -76,7 +104,7 @@ public class MeowlMovement : MonoBehaviour
 
         if (Input.GetKeyDown(KeyCode.Space) && isGrounded)
         {
-            rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
+            rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpVelocity);
             jumpLockUntil = Time.time + 0.2f;
         }
 
@@ -103,6 +131,8 @@ public class MeowlMovement : MonoBehaviour
 
     void FixedUpdate()
     {
+        CheckGround();
+        ApplyGravity();
         CheckGround();
 
         if (damageCD <= 0)
@@ -134,6 +164,8 @@ public class MeowlMovement : MonoBehaviour
             velX = rb.linearVelocity.x;
             ResetBoost();
         }
+        if (rb.linearVelocity.y < -maxFallSpeed)
+            rb.linearVelocity = new Vector2(rb.linearVelocity.x, -maxFallSpeed);
     }
 
     void CheckGround()
@@ -219,7 +251,7 @@ public class MeowlMovement : MonoBehaviour
         boostTimer = 0;
     }
 
-    void OnCollisionEnter2D(Collision2D collision)
+    /*void OnCollisionEnter2D(Collision2D collision)
     {
         if (!collision.gameObject.CompareTag("Enemy")) return;
 
@@ -235,7 +267,7 @@ public class MeowlMovement : MonoBehaviour
         }
 
         TakeDamage(enemy.damage);
-    }
+    }*/
 
     public void TakeDamage(float amount)
     {
@@ -255,5 +287,14 @@ public class MeowlMovement : MonoBehaviour
 
         print("healing:" + amount);
         hp = Mathf.Min(hp + amount, maxHp);
+    }
+
+    void ApplyGravity()
+    {
+        // Perks still work: a low-gravity perk modifies this value
+        float gravity = stats.Get(StatType.GravityScale, baseGravity);
+
+        bool falling = rb.linearVelocity.y < 0f && !isGrounded;
+        rb.gravityScale = falling ? gravity * fallGravityMultiplier : gravity;
     }
 }

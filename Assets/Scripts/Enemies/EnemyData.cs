@@ -11,6 +11,8 @@ public class EnemyData : ScriptableObject
     public GameObject prefab;
 
     [Header("Combat")]
+    [Tooltip("0 = full knockback, 1 = can't be pushed (big or heavy enemies).")]
+    [Range(0f, 1f)] public float knockbackResistance = 0f;
     public int maxHp = 1;
     public int damage = 1;
     [Tooltip("If off, HP and damage ignore the per-round scaling (TinyBot always dies in one hit).")]
@@ -19,11 +21,16 @@ public class EnemyData : ScriptableObject
     public bool dieOnPlayerHit;
     [Tooltip("Seconds between hits while an enemy stays in contact with the player.")]
     public float contactDamageInterval = 1f;
+    public float explosionDamage = 6f;
+
+    [Header("Death")]
+    [Tooltip("Spawned when the enemy is destroyed. Leave empty for the Bomber, which uses its Explosion Effect Prefab.")]
+    public GameObject deathEffectPrefab;
+    [Tooltip("Size of the death effect. Bigger enemies, bigger boom.")]
+    public float deathEffectScale = 1f;
 
     [Header("Movement")]
-    public SteeringAgent.Behavior movementBehavior =
-        SteeringAgent.Behavior.Seek;
-
+    public SteeringAgent.Behavior movementBehavior = SteeringAgent.Behavior.Seek;
     public float speed = 10f;
     public float maxForce = 20f;
     [Tooltip("Chasers need a big value or they stand still when the player is far away.")]
@@ -81,4 +88,9 @@ public class EnemyData : ScriptableObject
 
     [Header("Spawning")]
     public int firstRound = 1;
+    [Min(1)]
+    [Tooltip("How many spawn together. AttackDrone swarm = 3. Each one counts toward the round's enemy count.")]
+    public int groupSize = 1;
+    [Tooltip("Distance between group members when they spawn.")]
+    public float groupSpacing = 1.2f;
 }

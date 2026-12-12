@@ -31,13 +31,27 @@ public class RoundSpawnManager : MonoBehaviour
     [Tooltip("Flying enemies spawn this high above the surface.")]
     public float flyingSpawnHeight = 2.5f;
 
+    [Header("Core Bot adaptation")]
+    [Tooltip("Extra HP every enemy gets per Core Bot that escaped.")]
+    public int hpPerEscape = 1;
+    [Tooltip("Extra damage every enemy gets per Core Bot that escaped.")]
+    public int damagePerEscape = 1;
+
+    [Header("Runtime (read only)")]
+    public int coreBotEscapes;
+    public int escapesThisRound;
+
     [Header("Runtime")]
     public int currentRound = 1;
     public int enemiesSpawnedThisRound = 0;
 
+    private int targetCount;
     private readonly List<GameObject> activeEnemies = new();
     private readonly List<float> surfaceTops = new();
     private Coroutine roundRoutine;
+
+    public int EnemiesLeft =>
+    Mathf.Max(0, targetCount - enemiesSpawnedThisRound) + ActiveEnemyCount();
 
     void Start()
     {
@@ -78,6 +92,22 @@ public class RoundSpawnManager : MonoBehaviour
         roundRoutine = StartCoroutine(RunRounds());
     }
 
+    void OnEnable()
+    {
+        Enemy.Escaped += OnEnemyEscaped;
+    }
+
+    // Escaped is static, so stop listening when the scene ends (otherwise a reload listens twice)
+    void OnDisable()
+    {
+        Enemy.Escaped -= OnEnemyEscaped;
+    }
+
+    void OnEnemyEscaped(Enemy enemy)
+    {
+        escapesThisRound++;
+    }
+
     IEnumerator RunRounds()
     {
         while (true)
@@ -94,7 +124,9 @@ public class RoundSpawnManager : MonoBehaviour
                 yield break;
             }
 
-            int targetCount = roundSettings.GetEnemyCount(currentRound);
+            targetCount = roundSettings.GetEnemyCount(currentRound);
+            coreBotEscapes += escapesThisRound;
+            escapesThisRound = 0;
             enemiesSpawnedThisRound = 0;
 
             Debug.Log(
@@ -112,10 +144,12 @@ public class RoundSpawnManager : MonoBehaviour
                     CleanEnemyList();
                 }
 
-                if (!SpawnEnemy(config))
+                int spawned = SpawnEnemy(config, targetCount - enemiesSpawnedThisRound);
+
+                if (spawned == 0)
                     yield break;
 
-                enemiesSpawnedThisRound++;
+                enemiesSpawnedThisRound += spawned;
 
                 if (enemiesSpawnedThisRound < targetCount)
                     yield return new WaitForSeconds(spawnInterval);
@@ -136,7 +170,7 @@ public class RoundSpawnManager : MonoBehaviour
         }
     }
 
-    bool SpawnEnemy(RoundSettings.RoundConfig config)
+    int SpawnEnemy(RoundSettings.RoundConfig config, int remaining)
     {
         EnemyData selectedData = ChooseEnemy(config);
 
@@ -146,7 +180,7 @@ public class RoundSpawnManager : MonoBehaviour
                 $"No valid enemy with a positive spawn weight for round " +
                 $"{currentRound}. Check the Enemy Weights list."
             );
-            return false;
+            return 0;
         }
 
         Camera cam = Camera.main;
@@ -154,35 +188,42 @@ public class RoundSpawnManager : MonoBehaviour
         if (cam == null)
         {
             Debug.LogError("RoundSpawnManager could not find Main Camera.");
-            return false;
+            return 0;
         }
 
         Vector3 spawnPosition = GetSpawnPosition(cam, selectedData.flies);
+        int count = Mathf.Min(selectedData.groupSize, remaining);
 
-        GameObject instance = Instantiate(
-            selectedData.prefab,
-            spawnPosition,
-            Quaternion.identity
-        );
+        for (int i = 0; i < count; i++)
+        {
+            // Spread the group sideways around the spawn point, every other one slightly higher
+            float offsetX = (i - (count - 1) * 0.5f) * selectedData.groupSpacing;
+            float offsetY = (i % 2 == 0) ? 0f : 0.6f;
 
+            if (!SpawnOne(selectedData, spawnPosition + new Vector3(offsetX, offsetY, 0f)))
+                return i;
+        }
+
+        Debug.Log($"Spawned {count}x {selectedData.enemyName} in Round {currentRound}.");
+        return count;
+    }
+
+    bool SpawnOne(EnemyData data, Vector3 position)
+    {
+        GameObject instance = Instantiate(data.prefab, position, Quaternion.identity);
         Enemy enemy = instance.GetComponent<Enemy>();
 
         if (enemy == null)
         {
-            Debug.LogError(
-                $"{selectedData.enemyName} prefab has no Enemy component."
-            );
-
+            Debug.LogError($"{data.enemyName} prefab has no Enemy component.");
             Destroy(instance);
             return false;
         }
 
-        enemy.Initialize(selectedData, player);
+        enemy.Initialize(data, player);
         enemy.powerScale(currentRound);
+        enemy.AddBonus(coreBotEscapes * hpPerEscape, coreBotEscapes * damagePerEscape);
         activeEnemies.Add(instance);
-
-        Debug.Log($"Spawned {selectedData.enemyName} in Round {currentRound}.");
-
         return true;
     }
 

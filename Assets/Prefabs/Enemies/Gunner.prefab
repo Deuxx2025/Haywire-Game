@@ -129,6 +129,7 @@ GameObject:
   - component: {fileID: 2144530053612151240}
   - component: {fileID: 1359876610917121392}
   - component: {fileID: 1616369419128742280}
+  - component: {fileID: 1584778530335023990}
   m_Layer: 7
   m_Name: Gunner
   m_TagString: Enemy
@@ -248,6 +249,12 @@ MonoBehaviour:
   obstacleCheckDistance: 0.6
   maxObstacleHeight: 2
   canJump: 1
+  walkableNormalY: 0.6
+  debugJumps: 0
+  platformJumpTrigger: 1.5
+  maxJumpHeight: 5
+  platformLookAhead: 1
+  jumpClearance: 0.4
   wanderNodes: []
   nodeReachDistance: 0.3
   wanderSpeedMultiplier: 0.5
@@ -296,3 +303,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyShooter
   firePoint: {fileID: 0}
+--- !u!114 &1584778530335023990
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8874413493924570871}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 53e7f5d11bf24ac4cb4370325cca743d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyAnimation
+  spriteRenderer: {fileID: 0}
+  animator: {fileID: 0}

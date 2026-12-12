@@ -14,14 +14,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
   enemyName: Runner
   prefab: {fileID: 1900416049053746740, guid: 2264dc84d66d736458a0d1293d1efdd9, type: 3}
-  maxHp: 1
-  damage: 1
+  knockbackResistance: 0
+  maxHp: 7
+  damage: 3
   scalesWithRound: 1
   dieOnPlayerHit: 0
+  contactDamageInterval: 1
+  explosionDamage: 6
+  deathEffectPrefab: {fileID: 9107584873493893132, guid: ed9ea56c85bc9154c948c6f3707dcb8a, type: 3}
+  deathEffectScale: 1
   movementBehavior: 0
   speed: 10
   maxForce: 20
-  detectionRadius: 50
+  detectionRadius: 100
   canJump: 1
   hoverHeight: 0
   preferredDistance: 8
@@ -47,3 +52,5 @@ MonoBehaviour:
   explosionEffectPrefab: {fileID: 0}
   escapeTime: 0
   firstRound: 1
+  groupSize: 1
+  groupSpacing: 1.2

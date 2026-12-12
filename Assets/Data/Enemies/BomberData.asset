@@ -14,14 +14,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
   enemyName: Bomber
   prefab: {fileID: 515541791081933137, guid: ec63b6a5c4ddb2440b0b3ba1d962a3fd, type: 3}
-  maxHp: 1
-  damage: 1
+  knockbackResistance: 0
+  maxHp: 8
+  damage: 6
   scalesWithRound: 1
   dieOnPlayerHit: 0
+  contactDamageInterval: 1
+  explosionDamage: 6
+  deathEffectPrefab: {fileID: 8254362380876670502, guid: bce5fc671f4fa8a4281ffe306482490a, type: 3}
+  deathEffectScale: 1
   movementBehavior: 0
   speed: 10
   maxForce: 20
-  detectionRadius: 50
+  detectionRadius: 100
   canJump: 1
   hoverHeight: 0
   preferredDistance: 8
@@ -47,3 +52,5 @@ MonoBehaviour:
   explosionEffectPrefab: {fileID: 0}
   escapeTime: 0
   firstRound: 1
+  groupSize: 1
+  groupSpacing: 1.2
