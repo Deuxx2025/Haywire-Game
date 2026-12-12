@@ -113,10 +113,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SheepPet
   duration: 15
+  cooldown: 20
+  groundLayers:
+    serializedVersion: 2
+    m_Bits: 16448
   moveSpeed: 6
   arriveDistance: 2.5
   spawnMargin: 2.1
-  bounceForce: 10
+  bounceForce: 25
   animator: {fileID: 7061986247655299046}
   bounceBox: {fileID: 2793798827589490395}
 --- !u!114 &-7759837123461777369

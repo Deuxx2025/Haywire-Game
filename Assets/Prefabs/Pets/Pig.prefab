@@ -113,6 +113,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PigPet
   duration: 15
+  cooldown: 20
+  groundLayers:
+    serializedVersion: 2
+    m_Bits: 16448
   moveSpeed: 6
   setWeight: 0.01
   EnemyLayer:

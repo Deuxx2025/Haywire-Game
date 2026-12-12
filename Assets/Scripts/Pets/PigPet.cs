@@ -37,7 +37,14 @@ public class PigPet : Pet
         oppositeSide = cam.transform.position.x - side * (halfWidth - spawnMargin);
         dir = -side;
 
-        transform.position = new Vector3(x, player.position.y, 0);
+        if (TryGetGroundY(x, out float groundY))
+        {
+            transform.position = new Vector3(x, groundY + 1, 0f);
+        }
+        else
+        {
+            transform.position = new Vector3(x, player.position.y, 0f);
+        }
         _rb.linearVelocity = Vector2.zero;
         
         result = Random.value < setWeight ? 0 : 1;

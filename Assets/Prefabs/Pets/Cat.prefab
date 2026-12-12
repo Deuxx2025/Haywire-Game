@@ -114,6 +114,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CatPet
   duration: 15
+  cooldown: 20
+  groundLayers:
+    serializedVersion: 2
+    m_Bits: 16448
   animator: {fileID: 3326796844354869398}
   moveSpeed: 6
   arriveDistance: 2

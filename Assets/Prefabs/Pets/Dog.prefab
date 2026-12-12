@@ -113,6 +113,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DogPet
   duration: 15
+  cooldown: 20
+  groundLayers:
+    serializedVersion: 2
+    m_Bits: 16448
   animator: {fileID: 2847136818387853118}
   moveSpeed: 6
   arriveDistance: 1.5

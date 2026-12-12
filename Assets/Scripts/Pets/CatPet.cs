@@ -31,7 +31,15 @@ public class CatPet : Pet
         float side = Random.value < 0.5f ? -1f : 1f;
         float x = cam.transform.position.x + side * (halfWidth + spawnMargin);
 
-        transform.position = new Vector3(x, player.position.y, 0f);
+        
+        if (TryGetGroundY(x, out float groundY))
+        {
+            transform.position = new Vector3(x, groundY + 1, 0f);
+        }
+        else
+        {
+            transform.position = new Vector3(x, player.position.y, 0f);
+        }
         _rb.linearVelocity = Vector2.zero;
 
         healAura.localScale = Vector3.one * healRadius * 2f;

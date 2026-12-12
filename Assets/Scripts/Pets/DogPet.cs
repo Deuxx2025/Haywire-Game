@@ -34,7 +34,14 @@ public class DogPet : Pet
         float side = Random.value < 0.5f ? -1f : 1f;
         float x = cam.transform.position.x + side * (halfWidth + spawnMargin);
 
-        transform.position = new Vector3(x, player.position.y, 0f);
+        if (TryGetGroundY(x, out float groundY))
+        {
+            transform.position = new Vector3(x, groundY + 1, 0f);
+        }
+        else
+        {
+            transform.position = new Vector3(x, player.position.y, 0f);
+        }
         rb.linearVelocity = Vector2.zero;
     }
 
