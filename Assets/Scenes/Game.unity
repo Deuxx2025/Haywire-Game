@@ -473,8 +473,7 @@ MonoBehaviour:
   RangedWeapon: {fileID: 397769866}
   defaultPetPrefab: {fileID: 2222407619002118090, guid: 6c41e10469a45984f8965ee45205b2b4, type: 3}
   playerStats: {fileID: 366307506}
-  PerkA: {fileID: 11400000, guid: 11cc0069a67377945a7b08eb2cc7c833, type: 2}
-  PerkB: {fileID: 11400000, guid: 52b34afdb129d494bb356ecd963cca6f, type: 2}
+  PerkA: {fileID: 11400000, guid: 8aba6144ee5640c4c9e776cf25c603e9, type: 2}
   enableColor: {r: 1, g: 1, b: 1, a: 1}
   disableColor: {r: 0.3019608, g: 0.3019608, b: 0.3019608, a: 1}
   activeTextColor: {r: 1, g: 1, b: 1, a: 1}
@@ -486,7 +485,6 @@ MonoBehaviour:
   perkBIcon: {fileID: 0}
   petCounter: {fileID: 587318810}
   perkACounter: {fileID: 1560156634}
-  perkBCounter: {fileID: 0}
   EnemyPool:
   - {fileID: 0}
   - {fileID: 0}
@@ -3295,6 +3293,8 @@ MonoBehaviour:
   xInput: 0
   hp: 10
   maxHp: 10
+  baseMaxHp: 10
+  overhealBonus: 0
   stats: {fileID: 0}
   Enemy: {fileID: -4720745872315808518, guid: ab1d1cdabdfe7894b8e93cc27b22cd29, type: 3}
   invulnerabilityTime: 0.5
@@ -6869,8 +6869,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 680420815c10c3649a520b505f6f4f3a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemySpawnTest
-  enemyData: {fileID: 11400000, guid: 4ad0f9984bbaf7e48b6e4293d4ef0aea, type: 2}
-  player: {fileID: 366307500}
 --- !u!4 &1712119212
 Transform:
   m_ObjectHideFlags: 0
@@ -13298,6 +13296,10 @@ MonoBehaviour:
   edgePadding: 2
   spawnClearance: 1
   flyingSpawnHeight: 2.5
+  hpPerEscape: 1
+  damagePerEscape: 1
+  coreBotEscapes: 0
+  escapesThisRound: 0
   currentRound: 1
   enemiesSpawnedThisRound: 0
 --- !u!4 &1956683083

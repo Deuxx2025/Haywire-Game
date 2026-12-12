@@ -13,6 +13,8 @@ MonoBehaviour:
   m_Name: Adrenaline
   m_EditorClassIdentifier: Assembly-CSharp::Perk
   stat: 0
+  cooldown: 20
   add: 3
   mult: 1
+  healOnApply: 0
   duration: 15

@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.SceneManagement;
@@ -13,6 +14,8 @@ public class MeowlMovement : MonoBehaviour
     public float hp;
     private float unitHP;
     public float maxHp;
+    public float baseMaxHp;
+    public float overhealBonus;
     private float baseGravity;
     private float jumpVelocity;
     public PlayerStats stats;
@@ -99,6 +102,14 @@ public class MeowlMovement : MonoBehaviour
 
     void Update()
     {
+
+        if (hp > maxHp)
+        {
+            hp = maxHp;
+        }
+
+        maxHp = stats.Get(StatType.HealthAugment, baseMaxHp + overhealBonus);
+
         xInput = Input.GetAxisRaw("Horizontal");
         CheckGround();
 
@@ -279,14 +290,22 @@ public class MeowlMovement : MonoBehaviour
 
     public void Heal(float amount)
     {
-        
-        if (hp >= maxHp){
-            print("Healed the max amount, returning");
-            return;
+        float space = maxHp - hp;
+        float used = MathF.Min(amount, space);
+        hp += used;
+
+        if (space == 0)
+        {
+            print("maximum reached, not healing");
         }
 
-        print("healing:" + amount);
-        hp = Mathf.Min(hp + amount, maxHp);
+        float overflow = amount - used;
+        if (overflow > 0 && stats.Get(StatType.OverhealActive, 0f) > 0)
+        {
+            print("is this running");
+            overhealBonus += overflow;
+            hp += overflow;
+        }
     }
 
     void ApplyGravity()

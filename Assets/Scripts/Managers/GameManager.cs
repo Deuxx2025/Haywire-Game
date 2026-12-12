@@ -126,6 +126,11 @@ public class GameManager : MonoBehaviour
         Modifier m = new Modifier { add = perk.add, mult = perk.mult };
         playerStats.AddModifier(perk.stat, m);
 
+        if (perk.healOnApply)
+        {
+            Player.GetComponent<MeowlMovement>().Heal(perk.add);
+        }
+
         if (perk.duration > 0f)
             StartCoroutine(RemoveAfter(perk, m));
 
