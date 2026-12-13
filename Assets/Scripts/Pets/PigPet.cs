@@ -20,10 +20,17 @@ public class PigPet : Pet
     public float oppositeSide;
     public float spawnMargin = 2.1f;
     private bool arrived;
+    private bool reachedX;
     private float halfWidth;
     private float side;
     private float x;
     private int damage = 9999;
+    bool IsGrounded()
+    {
+        Bounds b = bodyCollider.bounds;
+        Vector2 origin = new Vector2(b.center.x, b.min.y);
+        return Physics2D.Raycast(origin, Vector2.down, 0.1f, groundLayers).collider != null;
+    }
 
     public override void Init(Transform playerTransform)
     {
@@ -60,17 +67,21 @@ public class PigPet : Pet
         animator.SetBool("reached", arrived);
         animator.SetInteger("isVizeon", result);
     
-        if (player == null) return;
+        if (player == null || arrived) return;
 
-        if (arrived) return;
-
-        if ((oppositeSide - transform.position.x) * dir > 0)
+        if (!reachedX)
         {
-            _rb.linearVelocity = new Vector3(moveSpeed * -side, _rb.linearVelocity.y, 0);
+            if ((oppositeSide - transform.position.x) * dir > 0)
+            {
+                _rb.linearVelocity = new Vector3(moveSpeed * -side, _rb.linearVelocity.y, 0);
+                return;
+            }
+            reachedX = true;
         }
-        else
+
+        _rb.linearVelocity = new Vector2(0f, _rb.linearVelocity.y);
+        if (IsGrounded())
         {
-            _rb.linearVelocity = Vector2.zero;
             Arrive();
         }
     }
