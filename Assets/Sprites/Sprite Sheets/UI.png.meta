@@ -149,33 +149,11 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: startbutton
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 830
-        width: 320
-        height: 100
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 755e173cf60646ae0800000000000000
-      internalID: -1557013538026691241
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: healthbar
       rect:
         serializedVersion: 2
-        x: 330
-        y: 834
+        x: 0
+        y: 204
         width: 448
         height: 96
       alignment: 0
@@ -193,33 +171,11 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: optionsbutton
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 720
-        width: 320
-        height: 100
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: b10cc935c0ddffe00800000000000000
-      internalID: 1080825480604336155
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: enemiesleft
       rect:
         serializedVersion: 2
-        x: 330
-        y: 735
+        x: 0
+        y: 105
         width: 448
         height: 96
       alignment: 0
@@ -237,33 +193,11 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: exitbutton
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 610
-        width: 320
-        height: 100
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: b2cb52d679eba2770800000000000000
-      internalID: 8586885197115800619
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: perkicon
       rect:
         serializedVersion: 2
-        x: 407
-        y: 660
+        x: 327
+        y: 50
         width: 32
         height: 32
       alignment: 0
@@ -281,55 +215,11 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: coin
-      rect:
-        serializedVersion: 2
-        x: 360
-        y: 630
-        width: 8
-        height: 8
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: fae52bb0b4f6774a0800000000000000
-      internalID: -6595680761151332689
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: points
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 500
-        width: 320
-        height: 100
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 977855523f4e53cf0800000000000000
-      internalID: -273060469431498887
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: basicbutton
       rect:
         serializedVersion: 2
-        x: 330
-        y: 500
+        x: 0
+        y: 0
         width: 320
         height: 100
       alignment: 0
@@ -347,55 +237,11 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: descriptionbox
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 250
-        width: 688
-        height: 240
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: e20dac52653863e70800000000000000
-      internalID: 9094600903545770030
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: shopbox
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 0
-        width: 688
-        height: 240
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: a8e1fc81342ba11c0800000000000000
-      internalID: -4532114073746202998
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: peticon
       rect:
         serializedVersion: 2
-        x: 439
-        y: 660
+        x: 359
+        y: 50
         width: 32
         height: 32
       alignment: 0
@@ -416,8 +262,8 @@ TextureImporter:
       name: meleeicon
       rect:
         serializedVersion: 2
-        x: 407
-        y: 628
+        x: 327
+        y: 18
         width: 32
         height: 32
       alignment: 0
@@ -438,8 +284,8 @@ TextureImporter:
       name: rangedicon
       rect:
         serializedVersion: 2
-        x: 439
-        y: 628
+        x: 359
+        y: 18
         width: 32
         height: 32
       alignment: 0
@@ -452,94 +298,6 @@ TextureImporter:
       bones: []
       spriteID: ab0425f17868ef4459043d23ee68d4ee
       internalID: -1955989766
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: perkiconpressed
-      rect:
-        serializedVersion: 2
-        x: 476
-        y: 660
-        width: 32
-        height: 32
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e37e0e02b9c9d8a4296bc29e03efbda2
-      internalID: -226628673
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: peticonpressed
-      rect:
-        serializedVersion: 2
-        x: 508
-        y: 660
-        width: 32
-        height: 32
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b94dbd951b4ef6b4ab77685c8323d370
-      internalID: -25576828
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: meleeiconpressed
-      rect:
-        serializedVersion: 2
-        x: 476
-        y: 628
-        width: 32
-        height: 32
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: cefdc8fe3c3d7654687ca7f4cccd7b20
-      internalID: -455394819
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: rangediconpressed
-      rect:
-        serializedVersion: 2
-        x: 508
-        y: 628
-        width: 32
-        height: 32
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b262ee2c8222197419fa150d7315533e
-      internalID: -1996723083
       vertices: []
       indices: 
       edges: []

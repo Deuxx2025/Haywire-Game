@@ -473,7 +473,12 @@ MonoBehaviour:
   RangedWeapon: {fileID: 397769866}
   defaultPetPrefab: {fileID: 2222407619002118090, guid: ea844f98ecd5a61498b44bfcf09b1e7f, type: 3}
   playerStats: {fileID: 366307506}
-  PerkA: {fileID: 11400000, guid: 8aba6144ee5640c4c9e776cf25c603e9, type: 2}
+  PerkA: {fileID: 11400000, guid: 11cc0069a67377945a7b08eb2cc7c833, type: 2}
+  enableColor: {r: 1, g: 1, b: 1, a: 1}
+  disableColor: {r: 0.3019608, g: 0.3019608, b: 0.3019608, a: 1}
+  activeTextColor: {r: 1, g: 1, b: 1, a: 1}
+  cooldownTextColor: {r: 1, g: 0.5, b: 0.5, a: 1}
+  meleeIcon: {fileID: 1354001676}
   enableColor: {r: 1, g: 1, b: 1, a: 1}
   disableColor: {r: 0.3019608, g: 0.3019608, b: 0.3019608, a: 1}
   activeTextColor: {r: 1, g: 1, b: 1, a: 1}
@@ -3079,7 +3084,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &334330611
 MonoBehaviour:
   m_ObjectHideFlags: 0
