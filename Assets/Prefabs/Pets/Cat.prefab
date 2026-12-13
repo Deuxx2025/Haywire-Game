@@ -124,6 +124,9 @@ MonoBehaviour:
   spawnMargin: 2.1
   reachedPlayer: 0
   healAura: {fileID: 2775902573389891578}
+  blockLayer:
+    serializedVersion: 2
+    m_Bits: 1024
   playerHeal: {fileID: 0}
   healTimer: 1
   healInterval: 1

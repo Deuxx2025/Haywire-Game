@@ -14,6 +14,7 @@ public class CatPet : Pet
 
     public bool reachedPlayer;
     [SerializeField] Transform healAura;
+    [SerializeField] LayerMask blockLayer;
     public MeowlMovement playerHeal;
     public float healTimer;
     public float healInterval;
@@ -21,6 +22,10 @@ public class CatPet : Pet
     private Rigidbody2D _rb;
     private float healRadius = 4f;
     private float direction;
+    bool IsBlocked(Vector2 point, float radius = 2f)
+    {
+        return Physics2D.OverlapCircle(point, radius, blockLayer) != null;
+    }
 
     public override void Init(Transform playerTransform)
     {
@@ -29,17 +34,17 @@ public class CatPet : Pet
         Camera cam = Camera.main;
         float halfWidth = cam.orthographicSize * cam.aspect;
         float side = Random.value < 0.5f ? -1f : 1f;
-        float x = cam.transform.position.x + side * (halfWidth + spawnMargin);
-
         
-        if (TryGetGroundY(x, out float groundY))
+        Vector3 spawn = ComputeSpawn(cam, halfWidth, side);
+
+        if (IsBlocked(spawn))
         {
-            transform.position = new Vector3(x, groundY + 1, 0f);
+            print("The spawn is blocked");
+            spawn = ComputeSpawn(cam, halfWidth, -side);
         }
-        else
-        {
-            transform.position = new Vector3(x, player.position.y, 0f);
-        }
+
+        transform.position = spawn;
+        
         _rb.linearVelocity = Vector2.zero;
 
         healAura.localScale = Vector3.one * healRadius * 2f;
@@ -50,6 +55,18 @@ public class CatPet : Pet
     void Awake()
     {
         _rb = GetComponent<Rigidbody2D>();
+    }
+
+    Vector3 ComputeSpawn(Camera cam, float halfWidth, float side)
+    {
+        float x = cam.transform.position.x + side * (halfWidth + spawnMargin);
+
+        if (TryGetGroundY(x, out float groundY))
+        {
+            return new Vector3(x, groundY + 1, 0f);
+        }
+
+        return new Vector3(x, player.position.y, 0f);
     }
 
     void FixedUpdate()
