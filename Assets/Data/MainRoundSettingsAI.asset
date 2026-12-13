@@ -19,19 +19,19 @@ MonoBehaviour:
     - enemyData: {fileID: 11400000, guid: 5fcbd20811cb5814fa07d937b232fb82, type: 2}
       weight: 0
     - enemyData: {fileID: 11400000, guid: 4ad0f9984bbaf7e48b6e4293d4ef0aea, type: 2}
-      weight: 0
+      weight: 12
     - enemyData: {fileID: 11400000, guid: 299e5164702da7c468be3399c1914c2d, type: 2}
-      weight: 0
+      weight: 12
     - enemyData: {fileID: 11400000, guid: 495dddb2fee507a438daf0d53a3bf867, type: 2}
-      weight: 0
+      weight: 12
     - enemyData: {fileID: 11400000, guid: b6ebc7faa56980d4eb2db17c2cadb14e, type: 2}
-      weight: 0
+      weight: 12
     - enemyData: {fileID: 11400000, guid: a91d559c529336943bdf37d3b27fb451, type: 2}
-      weight: 0
+      weight: 12
     - enemyData: {fileID: 11400000, guid: a2af08f7d3e047544b5fc1ae611cb960, type: 2}
       weight: 0
     - enemyData: {fileID: 11400000, guid: e1146f1241207584dacbd8f18682c66a, type: 2}
-      weight: 100
+      weight: 40
   - roundNumber: 2
     enemyCount: 8
     enemyWeights:
