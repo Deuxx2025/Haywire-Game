@@ -150,9 +150,9 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 549
-        width: 321
-        height: 101
+        y: 880
+        width: 320
+        height: 100
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -171,10 +171,10 @@ TextureImporter:
       name: starton
       rect:
         serializedVersion: 2
-        x: 329
-        y: 549
-        width: 321
-        height: 101
+        x: 330
+        y: 880
+        width: 320
+        height: 100
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -194,9 +194,9 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 439
-        width: 321
-        height: 102
+        y: 770
+        width: 320
+        height: 100
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -215,10 +215,10 @@ TextureImporter:
       name: optionson
       rect:
         serializedVersion: 2
-        x: 329
-        y: 439
-        width: 321
-        height: 102
+        x: 330
+        y: 770
+        width: 320
+        height: 100
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -238,9 +238,9 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 329
-        width: 321
-        height: 102
+        y: 660
+        width: 320
+        height: 100
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -259,10 +259,10 @@ TextureImporter:
       name: quiton
       rect:
         serializedVersion: 2
-        x: 329
-        y: 329
-        width: 321
-        height: 102
+        x: 330
+        y: 660
+        width: 320
+        height: 100
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -282,9 +282,9 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 219
-        width: 321
-        height: 102
+        y: 550
+        width: 320
+        height: 100
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -303,10 +303,10 @@ TextureImporter:
       name: resumeon
       rect:
         serializedVersion: 2
-        x: 329
-        y: 219
-        width: 321
-        height: 102
+        x: 330
+        y: 550
+        width: 320
+        height: 100
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -326,9 +326,9 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 109
-        width: 201
-        height: 102
+        y: 440
+        width: 200
+        height: 100
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -347,10 +347,10 @@ TextureImporter:
       name: yeson
       rect:
         serializedVersion: 2
-        x: 329
-        y: 109
-        width: 202
-        height: 102
+        x: 330
+        y: 440
+        width: 200
+        height: 100
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -370,9 +370,9 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 0
-        width: 201
-        height: 101
+        y: 330
+        width: 200
+        height: 100
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -391,10 +391,10 @@ TextureImporter:
       name: noon
       rect:
         serializedVersion: 2
-        x: 329
-        y: 0
-        width: 202
-        height: 101
+        x: 330
+        y: 330
+        width: 200
+        height: 100
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -405,6 +405,138 @@ TextureImporter:
       bones: []
       spriteID: 3ec980950d99bbe30800000000000000
       internalID: 4520375771122408675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: backon
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 220
+        width: 270
+        height: 100
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f81aeac7315507a429e1cda203b0408e
+      internalID: -502785750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: backoff
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 220
+        width: 270
+        height: 100
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 372ce3e1f76dfe641b679bfa50186bff
+      internalID: -1955721760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pickoff
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 110
+        width: 270
+        height: 100
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1eae285686a1e0b42b6dc24f4fc5894f
+      internalID: -1001848797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: skipoff
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 270
+        height: 100
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 75cb7b9b662936949bc72569b143ca03
+      internalID: -1928056117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pickon
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 110
+        width: 270
+        height: 100
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eadacb03a8d4844409bf668bb58bbf08
+      internalID: 820921175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: skipon
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 0
+        width: 270
+        height: 100
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fd0370ffdb9a7db499eaba8cb9ad748e
+      internalID: 1293627864
       vertices: []
       indices: 
       edges: []
@@ -423,14 +555,20 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
+      backoff: -1955721760
+      backon: -502785750
       nooff: 3100856887975758742
       noon: 4520375771122408675
       optionsoff: -5402412272178277761
       optionson: 2013261503205373015
+      pickoff: -1001848797
+      pickon: 820921175
       quitoff: 3760674464881954987
       quiton: -7811504096720598664
       resumeoff: -7814535901586335685
       resumeon: -3243065930256096816
+      skipoff: -1928056117
+      skipon: 1293627864
       startoff: 8894201953851282084
       starton: 7664807735657788756
       yesoff: -5316896731886317114

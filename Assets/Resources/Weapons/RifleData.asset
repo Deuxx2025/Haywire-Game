@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 417758bc7f5e99b4f91449485fbabb22, type: 3}
+  m_Name: RifleData
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponData
+  weaponName: Assault Rifle
+  type: 2
+  icon: {fileID: -1955989766, guid: 471d0300af08f0345a86ed6fe14f1071, type: 3}
+  description: Quite violent social distancing
+  upgradeDescription: 
+  shopWeight: 10
+  baseDamage: 1.5
+  damagePerUpgrade: 0.2
+  maxUpgrades: 4
+  knockback: 0
+  knockbackStun: 0.25
+  cooldown: 0.5
+  range: 2
+  slashArc: 120
+  pierceWidth: 0.6
+  hitDelay: 0.05
+  magazineSize: 20
+  reloadTime: 1.6
+  timeBetweenShots: 0.1
+  automatic: 1
+  shotPattern: 0
+  pellets: 3
+  spreadAngle: 4
+  shotRange: 30

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RoundSettings
   rounds:
   - roundNumber: 1
-    enemyCount: 8
+    enemyCount: 1
     enemyWeights:
     - enemyData: {fileID: 11400000, guid: 5fcbd20811cb5814fa07d937b232fb82, type: 2}
       weight: 70
