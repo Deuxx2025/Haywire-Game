@@ -63,6 +63,10 @@ public class SteeringAgent : MonoBehaviour
     public float wanderSpeedMultiplier = 0.5f;
     public float pauseAtNode = 1f;
     public float wanderGiveUpTime = 4f;
+    [SerializeField] float maxTimePerNode = 4f;
+    [SerializeField] float freeWanderDuration = 5f;
+    float nodeDeadline;
+    float freeWanderUntil;
     float wanderGiveUpAt;
 
     [Header("Evade/Pursue")]
@@ -372,6 +376,11 @@ public class SteeringAgent : MonoBehaviour
         if (wanderNodes == null || wanderNodes.Length == 0)
             return WanderFree();
 
+        if (Time.time < freeWanderUntil)
+        {
+            return WanderFree();
+        }
+
         // Standing still at a node
         if (Time.time < pauseUntil)
             return Brake();
@@ -381,14 +390,76 @@ public class SteeringAgent : MonoBehaviour
         // Reached the node: go to the next one
         if (Mathf.Abs(offset) <= nodeReachDistance)
         {
-            nodeIndex = (nodeIndex + 1) % wanderNodes.Length;
+            SetTargetNode((nodeIndex + 1) % wanderNodes.Length);
             pauseUntil = Time.time + pauseAtNode;
             return Brake();
+        }
+
+        if (Time.time > nodeDeadline)
+        {
+            freeWanderUntil = Time.time + freeWanderDuration;
+            SetTargetNode(RandomNodeIndex());
+            return WanderFree();
         }
 
         float desiredVelX = Mathf.Sign(offset) * maxSpeed * wanderSpeedMultiplier;
         float steer = desiredVelX - rb.linearVelocity.x;
         return Mathf.Clamp(steer, -maxForce, maxForce);
+    }
+
+    public void SetNodes(Transform container)
+    {
+        if (container == null) return;
+
+        wanderNodes = new Transform[container.childCount];
+        for (int i = 0; i < wanderNodes.Length; i++)
+        {
+            wanderNodes[i] = container.GetChild(i);
+        }
+
+        nodeIndex = ClosestNodeIndex();
+    }
+
+    void SetTargetNode(int index)
+    {
+        nodeIndex = index;
+        nodeDeadline = Time.time + maxTimePerNode;
+    }
+
+    int RandomNodeIndex()
+    {
+        if (wanderNodes.Length <= 1) return 0;
+
+        int nextIndex = Random.Range(0, wanderNodes.Length - 1);
+        if (nextIndex >= nodeIndex)
+        {
+            nextIndex++;
+        }
+        return nextIndex;
+    }
+
+    int ClosestNodeIndex()
+    {
+        int best = 0;
+        float bestDistance = float.PositiveInfinity;
+
+        for (int i = 0; i < wanderNodes.Length; i++)
+        {
+            float distance = Mathf.Abs(wanderNodes[i].position.x - transform.position.x);
+            if (distance < bestDistance)
+            {
+                bestDistance = distance;
+                best = i;
+            }
+        }
+        return best;
+    }
+
+    public void CheckPlayerSide()
+    {
+        float away = transform.position.x - target.position.x;
+        moveDirection = away >= 0f ? 1f : -1f;
+        behavior = Behavior.MoveDirection;
     }
 
     float WanderFree()

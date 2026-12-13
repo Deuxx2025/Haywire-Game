@@ -139,8 +139,8 @@ public class CoreBotBrain : EnemyBrain
             brain.SetBool("isRunning", true);
             owner.IgnoreWalls();
 
-            // Pick the closest map edge once and commit to it, so it never hesitates
-            brain.Agent.moveDirection = owner.NearestEdgeDirection();
+            // Checks from which side the player approaches and runs the other way, so it never hesitates
+            brain.Agent.CheckPlayerSide();
             brain.Agent.behavior = SteeringAgent.Behavior.MoveDirection;
             brain.Agent.maxSpeed = brain.Data.speed * brain.Data.runSpeedMultiplier;
         }

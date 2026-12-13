@@ -28,6 +28,7 @@ MonoBehaviour:
   maxForce: 20
   detectionRadius: 6
   canJump: 1
+  usesPatrolNodes: 1
   hoverHeight: 0
   preferredDistance: 8
   distanceTolerance: 1

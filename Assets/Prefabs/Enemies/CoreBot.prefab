@@ -235,6 +235,7 @@ MonoBehaviour:
   maxForce: 20
   slowingRadius: 3
   stopDistance: 0.1
+  moveDirection: 1
   preferredDistance: 8
   distanceTolerance: 1
   flies: 0
@@ -256,7 +257,7 @@ MonoBehaviour:
   jumpClearance: 0.4
   wanderNodes: []
   nodeReachDistance: 0.3
-  wanderSpeedMultiplier: 0.5
+  wanderSpeedMultiplier: 0.75
   pauseAtNode: 1
   wanderGiveUpTime: 4
   maxPredictionTime: 1
@@ -304,4 +305,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CoreBotBrain
   currentStateName: 
-  offScreenMargin: 0.05
+  startleTime: 0.5
+  wallTag: Wall
+  escapeMargin: 1

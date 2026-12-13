@@ -36,6 +36,7 @@ public class EnemyData : ScriptableObject
     [Tooltip("Chasers need a big value or they stand still when the player is far away.")]
     public float detectionRadius = 10f;
     public bool canJump = true;
+    public bool usesPatrolNodes;
 
     [Header("Flying (only used if Flies is on)")]
     [Tooltip("Height above the player to hover at. 0 = fly straight at the player.")]

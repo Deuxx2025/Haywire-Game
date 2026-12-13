@@ -14,6 +14,7 @@ public class RoundSpawnManager : MonoBehaviour
     [Min(0.1f)] public float spawnInterval = 3f;
     [Min(1)] public int maxAliveEnemies = 10;
     [Min(0f)] public float interRoundDelay = 3f;
+    [SerializeField] Transform patrolContainer;
 
     [Header("Spawn Position")]
     [Tooltip("The solid floor (Ground layer). Only the highest floor in each column counts, so nothing spawns under raised walkways or slopes.")]
@@ -224,6 +225,13 @@ public class RoundSpawnManager : MonoBehaviour
         enemy.powerScale(currentRound);
         enemy.AddBonus(coreBotEscapes * hpPerEscape, coreBotEscapes * damagePerEscape);
         activeEnemies.Add(instance);
+
+        SteeringAgent agent = instance.GetComponentInChildren<SteeringAgent>();
+        if (agent != null && data.usesPatrolNodes)
+        {
+            agent.SetNodes(patrolContainer);
+        }
+
         return true;
     }
 
