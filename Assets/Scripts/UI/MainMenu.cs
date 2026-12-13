@@ -4,11 +4,11 @@ using UnityEngine.SceneManagement;
 public class MainMenu : MonoBehaviour
 {
     public string gameSceneName = "Game";
-    public string storeSceneName = "Store";
+    public string optionsSceneName = "OptionsMenu";
 
-    public void StartGame() => SceneManager.LoadScene(gameSceneName);
+    public void StartGame() => SceneTransition.LoadScene(gameSceneName);
 
-    public void OpenStore() => SceneManager.LoadScene(storeSceneName);
+    public void OpenOptionsMenu() => SceneTransition.LoadScene(optionsSceneName);
 
     public void QuitGame()
     {

@@ -101,6 +101,7 @@ public class MeowlMovement : MonoBehaviour
 
     void Update()
     {
+        if (RoundShop.IsOpen) return;
 
         if (hp > maxHp)
         {
@@ -121,7 +122,7 @@ public class MeowlMovement : MonoBehaviour
         if (hp <= 0)
         {
             gameObject.SetActive(false);
-            SceneManager.LoadScene("MainMenu");
+            SceneTransition.LoadScene("MainMenu");
         }
 
         float lessDense = stats.Get(StatType.GravityScale, baseGravity);

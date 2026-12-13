@@ -12,8 +12,16 @@ public class WeaponData : ScriptableObject
     public string weaponName;
     [Tooltip("Slash and Pierce are melee weapons, Ranged is a gun.")]
     public WeaponType type = WeaponType.Slash;
-    [Tooltip("Optional sprite for the UI.")]
+    [Tooltip("Optional sprite for the UI and the shop.")]
     public Sprite icon;
+
+    [Header("Shop")]
+    [Tooltip("Text on the shop card when it's offered as a new weapon.")]
+    [TextArea] public string description;
+    [Tooltip("Optional. Text on the shop card when it's offered as an upgrade. Empty = written automatically (Damage 3 > 3.6).")]
+    [TextArea] public string upgradeDescription;
+    [Tooltip("How often it shows up in the shop compared with other offers. 0 = never.")]
+    [Min(0)] public int shopWeight = 10;
 
     [Header("Damage")]
     [Min(0)] public float baseDamage = 2f;

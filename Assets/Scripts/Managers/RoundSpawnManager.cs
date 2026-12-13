@@ -38,6 +38,9 @@ public class RoundSpawnManager : MonoBehaviour
     [Tooltip("Extra damage every enemy gets per Core Bot that escaped.")]
     public int damagePerEscape = 1;
 
+    [Header("Shop")]
+    public RoundShop shop;
+
     [Header("Runtime (read only)")]
     public int coreBotEscapes;
     public int escapesThisRound;
@@ -130,9 +133,7 @@ public class RoundSpawnManager : MonoBehaviour
             escapesThisRound = 0;
             enemiesSpawnedThisRound = 0;
 
-            Debug.Log(
-                $"Starting Round {currentRound}: {targetCount} enemies."
-            );
+            Debug.Log($"Starting Round {currentRound}: {targetCount} enemies.");
 
             while (enemiesSpawnedThisRound < targetCount)
             {
@@ -164,6 +165,9 @@ public class RoundSpawnManager : MonoBehaviour
             }
 
             Debug.Log($"Round {currentRound} complete!");
+
+            if (shop != null)
+                yield return shop.Run();
 
             yield return new WaitForSeconds(interRoundDelay);
 

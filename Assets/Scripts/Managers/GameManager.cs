@@ -1,7 +1,9 @@
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Serialization;
 using UnityEngine.UI;
 
 public class GameManager : MonoBehaviour
@@ -9,54 +11,75 @@ public class GameManager : MonoBehaviour
     [Header("Player")]
     public GameObject Player;
     [Tooltip("Leave BOTH weapon objects active in the scene. GameManager switches the ranged one off at the start.")]
-    public GameObject MeleeWeapon, RangedWeapon;
+    [FormerlySerializedAs("MeleeWeapon")] public GameObject meleeWeaponObject;
+    [FormerlySerializedAs("RangedWeapon")] public GameObject rangedWeaponObject;
 
     [Header("Pet")]
-    public GameObject defaultPetPrefab;   // used when no pet was picked
+    [Tooltip("Used when no pet was picked in a menu.")]
+    public GameObject defaultPetPrefab;
 
-    [Header("Perks")]
+    [Header("Perk")]
     [SerializeField] PlayerStats playerStats;
-    [SerializeField] Perks PerkA;
+    [FormerlySerializedAs("PerkA")][SerializeField] Perks perk;
 
     [Header("UI colours")]
     [SerializeField] Color enableColor;
     [SerializeField] Color disableColor;
-    [Tooltip("Counter text while a pet or perk is active.")]
+    [Tooltip("Counter text while the pet or perk is active.")]
     [SerializeField] Color activeTextColor = Color.white;
-    [Tooltip("Counter text while a pet or perk is recharging.")]
+    [Tooltip("Counter text while the pet or perk is recharging.")]
     [SerializeField] Color cooldownTextColor = new Color(1f, 0.5f, 0.5f);
 
     [Header("UI icons")]
     [SerializeField] Image meleeIcon;
     [SerializeField] Image rangedIcon;
     [SerializeField] Image petIcon;
-    [SerializeField] Image perkAIcon;
-    [SerializeField] Image perkBIcon;
+    [FormerlySerializedAs("perkAIcon")][SerializeField] Image perkIcon;
 
     [Header("UI counters (TextMeshPro texts on top of the icons)")]
     [SerializeField] TMP_Text petCounter;
-    [SerializeField] TMP_Text perkACounter;
+    [FormerlySerializedAs("perkACounter")][SerializeField] TMP_Text perkCounter;
 
     [Header("Legacy (only used by Companion.cs, delete both together)")]
     public List<GameObject> EnemyPool;
 
-    readonly List<Perks> activePerks = new List<Perks>();
-    readonly AbilityTimer petTimer = new AbilityTimer();
-    readonly AbilityTimer perkATimer = new AbilityTimer();
-    readonly AbilityTimer perkBTimer = new AbilityTimer();
+    // Used by the shop
+    public MeleeWeapon Melee { get; private set; }
+    public RangedWeapon Ranged { get; private set; }
+    public GameObject CurrentPetPrefab { get; private set; }
+    public Perks CurrentPerk => perk;
+    public int PetLevel { get; private set; }    // times the current pet was upgraded
+    public int PerkLevel { get; private set; }   // times the current perk was upgraded
 
+    readonly Dictionary<Perks, Modifier> appliedPerks = new Dictionary<Perks, Modifier>();
+    AbilityTimer petTimer = new AbilityTimer();
+    AbilityTimer perkTimer = new AbilityTimer();
     GameObject activePet;
+
+    void Awake()
+    {
+        Melee = meleeWeaponObject.GetComponent<MeleeWeapon>();
+        Ranged = rangedWeaponObject.GetComponent<RangedWeapon>();
+
+        CurrentPetPrefab = PetSelection.selectedPetPrefab != null
+            ? PetSelection.selectedPetPrefab
+            : defaultPetPrefab;
+    }
 
     void Start()
     {
-        // Passive perks (duration 0) are on for the whole game
-        if (PerkA != null && PerkA.duration == 0) ApplyPerk(PerkA);
+        // A passive perk (duration 0) is on for as long as you have it
+        if (perk != null && perk.duration <= 0f)
+            ApplyPerk(perk);
 
         SelectMelee();
+        RefreshIcons();
     }
 
     void Update()
     {
+        if (RoundShop.IsOpen) return;   // no weapon swaps, summons or perks while shopping
+
         // Weapons
         if (Input.GetKeyDown(KeyCode.Alpha1)) SelectMelee();
         if (Input.GetKeyDown(KeyCode.Alpha2)) SelectRanged();
@@ -65,28 +88,28 @@ public class GameManager : MonoBehaviour
         if (activePet == null) petTimer.EndEarly();
         if (Input.GetKeyDown(KeyCode.Alpha3) && petTimer.IsReady) SummonPet();
 
-        // Active perks
-        if (Input.GetKeyDown(KeyCode.Alpha4)) UseActivePerk(PerkA, perkATimer);
+        // Perk
+        if (Input.GetKeyDown(KeyCode.Alpha4)) UseActivePerk();
 
         // UI
-        UpdateSlot(petIcon, petCounter, petTimer, null);
-        UpdateSlot(perkAIcon, perkACounter, perkATimer, PerkA);
+        UpdateSlot(petIcon, petCounter, petTimer, CurrentPetPrefab != null, false);
+        UpdateSlot(perkIcon, perkCounter, perkTimer, perk != null, perk != null && perk.duration <= 0f);
     }
 
     // ---------- Weapons ----------
 
     void SelectMelee()
     {
-        RangedWeapon.SetActive(false);
-        MeleeWeapon.SetActive(true);
+        rangedWeaponObject.SetActive(false);
+        meleeWeaponObject.SetActive(true);
         meleeIcon.color = enableColor;
         rangedIcon.color = disableColor;
     }
 
     void SelectRanged()
     {
-        MeleeWeapon.SetActive(false);
-        RangedWeapon.SetActive(true);
+        meleeWeaponObject.SetActive(false);
+        rangedWeaponObject.SetActive(true);
         meleeIcon.color = disableColor;
         rangedIcon.color = enableColor;
     }
@@ -95,71 +118,136 @@ public class GameManager : MonoBehaviour
 
     void SummonPet()
     {
-        GameObject prefab = PetSelection.selectedPetPrefab != null
-            ? PetSelection.selectedPetPrefab
-            : defaultPetPrefab;
+        if (CurrentPetPrefab == null) return;
 
-        if (prefab == null) return;
-
-        activePet = Instantiate(prefab, Player.transform.position + Vector3.right * 3f, Quaternion.identity);
+        activePet = Instantiate(CurrentPetPrefab, Player.transform.position + Vector3.right * 3f, Quaternion.identity);
 
         Pet pet = activePet.GetComponent<Pet>();
+        pet.SetLevel(PetLevel);              // before Init, so the upgraded duration is used
         pet.Init(Player.transform);
-        petTimer.Use(pet.duration, pet.cooldown);
+        petTimer.Use(pet.DurationAt(PetLevel), pet.CooldownAt(PetLevel));
     }
 
-    // ---------- Perks ----------
-
-    void UseActivePerk(Perks perk, AbilityTimer timer)
+    // The shop swaps the pet. A pet that's already out finishes its run; the next summon is the new one.
+    public void SetPet(GameObject petPrefab)
     {
-        if (perk == null || perk.duration <= 0f || !timer.IsReady) return;
+        CurrentPetPrefab = petPrefab;
+        PetLevel = 0;
+
+        RefreshIcons();
+    }
+
+    // The shop upgrades the current pet. It takes effect from the next summon.
+    public void UpgradePet()
+    {
+        Pet pet = CurrentPetPrefab != null ? CurrentPetPrefab.GetComponent<Pet>() : null;
+        if (pet == null || PetLevel >= pet.maxUpgrades) return;
+
+        PetLevel++;
+    }
+
+    // ---------- Perk ----------
+
+    void UseActivePerk()
+    {
+        if (perk == null || perk.duration <= 0f || !perkTimer.IsReady) return;
 
         ApplyPerk(perk);
-        timer.Use(perk.duration, perk.cooldown);
+        perkTimer.Use(perk.DurationAt(PerkLevel), perk.CooldownAt(PerkLevel));
     }
 
-    public void ApplyPerk(Perks perk)
+    // The shop swaps the perk. The old one stops working right away, the new one is ready.
+    public void SetPerk(Perks newPerk)
     {
-        if (activePerks.Contains(perk)) return;
-        activePerks.Add(perk);
+        if (perk != null) RemovePerk(perk);
 
-        Modifier m = new Modifier { add = perk.add, mult = perk.mult };
-        playerStats.AddModifier(perk.stat, m);
+        // If the old perk was still running, it ends now, so its recharge starts now
+        if (perkTimer.IsActive) perkTimer.EndEarly();
 
-        if (perk.healOnApply)
+        perk = newPerk;
+        PerkLevel = 0;
+
+        if (perk != null && perk.duration <= 0f)
+            ApplyPerk(perk);   // passive: on straight away, recharges don't apply to it
+
+        RefreshIcons();
+    }
+
+    // The shop upgrades the current perk. A passive perk gets stronger straight away,
+    // an active one from its next use.
+    public void UpgradePerk()
+    {
+        if (perk == null || PerkLevel >= perk.maxUpgrades) return;
+
+        PerkLevel++;
+
+        if (perk.duration <= 0f)
         {
-            Player.GetComponent<MeowlMovement>().Heal(perk.add);
+            RemovePerk(perk);
+            ApplyPerk(perk);
         }
-
-        if (perk.duration > 0f)
-            StartCoroutine(RemoveAfter(perk, m));
-
-        Debug.Log("The player has received a boost on: " + perk.stat + " and adds this amount: " + perk.add);
     }
 
-    public IEnumerator RemoveAfter(Perks perk, Modifier m)
+    public void ApplyPerk(Perks p)
     {
-        yield return new WaitForSeconds(perk.duration);
-        playerStats.RemoveModifier(perk.stat, m);
-        activePerks.Remove(perk);
-        Debug.Log("The player returns back to normal");
+        if (appliedPerks.ContainsKey(p)) return;
+
+        Modifier m = new Modifier { add = p.AddAt(PerkLevel), mult = p.MultAt(PerkLevel) };
+        playerStats.AddModifier(p.stat, m);
+        appliedPerks[p] = m;
+
+        if (p.duration > 0f)
+            StartCoroutine(RemoveAfter(p, p.DurationAt(PerkLevel)));
+    }
+
+    IEnumerator RemoveAfter(Perks p, float seconds)
+    {
+        yield return new WaitForSeconds(seconds);
+        RemovePerk(p);
+    }
+
+    void RemovePerk(Perks p)
+    {
+        if (appliedPerks.TryGetValue(p, out Modifier m))
+        {
+            playerStats.RemoveModifier(p.stat, m);
+            appliedPerks.Remove(p);
+        }
     }
 
     // ---------- UI ----------
 
-    // Ready: bright icon, no counter. Active: dim icon, seconds left in white.
-    // Recharging: dim icon, seconds until ready in the cooldown colour.
-    void UpdateSlot(Image icon, TMP_Text counter, AbilityTimer timer, Perks perk)
+    // Puts each item's Icon (if it has one) on the HUD, so the HUD shows what you currently have
+    public void RefreshIcons()
     {
-        bool passive = perk != null && perk.duration <= 0f;
-        bool ready = passive || timer.IsReady;
+        if (meleeIcon != null && Melee != null && Melee.data != null && Melee.data.icon != null)
+            meleeIcon.sprite = Melee.data.icon;
+
+        if (rangedIcon != null && Ranged != null && Ranged.data != null && Ranged.data.icon != null)
+            rangedIcon.sprite = Ranged.data.icon;
+
+        if (petIcon != null && CurrentPetPrefab != null)
+        {
+            Pet pet = CurrentPetPrefab.GetComponent<Pet>();
+            if (pet != null && pet.icon != null) petIcon.sprite = pet.icon;
+        }
+
+        if (perkIcon != null && perk != null && perk.icon != null)
+            perkIcon.sprite = perk.icon;
+    }
+
+    // Ready: bright icon, no counter. Active: dim icon, seconds left in white.
+    // Recharging: dim icon, seconds until ready in the cooldown colour. Nothing equipped: dim, no counter.
+    void UpdateSlot(Image icon, TMP_Text counter, AbilityTimer timer, bool hasItem, bool passive)
+    {
+        bool ready = hasItem && (passive || timer.IsReady);
 
         if (icon != null)
             icon.color = ready ? enableColor : disableColor;
 
         if (counter == null) return;
 
-        if (ready)
+        if (!hasItem || ready)
         {
             counter.enabled = false;
             return;
@@ -175,7 +263,7 @@ public class GameManager : MonoBehaviour
 }
 
 // Tracks one pet or perk slot: Active for its duration, then Cooldown, then Ready again.
-// Uses game time, so it pauses during hit freezes like everything else.
+// Uses game time, so it pauses during hit freezes and while the shop is open.
 public class AbilityTimer
 {
     float activeUntil = float.NegativeInfinity;
