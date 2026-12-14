@@ -21,10 +21,10 @@ MonoBehaviour:
   baseDamage: 1.5
   damagePerUpgrade: 0.2
   maxUpgrades: 4
-  knockback: 0
-  knockbackStun: 0.25
+  knockback: 0.01
+  knockbackStun: 1
   cooldown: 0.1
-  range: 1.4
+  range: 2
   slashArc: 120
   pierceWidth: 0.5
   hitDelay: 0.05

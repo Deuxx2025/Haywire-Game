@@ -56,6 +56,8 @@ public class GameManager : MonoBehaviour
     AbilityTimer perkTimer = new AbilityTimer();
     GameObject activePet;
 
+    bool pauseGame;
+
     void Awake()
     {
         Melee = meleeWeaponObject.GetComponent<MeleeWeapon>();
@@ -83,6 +85,12 @@ public class GameManager : MonoBehaviour
         // Weapons
         if (Input.GetKeyDown(KeyCode.Alpha1)) SelectMelee();
         if (Input.GetKeyDown(KeyCode.Alpha2)) SelectRanged();
+
+        if (Input.GetKeyDown(KeyCode.Tab))
+        {
+            pauseGame = !pauseGame;
+            Time.timeScale = pauseGame ? 0f : 1f;
+        }
 
         // Pet. If it left early (the Cow runs off screen), its cooldown starts now.
         if (activePet == null) petTimer.EndEarly();

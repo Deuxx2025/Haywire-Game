@@ -110,6 +110,9 @@ public class MeowlMovement : MonoBehaviour
 
         maxHp = stats.Get(StatType.HealthAugment, baseMaxHp + overhealBonus);
 
+        unitHP = hp/maxHp;
+        healthBar.fillAmount = unitHP;
+
         xInput = Input.GetAxisRaw("Horizontal");
         CheckGround();
 
@@ -141,8 +144,6 @@ public class MeowlMovement : MonoBehaviour
             print("Perk Activated, heling");
         }
 
-        unitHP = hp/maxHp;
-        healthBar.fillAmount = unitHP;
     }
 
     void FixedUpdate()
