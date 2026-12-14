@@ -121,8 +121,13 @@ public class MeowlMovement : MonoBehaviour
 
         if (hp <= 0)
         {
+            if (GameEndManager.Instance != null)
+                GameEndManager.Instance.PlayerDied();
+            else
+                SceneTransition.LoadScene("MainMenu");
+
             gameObject.SetActive(false);
-            SceneTransition.LoadScene("MainMenu");
+            return;
         }
 
         float lessDense = stats.Get(StatType.GravityScale, baseGravity);

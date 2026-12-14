@@ -67,7 +67,8 @@ public class RangedWeapon : PlayerWeapon
 
     void Update()
     {
-        if (data == null || RoundShop.IsOpen) return;   // clicking a shop card mustn't fire the gun
+        // Clicking a shop card or a pause menu button mustn't fire the gun
+        if (data == null || RoundShop.IsOpen || PauseMenu.IsPaused) return;
 
         UpdateAim();
         UpdateReload();
@@ -192,7 +193,7 @@ public class RangedWeapon : PlayerWeapon
     void UpdateUI()
     {
         if (bulletsDisplay != null)
-            bulletsDisplay.text = $"{bulletsLeft}/{data.magazineSize}";
+            bulletsDisplay.text = $"{bulletsLeft}";
 
         if (warningDisplay != null)
         {

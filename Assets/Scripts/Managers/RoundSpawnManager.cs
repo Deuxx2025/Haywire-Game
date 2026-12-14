@@ -41,6 +41,9 @@ public class RoundSpawnManager : MonoBehaviour
     [Header("Shop")]
     public RoundShop shop;
 
+    [Header("Game end")]
+    public GameEndManager gameEnd;
+
     [Header("Runtime (read only)")]
     public int coreBotEscapes;
     public int escapesThisRound;
@@ -165,6 +168,9 @@ public class RoundSpawnManager : MonoBehaviour
             }
 
             Debug.Log($"Round {currentRound} complete!");
+
+            if (gameEnd != null)
+                gameEnd.OnRoundComplete(currentRound);
 
             if (shop != null)
                 yield return shop.Run();
@@ -396,5 +402,10 @@ public class RoundSpawnManager : MonoBehaviour
         }
 
         return count;
+    }
+
+    public void StopRounds()
+    {
+        StopAllCoroutines();
     }
 }

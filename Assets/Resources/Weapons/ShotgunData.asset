@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: ShotgunData
   m_EditorClassIdentifier: Assembly-CSharp::WeaponData
   weaponName: Shotgun
-  type: 0
+  type: 2
   icon: {fileID: -1955989766, guid: 471d0300af08f0345a86ed6fe14f1071, type: 3}
   description: The ol' reliable
   upgradeDescription: 

@@ -18,6 +18,8 @@ public class PlayerAnimation : MonoBehaviour
 
     void Update()
     {
+        if (RoundShop.IsOpen || PauseMenu.IsPaused) return;   // keep the pose the farmer had when the game paused
+
         float moveX = Input.GetAxisRaw("Horizontal");
 
         if (moveX > 0) facingRight = true;

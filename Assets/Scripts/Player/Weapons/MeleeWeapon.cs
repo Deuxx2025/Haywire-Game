@@ -45,7 +45,8 @@ public class MeleeWeapon : PlayerWeapon
 
     void Update()
     {
-        if (data == null || RoundShop.IsOpen) return;   // clicking a shop card mustn't swing the weapon
+        // Clicking a shop card or a pause menu button mustn't swing the weapon
+        if (data == null || RoundShop.IsOpen || PauseMenu.IsPaused) return;
 
         UpdateAim();
 

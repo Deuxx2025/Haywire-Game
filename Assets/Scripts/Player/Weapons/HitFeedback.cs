@@ -115,7 +115,8 @@ public class HitFeedback : MonoBehaviour
         if (impactVolume != null)
             impactVolume.weight = 0f;
 
-        Time.timeScale = 1f;
+        // If the player paused during the freeze, stay paused
+        Time.timeScale = PauseMenu.IsPaused ? 0f : 1f;
         freezeRoutine = null;
     }
 }

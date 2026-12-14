@@ -30,6 +30,7 @@ public class SceneTransition : MonoBehaviour
 
     RectTransform canvasRect;
     RectTransform wipe;
+    Image wipeImage;
     bool busy;
 
     public static bool IsTransitioning => instance != null && instance.busy;
@@ -39,7 +40,17 @@ public class SceneTransition : MonoBehaviour
         if (instance == null) Create();
         if (instance.busy) return;   // already changing scene: ignore double clicks
 
-        instance.StartCoroutine(instance.Run(sceneName));
+        instance.StartCoroutine(instance.Run(sceneName, 0f));
+    }
+
+    // Same, but the screen FADES to black over fadeDuration seconds instead of the wipe sliding in
+    // (the escape ending). The new scene is still revealed with the wipe sliding out to the left.
+    public static void FadeAndLoad(string sceneName, float fadeDuration)
+    {
+        if (instance == null) Create();
+        if (instance.busy) return;
+
+        instance.StartCoroutine(instance.Run(sceneName, fadeDuration));
     }
 
     // Builds its own Canvas and black Image in code
@@ -66,16 +77,26 @@ public class SceneTransition : MonoBehaviour
 
         instance.canvasRect = (RectTransform)root.transform;
         instance.wipe = rect;
+        instance.wipeImage = wipeObject.GetComponent<Image>();
         wipeObject.SetActive(false);
     }
 
-    IEnumerator Run(string sceneName)
+    IEnumerator Run(string sceneName, float fadeDuration)
     {
         busy = true;
         wipe.gameObject.SetActive(true);
 
-        // 1. In from the right
-        yield return Slide(1f, 0f, CoverDuration);
+        // 1. Cover the screen: fade in place, or slide in from the right
+        if (fadeDuration > 0f)
+        {
+            SetPosition(0f);
+            yield return Fade(0f, 1f, fadeDuration);
+        }
+        else
+        {
+            SetAlpha(1f);
+            yield return Slide(1f, 0f, CoverDuration);
+        }
 
         // 2. Load while the screen is black
         AsyncOperation load = SceneManager.LoadSceneAsync(sceneName);
@@ -128,9 +149,28 @@ public class SceneTransition : MonoBehaviour
         SetPosition(to);
     }
 
+    IEnumerator Fade(float from, float to, float duration)
+    {
+        float t = 0f;
+
+        while (t < duration)
+        {
+            t += Mathf.Min(Time.unscaledDeltaTime, MaxStep);
+            SetAlpha(Mathf.Lerp(from, to, Mathf.Clamp01(t / duration)));
+            yield return null;
+        }
+
+        SetAlpha(to);
+    }
+
     void SetPosition(float screens)
     {
         float width = canvasRect.rect.width > 0f ? canvasRect.rect.width : Screen.width;
         wipe.anchoredPosition = new Vector2(width * screens, 0f);
+    }
+
+    void SetAlpha(float alpha)
+    {
+        wipeImage.color = new Color(WipeColor.r, WipeColor.g, WipeColor.b, alpha);
     }
 }
