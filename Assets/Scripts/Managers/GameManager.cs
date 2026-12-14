@@ -86,11 +86,6 @@ public class GameManager : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.Alpha1)) SelectMelee();
         if (Input.GetKeyDown(KeyCode.Alpha2)) SelectRanged();
 
-        if (Input.GetKeyDown(KeyCode.Tab))
-        {
-            pauseGame = !pauseGame;
-            Time.timeScale = pauseGame ? 0f : 1f;
-        }
 
         // Pet. If it left early (the Cow runs off screen), its cooldown starts now.
         if (activePet == null) petTimer.EndEarly();

@@ -3972,7 +3972,7 @@ MonoBehaviour:
   healthBar: {fileID: 1724198099}
   xInput: 0
   hp: 10
-  maxHp: 10
+  maxHp: 100
   baseMaxHp: 10
   overhealBonus: 0
   stats: {fileID: 0}
@@ -5131,7 +5131,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &639194713
 RectTransform:
   m_ObjectHideFlags: 0

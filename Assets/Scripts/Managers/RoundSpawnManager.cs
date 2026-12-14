@@ -177,6 +177,9 @@ public class RoundSpawnManager : MonoBehaviour
 
             yield return new WaitForSeconds(interRoundDelay);
 
+            float difference = player.GetComponent<MeowlMovement>().maxHp - player.GetComponent<MeowlMovement>().hp;
+            player.GetComponent<MeowlMovement>().Heal(difference * 0.5f);
+
             currentRound++;
         }
     }
