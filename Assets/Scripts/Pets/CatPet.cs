@@ -94,7 +94,7 @@ public class CatPet : Pet
 
         if (reachedPlayer)
         {
-            _rb.linearVelocity = Vector2.zero;
+            _rb.linearVelocity = new Vector2 (0, _rb.linearVelocity.y);
         }
 
         float dist = Vector2.Distance(transform.position, player.position);
