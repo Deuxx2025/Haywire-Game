@@ -104,12 +104,13 @@ public class MeowlMovement : MonoBehaviour
     {
         if (RoundShop.IsOpen) return;
 
-        if (hp > maxHp)
+        maxHp = stats.Get(StatType.HealthAugment, baseMaxHp + overhealBonus);
+
+        if (hp > maxHp || stats.Get(StatType.HealthAugment, baseMaxHp) > baseMaxHp + overhealBonus)
         {
             hp = maxHp;
+            Debug.Log(stats.Get(StatType.HealthAugment, baseMaxHp));
         }
-
-        maxHp = stats.Get(StatType.HealthAugment, baseMaxHp + overhealBonus);
 
         unitHP = hp/maxHp;
         healthBar.fillAmount = unitHP;

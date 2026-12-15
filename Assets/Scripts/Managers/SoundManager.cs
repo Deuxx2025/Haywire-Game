@@ -11,7 +11,7 @@ using UnityEngine.Audio;
 public static class SoundManager
 {
     const string MixerName = "GameMixer";   // name of the Audio Mixer asset in a Resources folder
-    const string SoundGroupName = "Sound";  // its group for sound effects
+    const string SoundGroupName = "Sounds";  // its group for sound effects
     const int Voices = 16;                  // how many sounds can play at the same time
 
     // The same sound started twice within this many seconds only plays once
