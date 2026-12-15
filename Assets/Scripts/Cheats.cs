@@ -1,11 +1,6 @@
 using TMPro;
 using UnityEngine;
 
-// Showcase / testing cheats for the Game scene. Put it on any object in the Game scene.
-//   F1: invulnerability on/off
-//   F2: skip to the end of the exit round (round 10): every enemy blows up, the exit door
-//       appears and round 11 starts, so you can walk out and survive
-// For the final version of the game, untick "Cheats Enabled" (or remove the component).
 public class Cheats : MonoBehaviour
 {
     public static bool Invulnerable { get; private set; }
