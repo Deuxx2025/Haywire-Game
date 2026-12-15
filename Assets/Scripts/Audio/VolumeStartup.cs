@@ -1,31 +1,53 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.Audio;
-
-// Applies the saved Music and Sound volumes as soon as the game starts, in any scene.
+using UnityEngine.SceneManagement;
 
 public class VolumeStartup : MonoBehaviour
 {
     const string MixerName = "GameMixer";
 
+    static AudioMixer mixer;   // static reference: keeps the mixer from being unloaded
+
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     static void Create()
     {
-        new GameObject("VolumeStartup").AddComponent<VolumeStartup>();
+        GameObject root = new GameObject("VolumeStartup");
+        DontDestroyOnLoad(root);
+        root.AddComponent<VolumeStartup>();
     }
 
-    IEnumerator Start()
+    void Awake()
     {
-        // The Audio Mixer ignores changes made too early, so wait one frame
-        yield return null;
+        mixer = Resources.Load<AudioMixer>(MixerName);
 
-        AudioMixer mixer = Resources.Load<AudioMixer>(MixerName);
+        if (mixer == null)
+            Debug.LogWarning($"VolumeStartup: '{MixerName}' wasn't found in a Resources folder, so saved volumes won't be applied.");
+
+        SceneManager.sceneLoaded += OnSceneLoaded;
+    }
+
+    void OnDestroy()
+    {
+        SceneManager.sceneLoaded -= OnSceneLoaded;
+    }
+
+    void Start()
+    {
+        StartCoroutine(ApplyNextFrame());   // the first scene
+    }
+
+    void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        StartCoroutine(ApplyNextFrame());   // every scene after that
+    }
+
+    IEnumerator ApplyNextFrame()
+    {
+        // The Audio Mixer ignores changes made too early in a scene, so wait one frame
+        yield return null;
 
         if (mixer != null)
             VolumeSettings.Apply(mixer);
-        else
-            Debug.LogWarning($"VolumeStartup: '{MixerName}' wasn't found in a Resources folder, so saved volumes weren't applied.");
-
-        Destroy(gameObject);
     }
 }
