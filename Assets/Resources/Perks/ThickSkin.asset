@@ -20,7 +20,7 @@ MonoBehaviour:
   healOnApply: 1
   perkName: Thick Skin
   icon: {fileID: 7843416716369364892, guid: 471d0300af08f0345a86ed6fe14f1071, type: 3}
-  description: Gain some extra health that expires with time.
+  description: Heal to full and gain a little bit extra.
   upgradeDescription: 
   shopWeight: 10
   maxUpgrades: 4

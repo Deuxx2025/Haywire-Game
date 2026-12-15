@@ -16,7 +16,7 @@ MonoBehaviour:
   type: 2
   icon: {fileID: -1955989766, guid: 471d0300af08f0345a86ed6fe14f1071, type: 3}
   shootSound: {fileID: 8300000, guid: 69a861c5a11cdc748848b89d995932c7, type: 3}
-  reloadSound: {fileID: 8300000, guid: e21845f7e2511fb40987434f6b567ffb, type: 3}
+  reloadSound: {fileID: 8300000, guid: d426741706e6ce242b52442a680e399c, type: 3}
   hitSound: {fileID: 0}
   description: The ol' reliable
   upgradeDescription: 

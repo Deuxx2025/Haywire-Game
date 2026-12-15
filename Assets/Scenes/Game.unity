@@ -844,9 +844,9 @@ MonoBehaviour:
   Player: {fileID: 366307498}
   meleeWeaponObject: {fileID: 1099815417}
   rangedWeaponObject: {fileID: 397769866}
-  defaultPetPrefab: {fileID: 2222407619002118090, guid: 8984109bc91e95d448b89ef4134d5cf5, type: 3}
+  defaultPetPrefab: {fileID: 2222407619002118090, guid: ea844f98ecd5a61498b44bfcf09b1e7f, type: 3}
   playerStats: {fileID: 366307506}
-  perk: {fileID: 11400000, guid: 94adc0ea45913f8458d7e4adc3687596, type: 2}
+  perk: {fileID: 11400000, guid: 11cc0069a67377945a7b08eb2cc7c833, type: 2}
   enableColor: {r: 1, g: 1, b: 1, a: 1}
   disableColor: {r: 0.3019608, g: 0.3019608, b: 0.3019608, a: 1}
   activeTextColor: {r: 1, g: 1, b: 1, a: 1}
