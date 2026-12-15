@@ -20,7 +20,7 @@ MonoBehaviour:
   hitSound: {fileID: 0}
   description: Negative voltage to suck the life out of them
   upgradeDescription: 
-  shopWeight: 10
+  shopWeight: 15
   baseDamage: 0.5
   damagePerUpgrade: 0.2
   maxUpgrades: 4

@@ -22,7 +22,7 @@ MonoBehaviour:
   icon: {fileID: 7843416716369364892, guid: 471d0300af08f0345a86ed6fe14f1071, type: 3}
   description: Gain extra damage in your melee and ranged weapons.
   upgradeDescription: 
-  shopWeight: 10
+  shopWeight: 80
   maxUpgrades: 4
   effectPerUpgrade: 0.25
   durationPerUpgrade: 1

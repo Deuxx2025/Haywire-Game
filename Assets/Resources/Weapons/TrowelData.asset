@@ -20,7 +20,7 @@ MonoBehaviour:
   hitSound: {fileID: 8300000, guid: e890ddcda24cc21448e91c501fdeed1b, type: 3}
   description: It's not a knife but it's fine for a stabbing
   upgradeDescription: 
-  shopWeight: 10
+  shopWeight: 43
   baseDamage: 1.5
   damagePerUpgrade: 0.2
   maxUpgrades: 4

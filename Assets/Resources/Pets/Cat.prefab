@@ -124,7 +124,7 @@ MonoBehaviour:
   icon: {fileID: 1114808802, guid: 471d0300af08f0345a86ed6fe14f1071, type: 3}
   description: Its purrs heal you when you're nearby.
   upgradeDescription: 
-  shopWeight: 10
+  shopWeight: 76
   maxUpgrades: 4
   durationPerUpgrade: 3
   cooldownReductionPerUpgrade: 2

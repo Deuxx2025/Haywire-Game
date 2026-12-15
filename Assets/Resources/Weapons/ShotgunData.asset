@@ -20,7 +20,7 @@ MonoBehaviour:
   hitSound: {fileID: 0}
   description: The ol' reliable
   upgradeDescription: 
-  shopWeight: 10
+  shopWeight: 32
   baseDamage: 3
   damagePerUpgrade: 0.2
   maxUpgrades: 4

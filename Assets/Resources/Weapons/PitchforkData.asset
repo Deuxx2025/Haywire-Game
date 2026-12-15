@@ -20,7 +20,7 @@ MonoBehaviour:
   hitSound: {fileID: 8300000, guid: e890ddcda24cc21448e91c501fdeed1b, type: 3}
   description: Perfect for dealing damage but a little slow
   upgradeDescription: 
-  shopWeight: 10
+  shopWeight: 41
   baseDamage: 4.5
   damagePerUpgrade: 0.2
   maxUpgrades: 4

@@ -20,7 +20,7 @@ MonoBehaviour:
   hitSound: {fileID: 0}
   description: Quite violent social distancing
   upgradeDescription: 
-  shopWeight: 10
+  shopWeight: 29
   baseDamage: 1.5
   damagePerUpgrade: 0.2
   maxUpgrades: 4

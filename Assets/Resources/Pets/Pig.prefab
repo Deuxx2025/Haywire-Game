@@ -122,7 +122,7 @@ MonoBehaviour:
   icon: {fileID: 1114808802, guid: 471d0300af08f0345a86ed6fe14f1071, type: 3}
   description: Eats like an animal, sleeps like a stone.
   upgradeDescription: 
-  shopWeight: 10
+  shopWeight: 55
   maxUpgrades: 4
   durationPerUpgrade: 3
   cooldownReductionPerUpgrade: 2

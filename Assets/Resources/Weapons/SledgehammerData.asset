@@ -20,13 +20,13 @@ MonoBehaviour:
   hitSound: {fileID: 8300000, guid: e890ddcda24cc21448e91c501fdeed1b, type: 3}
   description: Specialized for retiring equipment
   upgradeDescription: 
-  shopWeight: 10
+  shopWeight: 31
   baseDamage: 8
   damagePerUpgrade: 0.2
   maxUpgrades: 4
   knockback: 2
   knockbackStun: 0.5
-  cooldown: 2
+  cooldown: 1.5
   range: 3
   slashArc: 360
   pierceWidth: 0.6

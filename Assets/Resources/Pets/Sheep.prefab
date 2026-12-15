@@ -122,7 +122,7 @@ MonoBehaviour:
   icon: {fileID: 1114808802, guid: 471d0300af08f0345a86ed6fe14f1071, type: 3}
   description: You should jump on its back. It's kind of bouncy!
   upgradeDescription: 
-  shopWeight: 10
+  shopWeight: 30
   maxUpgrades: 4
   durationPerUpgrade: 3
   cooldownReductionPerUpgrade: 2
