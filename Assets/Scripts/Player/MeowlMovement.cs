@@ -17,6 +17,7 @@ public class MeowlMovement : MonoBehaviour
     public float overhealBonus;
     private float baseGravity;
     private float jumpVelocity;
+    public AudioClip hitSound;
     public PlayerStats stats;
     public Enemy Enemy;
     //public Image healthBar;
@@ -288,9 +289,11 @@ public class MeowlMovement : MonoBehaviour
 
     public void TakeDamage(float amount)
     {
+        if (Cheats.Invulnerable) return;
         if (Time.time < invulnerableUntil) return;
 
         hp -= amount;
+        SoundManager.Play(hitSound, 1f, 0.05f);
         invulnerableUntil = Time.time + invulnerabilityTime;
     }
 

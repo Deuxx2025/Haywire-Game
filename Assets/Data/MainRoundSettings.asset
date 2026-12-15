@@ -14,21 +14,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RoundSettings
   rounds:
   - roundNumber: 1
-    enemyCount: 1
+    enemyCount: 8
     enemyWeights:
     - enemyData: {fileID: 11400000, guid: 5fcbd20811cb5814fa07d937b232fb82, type: 2}
       weight: 70
     - enemyData: {fileID: 11400000, guid: 4ad0f9984bbaf7e48b6e4293d4ef0aea, type: 2}
       weight: 30
   - roundNumber: 2
-    enemyCount: 10
+    enemyCount: 12
     enemyWeights:
     - enemyData: {fileID: 11400000, guid: 4ad0f9984bbaf7e48b6e4293d4ef0aea, type: 2}
       weight: 50
     - enemyData: {fileID: 11400000, guid: 5fcbd20811cb5814fa07d937b232fb82, type: 2}
       weight: 50
   - roundNumber: 3
-    enemyCount: 13
+    enemyCount: 16
     enemyWeights:
     - enemyData: {fileID: 11400000, guid: 4ad0f9984bbaf7e48b6e4293d4ef0aea, type: 2}
       weight: 45
@@ -37,7 +37,7 @@ MonoBehaviour:
     - enemyData: {fileID: 11400000, guid: 299e5164702da7c468be3399c1914c2d, type: 2}
       weight: 20
   - roundNumber: 4
-    enemyCount: 16
+    enemyCount: 20
     enemyWeights:
     - enemyData: {fileID: 11400000, guid: 5fcbd20811cb5814fa07d937b232fb82, type: 2}
       weight: 25
@@ -48,7 +48,7 @@ MonoBehaviour:
     - enemyData: {fileID: 11400000, guid: 495dddb2fee507a438daf0d53a3bf867, type: 2}
       weight: 15
   - roundNumber: 5
-    enemyCount: 19
+    enemyCount: 24
     enemyWeights:
     - enemyData: {fileID: 11400000, guid: 5fcbd20811cb5814fa07d937b232fb82, type: 2}
       weight: 15
@@ -61,7 +61,7 @@ MonoBehaviour:
     - enemyData: {fileID: 11400000, guid: b6ebc7faa56980d4eb2db17c2cadb14e, type: 2}
       weight: 10
   - roundNumber: 6
-    enemyCount: 22
+    enemyCount: 28
     enemyWeights:
     - enemyData: {fileID: 11400000, guid: 5fcbd20811cb5814fa07d937b232fb82, type: 2}
       weight: 10
@@ -76,7 +76,7 @@ MonoBehaviour:
     - enemyData: {fileID: 11400000, guid: a91d559c529336943bdf37d3b27fb451, type: 2}
       weight: 10
   - roundNumber: 7
-    enemyCount: 25
+    enemyCount: 32
     enemyWeights:
     - enemyData: {fileID: 11400000, guid: 5fcbd20811cb5814fa07d937b232fb82, type: 2}
       weight: 10
@@ -93,7 +93,7 @@ MonoBehaviour:
     - enemyData: {fileID: 11400000, guid: a2af08f7d3e047544b5fc1ae611cb960, type: 2}
       weight: 8
   - roundNumber: 8
-    enemyCount: 28
+    enemyCount: 36
     enemyWeights:
     - enemyData: {fileID: 11400000, guid: 5fcbd20811cb5814fa07d937b232fb82, type: 2}
       weight: 5
@@ -112,7 +112,7 @@ MonoBehaviour:
     - enemyData: {fileID: 11400000, guid: e1146f1241207584dacbd8f18682c66a, type: 2}
       weight: 5
   - roundNumber: 9
-    enemyCount: 32
+    enemyCount: 40
     enemyWeights:
     - enemyData: {fileID: 11400000, guid: 5fcbd20811cb5814fa07d937b232fb82, type: 2}
       weight: 5
@@ -131,7 +131,7 @@ MonoBehaviour:
     - enemyData: {fileID: 11400000, guid: e1146f1241207584dacbd8f18682c66a, type: 2}
       weight: 8
   - roundNumber: 10
-    enemyCount: 36
+    enemyCount: 44
     enemyWeights:
     - enemyData: {fileID: 11400000, guid: 5fcbd20811cb5814fa07d937b232fb82, type: 2}
       weight: 5
@@ -149,4 +149,4 @@ MonoBehaviour:
       weight: 15
     - enemyData: {fileID: 11400000, guid: e1146f1241207584dacbd8f18682c66a, type: 2}
       weight: 10
-  enemiesPerRoundAfter10: 25
+  enemiesPerRoundAfter10: 50

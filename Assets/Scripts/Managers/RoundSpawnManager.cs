@@ -411,4 +411,25 @@ public class RoundSpawnManager : MonoBehaviour
     {
         StopAllCoroutines();
     }
+
+    public void SkipToAfterRound(int round)
+    {
+        StopAllCoroutines();
+
+        foreach (GameObject enemyObject in activeEnemies)
+        {
+            if (enemyObject == null) continue;
+
+            Enemy enemy = enemyObject.GetComponent<Enemy>();
+            if (enemy != null) enemy.Die(false);
+            else Destroy(enemyObject);
+        }
+        activeEnemies.Clear();
+
+        if (gameEnd != null)
+            gameEnd.OnRoundComplete(round);
+
+        currentRound = round + 1;
+        StartCoroutine(RunRounds());
+    }
 }

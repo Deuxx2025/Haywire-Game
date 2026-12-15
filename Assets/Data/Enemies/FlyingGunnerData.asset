@@ -23,11 +23,14 @@ MonoBehaviour:
   explosionDamage: 6
   deathEffectPrefab: {fileID: 9107584873493893132, guid: ed9ea56c85bc9154c948c6f3707dcb8a, type: 3}
   deathEffectScale: 1
+  deathSound: {fileID: 8300000, guid: fe4e318500454e241af477951b78c134, type: 3}
+  attackSound: {fileID: 0}
   movementBehavior: 0
   speed: 10
   maxForce: 20
   detectionRadius: 100
   canJump: 1
+  usesPatrolNodes: 0
   hoverHeight: 3
   preferredDistance: 8
   distanceTolerance: 1

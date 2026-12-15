@@ -14,18 +14,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
   enemyName: TinyBot
   prefab: {fileID: 8210157938054974763, guid: 6bfa4390879476848bd26e291e841839, type: 3}
+  knockbackResistance: 0
   maxHp: 1
   damage: 1
   scalesWithRound: 1
   dieOnPlayerHit: 1
   contactDamageInterval: 1
-  movementBehavior: 0
+  explosionDamage: 6
   deathEffectPrefab: {fileID: 9107584873493893132, guid: ed9ea56c85bc9154c948c6f3707dcb8a, type: 3}
   deathEffectScale: 1
+  deathSound: {fileID: 8300000, guid: fe4e318500454e241af477951b78c134, type: 3}
+  attackSound: {fileID: 0}
+  movementBehavior: 0
   speed: 10
   maxForce: 20
   detectionRadius: 100
   canJump: 1
+  usesPatrolNodes: 0
   hoverHeight: 0
   preferredDistance: 8
   distanceTolerance: 1
@@ -50,3 +55,5 @@ MonoBehaviour:
   explosionEffectPrefab: {fileID: 0}
   escapeTime: 0
   firstRound: 1
+  groupSize: 1
+  groupSpacing: 1.2

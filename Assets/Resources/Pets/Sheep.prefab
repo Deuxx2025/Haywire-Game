@@ -117,6 +117,7 @@ MonoBehaviour:
   groundLayers:
     serializedVersion: 2
     m_Bits: 16448
+  summonSound: {fileID: 8300000, guid: 4a5c285549e24c144935ca67f578e343, type: 3}
   petName: Sheep
   icon: {fileID: 1114808802, guid: 471d0300af08f0345a86ed6fe14f1071, type: 3}
   description: You should jump on its back. It's kind of bouncy!
@@ -131,6 +132,7 @@ MonoBehaviour:
   bounceForce: 25
   animator: {fileID: 7061986247655299046}
   bounceBox: {fileID: 2793798827589490395}
+  bounceSound: {fileID: 8300000, guid: 061570f59ba564548bbbab40fb6ac26f, type: 3}
 --- !u!114 &-7759837123461777369
 MonoBehaviour:
   m_ObjectHideFlags: 0

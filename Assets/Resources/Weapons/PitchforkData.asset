@@ -15,6 +15,9 @@ MonoBehaviour:
   weaponName: Pitchfork
   type: 1
   icon: {fileID: -1382506404, guid: 471d0300af08f0345a86ed6fe14f1071, type: 3}
+  shootSound: {fileID: 0}
+  reloadSound: {fileID: 0}
+  hitSound: {fileID: 8300000, guid: e890ddcda24cc21448e91c501fdeed1b, type: 3}
   description: Perfect for dealing damage but a little slow
   upgradeDescription: 
   shopWeight: 10

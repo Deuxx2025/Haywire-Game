@@ -21,6 +21,7 @@ public class CatPet : Pet
     private Rigidbody2D _rb;
     private float healRadius = 4f;
     private float direction;
+    [SerializeField] AudioSource purrSource;
     bool IsBlocked(Vector2 point, float radius = 2f)
     {
         return Physics2D.OverlapCircle(point, radius, blockLayer) != null;
@@ -81,6 +82,7 @@ public class CatPet : Pet
             if (Mathf.Abs(player.position.x - transform.position.x) < arriveDistance)
             {
                 reachedPlayer = true;
+                if (purrSource != null) purrSource.Play();
             }
         }
 

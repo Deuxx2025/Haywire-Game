@@ -54,6 +54,9 @@ public class GameEndManager : MonoBehaviour
     [Header("End scene")]
     public string endSceneName = "EndScreen";
 
+    [Tooltip("One is picked at random for each explosion.")]
+    public AudioClip[] explosionSounds;
+
     int scoreAtStart;
     int messageShownAtRound = -1;
     bool ending;
@@ -151,6 +154,8 @@ public class GameEndManager : MonoBehaviour
 
                     GameObject fx = Instantiate(prefab, position, Quaternion.identity);
                     fx.transform.localScale *= Random.Range(explosionSize.x, explosionSize.y);
+                    if (explosionSounds != null && explosionSounds.Length > 0)
+                        SoundManager.Play(explosionSounds[Random.Range(0, explosionSounds.Length)], 0.8f, 0.15f);
                 }
             }
 

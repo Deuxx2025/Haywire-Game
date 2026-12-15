@@ -41,6 +41,10 @@ public class RoundShop : MonoBehaviour
     [Tooltip("How long the pop-up takes to shrink away.")]
     public float closeDuration = 0.15f;
 
+    [Header("Sounds")]
+    public AudioClip pickSound;
+    public AudioClip skipSound;
+
     [Header("Resources folders")]
     public string weaponsFolder = "Weapons";
     public string petsFolder = "Pets";
@@ -136,12 +140,14 @@ public class RoundShop : MonoBehaviour
         selected.Offer.Apply(gameManager);
         gameManager.RefreshIcons();
         finished = true;
+        SoundManager.Play(pickSound);
     }
 
     void Skip()
     {
         if (finished) return;
         finished = true;
+        SoundManager.Play(skipSound);
     }
 
     // ---------- Animation ----------

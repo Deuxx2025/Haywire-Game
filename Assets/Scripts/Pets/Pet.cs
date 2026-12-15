@@ -10,6 +10,10 @@ public abstract class Pet : MonoBehaviour
 
     [SerializeField] protected LayerMask groundLayers;
 
+    [Header("Sounds")]
+    [Tooltip("Plays once when the pet is summoned.")]
+    public AudioClip summonSound;
+
     [Header("Shop")]
     public string petName;
     public Sprite icon;
@@ -54,6 +58,7 @@ public abstract class Pet : MonoBehaviour
 
         float stay = DurationAt(Level);
         if (stay > 0f) Destroy(gameObject, stay);
+        SoundManager.Play(summonSound);
     }
 
     protected bool TryGetGroundY(float x, out float groundY)
