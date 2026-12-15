@@ -1,14 +1,32 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.Audio;
 
 public class MainMenu : MonoBehaviour
 {
+
+    public AudioMixer mixer;
+
     public string gameSceneName = "Game";
     public string optionsSceneName = "OptionsMenu";
 
-    public void StartGame() => SceneTransition.LoadScene(gameSceneName);
+    void Start()
+    {
+        VolumeSettings.Apply(mixer);
+    }
+
+    public void StartGame()
+    {
+        SceneTransition.LoadScene(gameSceneName);
+    }
+     
 
     public void OpenOptionsMenu() => SceneTransition.LoadScene(optionsSceneName);
+
+    public void loadVolume()
+    {
+        
+    }
 
     public void QuitGame()
     {
