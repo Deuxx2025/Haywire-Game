@@ -168,19 +168,13 @@ public class MeowlMovement : MonoBehaviour
 
             if (followGround)
             {
-                bool onSlope = groundNormal.y < 0.999f;
-
-                if (onSlope)
-                {
-                    // Move along the surface of the slope, with a slight push into it so the player stays attached
-                    Vector2 tangent = new Vector2(groundNormal.y, -groundNormal.x);
-                    rb.linearVelocity = tangent * velX - groundNormal * stickSpeed;
-                }
-                else
-                {
-                    // Flat ground: move straight sideways, no push into the floor (that caused the shaking)
-                    rb.linearVelocity = new Vector2(velX, Mathf.Min(rb.linearVelocity.y, 0f));
-                }
+                // Move along the surface of the slope instead of straight sideways with a slight push into the ground so the player stays attached until the next jump
+                Vector2 tangent = new Vector2(groundNormal.y, -groundNormal.x);
+                rb.linearVelocity = tangent * velX - groundNormal * stickSpeed;
+            }
+            else
+            {
+                rb.linearVelocity = new Vector2(velX, rb.linearVelocity.y);
             }
         }
         else
