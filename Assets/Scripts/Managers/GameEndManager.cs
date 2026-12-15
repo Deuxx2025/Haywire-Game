@@ -9,12 +9,6 @@ public static class GameResult
     public static int RoundReached;
 }
 
-// Both endings of a run. Put it on an empty object in the Game scene.
-//   End of the exit round (10): the exit door appears, with a message at the bottom of the
-//     screen that disappears after a few rounds. The door stays.
-//   Player reaches the door: they vanish, every enemy blows up, explosions fill the screen,
-//     it fades to black and the end screen says "You survived".
-//   Player dies: one second later, the end screen says "You died".
 public class GameEndManager : MonoBehaviour
 {
     public static GameEndManager Instance { get; private set; }
@@ -22,9 +16,7 @@ public class GameEndManager : MonoBehaviour
     [Header("References")]
     public RoundSpawnManager spawner;
     public GameObject player;
-    [Tooltip("The exit door, already placed in the map. It's hidden until the exit round ends.")]
     public GameObject exitDoor;
-    [Tooltip("The message at the bottom of the screen (e.g. \"An exit has appeared!\"). Hidden until then.")]
     public GameObject exitMessage;
 
     [Header("Exit")]
@@ -32,7 +24,6 @@ public class GameEndManager : MonoBehaviour
     public int exitRound = 10;
     [Tooltip("How many rounds the message stays on screen.")]
     public int messageRounds = 3;
-    [Tooltip("Optional effect played where the door appears (a puff of smoke, an explosion...).")]
     public GameObject doorAppearEffect;
 
     [Header("Escape sequence")]
@@ -74,7 +65,6 @@ public class GameEndManager : MonoBehaviour
 
     void Start()
     {
-        // DataManager keeps its points between runs, so the score of THIS run is the difference
         scoreAtStart = DataManager.Instance != null ? DataManager.Instance.points : 0;
 
         if (exitDoor != null) exitDoor.SetActive(false);
@@ -83,7 +73,6 @@ public class GameEndManager : MonoBehaviour
 
     void Update()
     {
-        // The message goes away after its rounds (shown after round 10 -> visible in rounds 11, 12 and 13)
         if (exitMessage != null && exitMessage.activeSelf && messageShownAtRound >= 0 &&
             spawner != null && spawner.currentRound > messageShownAtRound + messageRounds)
         {
@@ -91,9 +80,8 @@ public class GameEndManager : MonoBehaviour
         }
     }
 
-    // ---------- The exit ----------
+    //The exit
 
-    // RoundSpawnManager calls this every time a round ends
     public void OnRoundComplete(int round)
     {
         if (round != exitRound || exitDoor == null || exitDoor.activeSelf) return;
@@ -126,7 +114,6 @@ public class GameEndManager : MonoBehaviour
         if (exitMessage != null) exitMessage.SetActive(false);
         if (player != null) player.SetActive(false);   // the farmer is out
 
-        // Every robot goes up with the datacenter (no points, the score is already saved)
         foreach (Enemy enemy in FindObjectsByType<Enemy>(FindObjectsSortMode.None))
             enemy.Die(false);
 
@@ -163,9 +150,7 @@ public class GameEndManager : MonoBehaviour
         }
     }
 
-    // ---------- Death ----------
-
-    // MeowlMovement calls this when HP reaches 0
+    //Death
     public void PlayerDied()
     {
         if (ending) return;

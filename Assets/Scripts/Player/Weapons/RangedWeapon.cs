@@ -1,10 +1,6 @@
 using UnityEngine;
 using TMPro;
 
-// Pistol, Assault Rifle, Shotgun. Shoots toward the mouse.
-// Bullets are instant (raycasts): each one damages the first enemy it meets, and the floor
-// and walls stop it. Every Cone pellet is its own bullet, so an enemy hit by 2 pellets takes damage twice.
-// Reloads automatically when empty, or early with R. The reload keeps going while the gun is put away.
 public class RangedWeapon : PlayerWeapon
 {
     [Header("Ranged")]
@@ -17,11 +13,8 @@ public class RangedWeapon : PlayerWeapon
     [Tooltip("Seconds the shooting sprite stays visible.")]
     public float shotEffectDuration = 0.08f;
 
-    [Tooltip("What bullets can hit: Enemy, Flying Enemy, and the floor/walls that stop them. " +
-             "Leave Platform out so bullets pass through platforms.")]
     public LayerMask hitLayers;
 
-    [Tooltip("Optional: a quick line drawn for each bullet.")]
     public BulletTracer tracerPrefab;
 
     [Header("UI")]

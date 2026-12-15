@@ -25,7 +25,7 @@ public class RoundSpawnManager : MonoBehaviour
     public float screenMargin = 1.5f;
     [Tooltip("How far beyond the screen edge they can spawn. Bigger = more platforms to pick from, but a longer walk.")]
     public float maxSpawnDistance = 12f;
-    [Tooltip("Keeps spawns away from the map's outer walls. Make it at least as thick as your walls.")]
+    [Tooltip("Keeps spawns away from the map's outer walls.")]
     public float edgePadding = 2f;
     [Tooltip("Ground enemies spawn this high above the surface and drop onto it.")]
     public float spawnClearance = 1f;
@@ -104,7 +104,6 @@ public class RoundSpawnManager : MonoBehaviour
         Enemy.Escaped += OnEnemyEscaped;
     }
 
-    // Escaped is static, so stop listening when the scene ends (otherwise a reload listens twice)
     void OnDisable()
     {
         Enemy.Escaped -= OnEnemyEscaped;
@@ -262,8 +261,6 @@ public class RoundSpawnManager : MonoBehaviour
             float minX = bounds.min.x + edgePadding;
             float maxX = bounds.max.x - edgePadding;
 
-            // Two off-screen strips (left and right of the camera view), clipped to the map.
-            // When the camera is at one end of the map, that side's strip is empty.
             float leftEnd = Mathf.Min(maxX, camX - halfW - screenMargin);
             float leftStart = Mathf.Max(minX, leftEnd - maxSpawnDistance);
             float rightStart = Mathf.Max(minX, camX + halfW + screenMargin);
@@ -285,13 +282,11 @@ public class RoundSpawnManager : MonoBehaviour
                 }
                 else
                 {
-                    // The map is smaller than the screen: anywhere inside it
                     x = Random.Range(minX, maxX);
                 }
 
                 if (TryGetSurfaceY(x, bounds, out float surfaceY))
                 {
-                    // Green line in the Scene view: from the top of the map down to the chosen surface
                     Debug.DrawLine(new Vector3(x, bounds.max.y, 0f), new Vector3(x, surfaceY, 0f), Color.green, 3f);
 
                     float height = flying ? flyingSpawnHeight : spawnClearance;
@@ -320,9 +315,6 @@ public class RoundSpawnManager : MonoBehaviour
         Vector2 origin = new Vector2(x, bounds.max.y - 0.5f);
         float distance = bounds.size.y;
 
-        // Floor: only the HIGHEST upward-facing surface counts. Anything lower in the same
-        // column is underneath it (the space under a raised walkway or slope).
-        // A fraction of 0 means the ray started inside that collider (the ceiling), so skip it.
         float groundY = float.NegativeInfinity;
 
         foreach (RaycastHit2D hit in Physics2D.RaycastAll(origin, Vector2.down, distance, groundLayers))
@@ -339,7 +331,6 @@ public class RoundSpawnManager : MonoBehaviour
 
         surfaceTops.Add(groundY);
 
-        // Platforms: only ones above the floor
         foreach (RaycastHit2D hit in Physics2D.RaycastAll(origin, Vector2.down, distance, platformLayers))
         {
             if (hit.fraction > 0f && hit.normal.y > 0.5f && hit.point.y > groundY + 0.5f)

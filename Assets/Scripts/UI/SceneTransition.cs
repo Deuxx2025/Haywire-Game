@@ -3,14 +3,6 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-// Black wipe between scenes:
-//   1. slides in from the right until the screen is black
-//   2. loads the new scene behind it (the loading hitch happens while it's black)
-//   3. slides out to the left, uncovering the new scene from the right
-//
-// Use SceneTransition.LoadScene("SceneName") instead of SceneManager.LoadScene("SceneName").
-// Nothing needs to be placed in any scene: it creates itself the first time it's used
-// and stays alive between scenes.
 public class SceneTransition : MonoBehaviour
 {
     // Settings
@@ -43,8 +35,6 @@ public class SceneTransition : MonoBehaviour
         instance.StartCoroutine(instance.Run(sceneName, 0f));
     }
 
-    // Same, but the screen FADES to black over fadeDuration seconds instead of the wipe sliding in
-    // (the escape ending). The new scene is still revealed with the wipe sliding out to the left.
     public static void FadeAndLoad(string sceneName, float fadeDuration)
     {
         if (instance == null) Create();
@@ -108,12 +98,9 @@ public class SceneTransition : MonoBehaviour
 
             Time.timeScale = 1f;   // in case the old scene was paused (shop, hit freeze)
 
-            // The new scene's first frames are slow (Awake/Start, textures...): wait them out behind the black
             yield return WaitForSmoothFrames();
         }
-        // (If the scene doesn't exist, Unity has already logged why. Just uncover the old scene.)
 
-        // 3. Out to the left
         yield return Slide(0f, -1f, RevealDuration);
 
         wipe.gameObject.SetActive(false);
@@ -132,14 +119,12 @@ public class SceneTransition : MonoBehaviour
         }
     }
 
-    // Position in screen widths: 1 = off to the right, 0 = covering, -1 = off to the left
     IEnumerator Slide(float from, float to, float duration)
     {
         float t = 0f;
 
         while (t < duration)
         {
-            // Real time (works while paused), capped so one slow frame doesn't skip part of the slide
             t += Mathf.Min(Time.unscaledDeltaTime, MaxStep);
             float p = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(t / duration));
             SetPosition(Mathf.Lerp(from, to, p));

@@ -1,11 +1,10 @@
 using UnityEngine;
 
-// Add-on for enemies with "Shoots" ticked in their EnemyData (Gunner, Flying Gunner).
-// It no longer decides WHEN to fire: ShooterBrain calls Fire() from its Fire state.
+// Add-on for enemies with "Shoots" ticked in their EnemyData.
+
 [RequireComponent(typeof(Enemy))]
 public class EnemyShooter : MonoBehaviour
 {
-    [Tooltip("Optional. Projectiles spawn here. Falls back to the enemy's centre.")]
     [SerializeField] private Transform firePoint;
 
     private Enemy enemy;
@@ -44,7 +43,6 @@ public class EnemyShooter : MonoBehaviour
             return;
         }
 
-        // enemy.damage already includes the round scaling
         projectile.Launch(direction, data.projectileSpeed, enemy.damage);
     }
 }

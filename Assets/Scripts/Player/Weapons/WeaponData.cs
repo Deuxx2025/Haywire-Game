@@ -26,9 +26,7 @@ public class WeaponData : ScriptableObject
     [Header("Shop")]
     [Tooltip("Text on the shop card when it's offered as a new weapon.")]
     [TextArea] public string description;
-    [Tooltip("Optional. Text on the shop card when it's offered as an upgrade. Empty = written automatically (Damage 3 > 3.6).")]
     [TextArea] public string upgradeDescription;
-    [Tooltip("How often it shows up in the shop compared with other offers. 0 = never.")]
     [Min(0)] public int shopWeight = 10;
 
     [Header("Damage")]
@@ -75,7 +73,6 @@ public class WeaponData : ScriptableObject
     public bool IsMelee => type != WeaponType.Ranged;
 
     // finalDamage = baseDamage + baseDamage * damagePerUpgrade * timesUpgraded
-    // With 0.2 per upgrade and 4 upgrades: 100% > 120% > 140% > 160% > 180%
     public float DamageAt(int timesUpgraded)
     {
         int upgrades = Mathf.Clamp(timesUpgraded, 0, maxUpgrades);

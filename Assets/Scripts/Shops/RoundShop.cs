@@ -3,27 +3,14 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
-// The between-round shop. RoundSpawnManager opens it after every round and the next round
-// waits until the player picks an option or skips.
-//
-// Up to 3 random offers: weapons, pets or perks. Something you already have is offered as an
-// upgrade. Once it has all its upgrades (4 by default) it still shows up, but disabled.
-// Click a card to select it, then Pick Option to take it. Skip Shop takes nothing.
-//
-// Offers are loaded automatically from the Resources folders:
-//   Assets/Resources/Weapons  -> WeaponData assets
-//   Assets/Resources/Pets     -> pet prefabs
-//   Assets/Resources/Perks    -> Perks assets
-// Their Shop Weight sets how often they appear (0 = never).
 public class RoundShop : MonoBehaviour
 {
     public static bool IsOpen { get; private set; }
 
     [Header("References")]
     public GameManager gameManager;
-    [Tooltip("The shop pop-up (its background). Hidden until the shop opens. It pops up from its pivot, so keep the pivot in the centre.")]
+    [Tooltip("The shop pop-up (its background). Hidden until the shop opens. It pops up from its pivot")]
     public RectTransform panel;
-    [Tooltip("The option cards, usually 3.")]
     public ShopOfferCard[] cards = new ShopOfferCard[3];
     public Button pickButton;
     public Button skipButton;
@@ -53,7 +40,7 @@ public class RoundShop : MonoBehaviour
     [Header("Card text")]
     [Tooltip("Colour of the upgrade numbers next to the stats, e.g. the +2 in \"Damage: 4  +2\".")]
     public Color upgradeColor = new Color(1f, 0.82f, 0.25f);
-    [Tooltip("Size of the upgrade numbers, in % of the stats text size.")]
+    [Tooltip("Size of the upgrade numbers")]
     public int upgradeTextSize = 80;
 
     CanvasGroup panelGroup;
@@ -73,7 +60,6 @@ public class RoundShop : MonoBehaviour
 
     void OnDestroy()
     {
-        // Never leave the game paused if the scene changes while the shop is open
         if (IsOpen)
         {
             IsOpen = false;
@@ -81,7 +67,6 @@ public class RoundShop : MonoBehaviour
         }
     }
 
-    // RoundSpawnManager waits on this: it finishes when the player has picked or skipped
     public IEnumerator Run()
     {
         List<ShopOffer> offers = PickOffers(cards.Length);
@@ -121,7 +106,7 @@ public class RoundShop : MonoBehaviour
         Time.timeScale = 1f;
     }
 
-    // ---------- Choosing ----------
+    //Choosing
 
     void OnCardClicked(ShopOfferCard card)
     {
@@ -150,10 +135,7 @@ public class RoundShop : MonoBehaviour
         SoundManager.Play(skipSound);
     }
 
-    // ---------- Animation ----------
-    // Runs on real time (the game is paused). The pop-up fades in while growing with a small
-    // overshoot, then the cards pop in one after another. Nothing can be clicked until it's done.
-
+    //Animation
     IEnumerator PlayOpen()
     {
         panelGroup.interactable = false;
@@ -207,7 +189,6 @@ public class RoundShop : MonoBehaviour
         }
     }
 
-    // Overshoots a little past 1 and settles back: the "pop"
     static float EaseOutBack(float x)
     {
         const float c1 = 1.70158f;
@@ -216,7 +197,7 @@ public class RoundShop : MonoBehaviour
         return 1f + c3 * a * a * a + c1 * a * a;
     }
 
-    // ---------- Building the offers ----------
+    //Building the offers
 
     List<ShopOffer> BuildPool()
     {
@@ -303,10 +284,6 @@ public class RoundShop : MonoBehaviour
         };
     }
 
-    // Fills in the tag at the bottom of the card:
-    //   new item:      "Replaces Pitchfork"  (or "New melee weapon" if you have nothing in that slot)
-    //   upgrade:       "Upgrade 2/4"         (or the item's Upgrade Description, if you wrote one)
-    //   fully upgraded: "Fully upgraded"     (the card is disabled)
     static void SetState(ShopOffer offer, bool owned, int level, int maxUpgrades,
                          string customUpgradeText, string replaces, string newText)
     {
@@ -328,10 +305,6 @@ public class RoundShop : MonoBehaviour
                 : customUpgradeText;
         }
     }
-
-    // ---------- Stats text ----------
-    // One line per stat, e.g. "Damage: 4  +2". The upgrade number is smaller and in Upgrade Color,
-    // using TextMeshPro rich text tags, so it all fits in a single text box.
 
     string WeaponStats(WeaponData weapon, int level, bool upgrade)
     {
@@ -471,8 +444,6 @@ public class RoundShop : MonoBehaviour
 
 public enum OfferKind { Weapon, Pet, Perk }
 
-// One option in the shop. Title, description, stats and tag can be changed here in code before the
-// card shows them, or in Unity through each weapon/pet/perk's Shop fields.
 public class ShopOffer
 {
     public OfferKind kind;

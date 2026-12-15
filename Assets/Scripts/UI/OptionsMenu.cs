@@ -3,8 +3,6 @@ using UnityEngine;
 using UnityEngine.Audio;
 using UnityEngine.UI;
 
-// The Options scene: a Music slider and a Sound slider. Changes are heard straight away and saved.
-// Put it on an object in the Options scene (the Canvas works).
 public class OptionsMenu : MonoBehaviour
 {
     public AudioMixer mixer;

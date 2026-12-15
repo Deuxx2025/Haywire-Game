@@ -1,8 +1,6 @@
 using UnityEngine;
 
 // Runner and Bomber share this brain:
-//   Runner: Walk <-> Run
-//   Bomber: Walk -> Run -> Explode (needs "Explodes" ticked in its EnemyData and EnemyExploder on the prefab)
 public class RunnerBrain : EnemyBrain
 {
     public EnemyExploder Exploder { get; private set; }
@@ -62,13 +60,13 @@ public class RunnerBrain : EnemyBrain
             }
             else if (distance > brain.Data.runRange * 1.25f)
             {
-                // The player got away: slow back down (the margin stops it flickering between states)
+                // The player got away: slow back down
                 brain.ChangeState(new Walk(brain));
             }
         }
     }
 
-    // Bomber only: detonate. The blast itself is handled by EnemyExploder.
+    // Bomber only
     class Explode : EnemyState
     {
         private readonly RunnerBrain owner;

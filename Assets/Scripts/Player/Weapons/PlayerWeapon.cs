@@ -1,8 +1,5 @@
 using UnityEngine;
 
-// Base class for MeleeWeapon and RangedWeapon.
-// Holds the WeaponData and the upgrade level, tracks the aim direction toward the mouse,
-// and applies damage + knockback.
 public abstract class PlayerWeapon : MonoBehaviour
 {
     [Header("Weapon")]
@@ -17,13 +14,9 @@ public abstract class PlayerWeapon : MonoBehaviour
     protected PlayerStats stats;
     protected Vector2 aimDirection = Vector2.right;
 
-    // The weapon picked in a menu, if any
     protected abstract WeaponData SelectedFromLoadout { get; }
 
-    // Equips in Awake (not Start), so a weapon that's switched off at the start of the game
-    // is still ready: the bullet counter shows the full magazine before you ever pick up the gun.
-    // For that, leave both weapon objects ACTIVE in the scene; GameManager switches one off.
-    protected virtual void Awake()
+protected virtual void Awake()
     {
         MeowlMovement owner = GetComponentInParent<MeowlMovement>();
         player = owner != null ? owner.transform : transform;
@@ -41,14 +34,13 @@ public abstract class PlayerWeapon : MonoBehaviour
         Equip(startWeapon);
     }
 
-    // Swaps to another weapon. Upgrades belong to a weapon, so they reset.
     public virtual void Equip(WeaponData newWeapon)
     {
         data = newWeapon;
         timesUpgraded = 0;
     }
 
-    // ---------- Upgrades ----------
+    //Upgrades
 
     public bool CanUpgrade => data != null && timesUpgraded < data.maxUpgrades;
 
@@ -67,7 +59,7 @@ public abstract class PlayerWeapon : MonoBehaviour
         return stats != null ? stats.Get(StatType.WeaponDamage, damage) : damage;
     }
 
-    // ---------- Aiming ----------
+    //Aiming
 
     protected Vector2 AimOrigin => player.position;
 
@@ -88,7 +80,7 @@ public abstract class PlayerWeapon : MonoBehaviour
         return Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
     }
 
-    // ---------- Hitting ----------
+    //Hitting
 
     protected void HitEnemy(Enemy enemy, Vector2 pushDirection)
     {

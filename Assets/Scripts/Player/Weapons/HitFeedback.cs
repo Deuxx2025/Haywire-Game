@@ -2,10 +2,6 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-// Makes hits feel punchy. Put it on an empty GameObject in the Game scene.
-//   Every hit:  small yellow spark + a tiny freeze
-//   Every kill: big white spark + a longer freeze + a high-contrast "impact frame"
-// Enemy.cs calls EnemyHit() and EnemyKilled().
 public class HitFeedback : MonoBehaviour
 {
     public static HitFeedback Instance { get; private set; }
@@ -86,7 +82,7 @@ public class HitFeedback : MonoBehaviour
     {
         if (seconds <= 0f) return;
 
-        // Several hits at once (shotgun, a slash through a crowd) don't add up: the longest one wins
+        // Several hits at once (shotgun, a slash through a crowd) don't add up. Instead, the longest one wins
         freezeUntil = Mathf.Max(freezeUntil, Time.unscaledTime + seconds);
 
         if (impactFrame && impactVolume != null)
@@ -103,7 +99,6 @@ public class HitFeedback : MonoBehaviour
     {
         Time.timeScale = 0f;
 
-        // "yield return null" still runs every frame while the game is frozen
         while (Time.unscaledTime < freezeUntil)
         {
             if (impactVolume != null && Time.unscaledTime >= impactUntil)
