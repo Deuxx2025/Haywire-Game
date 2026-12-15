@@ -108,6 +108,7 @@ public class RangedWeapon : PlayerWeapon
         if (isReloading || bulletsLeft >= data.magazineSize) return;
 
         isReloading = true;
+        SoundManager.Play(data.reloadSound);
         reloadDoneAt = Time.time + data.reloadTime;
     }
 
@@ -123,6 +124,8 @@ public class RangedWeapon : PlayerWeapon
 
     void Fire()
     {
+        SoundManager.Play(data.shootSound, 1f, 0.05f);
+
         Vector2 origin = AimOrigin + aimDirection * muzzleDistance;
         float aimAngle = AimAngle(aimDirection);
 

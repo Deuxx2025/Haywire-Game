@@ -11,6 +11,7 @@ public class PauseMenu : MonoBehaviour
     [Tooltip("The pause menu: a dark full-screen overlay with the buttons inside. Hidden until the game is paused.")]
     public GameObject pausePanel;
     public string mainMenuSceneName = "MainMenu";
+    public AudioSource music;
 
     void Start()
     {
@@ -43,6 +44,7 @@ public class PauseMenu : MonoBehaviour
         IsPaused = true;
         Time.timeScale = 0f;
         pausePanel.SetActive(true);
+        if (music != null) music.Pause();
     }
 
     // Hook to the Resume button
@@ -53,6 +55,7 @@ public class PauseMenu : MonoBehaviour
         IsPaused = false;
         Time.timeScale = 1f;
         pausePanel.SetActive(false);
+        if (music != null) music.UnPause();
     }
 
     // Hook to the Quit to Main Menu button

@@ -11,6 +11,9 @@ public class EndScreen : MonoBehaviour
     [Tooltip("Optional.")]
     public TMP_Text roundText;
 
+    [Header("Title colour")]
+    public Color survivedColor = new Color(0.3f, 0.9f, 0.3f);
+
     [Header("Newspaper")]
     public UnityEngine.UI.Image newspaper;
     public Sprite survivedNewspaper;
@@ -30,6 +33,11 @@ public class EndScreen : MonoBehaviour
     [Tooltip("Scene that Enter goes back to.")]
     public string mainMenuSceneName = "MainMenu";
 
+    [Header("Ambience")]
+    public AudioSource ambience;
+    public AudioClip survivedAmbience;
+    public AudioClip diedAmbience;
+
     float enterAllowedAt;
 
     void Update()
@@ -48,9 +56,16 @@ public class EndScreen : MonoBehaviour
         bool survived = GameResult.Survived;
 
         if (titleText != null) titleText.text = survived ? survivedTitle : diedTitle;
+        if (titleText != null && survived) titleText.color = survivedColor;
         if (scoreText != null) scoreText.text = string.Format(scoreFormat, GameResult.Score);
         if (roundText != null) roundText.text = string.Format(roundFormat, GameResult.RoundReached-1);
         if (newspaper != null) newspaper.sprite = survived ? survivedNewspaper : diedNewspaper;
+        if (ambience != null)
+        {
+            ambience.clip = survived ? survivedAmbience : diedAmbience;
+            ambience.loop = true;
+            ambience.Play();
+        }
     }
 
     // Hook these to the buttons' On Click

@@ -28,6 +28,10 @@ public class EnemyData : ScriptableObject
     public GameObject deathEffectPrefab;
     [Tooltip("Size of the death effect. Bigger enemies, bigger boom.")]
     public float deathEffectScale = 1f;
+    [Tooltip("Plays when it dies or blows up.")]
+    public AudioClip deathSound;
+    [Tooltip("Plays when it starts an attack (AttackDrone lunge).")]
+    public AudioClip attackSound;
 
     [Header("Movement")]
     public SteeringAgent.Behavior movementBehavior = SteeringAgent.Behavior.Seek;

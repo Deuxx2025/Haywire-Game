@@ -184,6 +184,10 @@ public class Enemy : MonoBehaviour
     public void Die(bool awardPoints = true)
     {
         if (isDead) return;
+        isDead = true;
+
+        SoundManager.Play(data != null ? data.deathSound : null, 1f, 0.1f);
+
         if (awardPoints && HitFeedback.Instance != null)
             HitFeedback.Instance.EnemyKilled(BodyCentre());
 

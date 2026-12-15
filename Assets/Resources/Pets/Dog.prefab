@@ -117,6 +117,7 @@ MonoBehaviour:
   groundLayers:
     serializedVersion: 2
     m_Bits: 16448
+  summonSound: {fileID: 8300000, guid: f5039d913abd22e4294600c19fb45c0f, type: 3}
   petName: Dog
   icon: {fileID: 1114808802, guid: 471d0300af08f0345a86ed6fe14f1071, type: 3}
   description: A loyal companion. Attacks the enemies near you.

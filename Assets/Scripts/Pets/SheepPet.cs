@@ -14,6 +14,8 @@ public class SheepPet : Pet
     private float direction = 1f;
     private bool bouncyPlayer;
 
+    public AudioClip bounceSound;
+
     public override void Init(Transform playerTransform)
     {
         base.Init(playerTransform);
@@ -32,6 +34,7 @@ public class SheepPet : Pet
             transform.position = new Vector3(x, player.position.y, 0f);
         }
         _rb.linearVelocity = Vector2.zero;
+        SoundManager.Play(bounceSound, 1f, 0.1f);
 
         target = player;
         player_rb = player.GetComponent<Rigidbody2D>();

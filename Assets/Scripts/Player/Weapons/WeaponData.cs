@@ -15,6 +15,14 @@ public class WeaponData : ScriptableObject
     [Tooltip("Optional sprite for the UI and the shop.")]
     public Sprite icon;
 
+    [Header("Sounds")]
+    [Tooltip("Ranged: plays on every shot.")]
+    public AudioClip shootSound;
+    [Tooltip("Ranged: plays when a reload starts.")]
+    public AudioClip reloadSound;
+    [Tooltip("Melee: plays when a swing hits at least one enemy.")]
+    public AudioClip hitSound;
+
     [Header("Shop")]
     [Tooltip("Text on the shop card when it's offered as a new weapon.")]
     [TextArea] public string description;

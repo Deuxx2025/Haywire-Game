@@ -59,6 +59,7 @@ public class DroneBrain : EnemyBrain
 
         public override void Enter()
         {
+            SoundManager.Play(brain.Data.attackSound);
             brain.Agent.enabled = false;   // steering off, the lunge drives the movement
             direction = ((Vector2)brain.Player.position - (Vector2)brain.transform.position).normalized;
         }

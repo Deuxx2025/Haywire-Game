@@ -117,6 +117,7 @@ MonoBehaviour:
   groundLayers:
     serializedVersion: 2
     m_Bits: 16448
+  summonSound: {fileID: 8300000, guid: a0cd01fa98732e348af3e7a87f7c9159, type: 3}
   petName: Cow
   icon: {fileID: 1114808802, guid: 471d0300af08f0345a86ed6fe14f1071, type: 3}
   description: A force of nature. Stomps all enemies that are in its way.

@@ -81,6 +81,8 @@ public class MeleeWeapon : PlayerWeapon
                 enemyLayers)
             : Physics2D.OverlapCircleAll(origin, data.range, enemyLayers);
 
+        bool hitAny = false;
+
         foreach (Collider2D hit in hits)
         {
             Enemy enemy = hit.GetComponentInParent<Enemy>();
@@ -97,7 +99,10 @@ public class MeleeWeapon : PlayerWeapon
             // Pierce pushes straight along the thrust, Slash pushes away from the player
             Vector2 push = pierce || toEnemy.sqrMagnitude < 0.0001f ? direction : toEnemy;
             HitEnemy(enemy, push);
+            hitAny = true;
         }
+        if (hitAny)
+            SoundManager.Play(data.hitSound, 1f, 0.08f);
     }
 
     void PlayEffect(Vector2 direction)

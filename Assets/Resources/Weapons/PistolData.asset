@@ -15,6 +15,9 @@ MonoBehaviour:
   weaponName: Pistol
   type: 2
   icon: {fileID: -1955989766, guid: 471d0300af08f0345a86ed6fe14f1071, type: 3}
+  shootSound: {fileID: 8300000, guid: c096a81b953ca6b45a3577ea5ec29d3c, type: 3}
+  reloadSound: {fileID: 8300000, guid: 03d2f6dfe93e42041981dc3e199b9e77, type: 3}
+  hitSound: {fileID: 0}
   description: It might be small but it's handy for sticky situations.
   upgradeDescription: 
   shopWeight: 10

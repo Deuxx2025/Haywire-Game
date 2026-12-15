@@ -15,6 +15,9 @@ MonoBehaviour:
   weaponName: Assault Rifle
   type: 2
   icon: {fileID: -1955989766, guid: 471d0300af08f0345a86ed6fe14f1071, type: 3}
+  shootSound: {fileID: 8300000, guid: e2e754a1c95fe244cbf545fee7b09ae8, type: 3}
+  reloadSound: {fileID: 8300000, guid: fdaf284278f819e40b58d2778a7f1cf8, type: 3}
+  hitSound: {fileID: 0}
   description: Quite violent social distancing
   upgradeDescription: 
   shopWeight: 10
