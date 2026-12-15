@@ -1,4 +1,5 @@
 using System;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -106,10 +107,9 @@ public class MeowlMovement : MonoBehaviour
 
         maxHp = stats.Get(StatType.HealthAugment, baseMaxHp + overhealBonus);
 
-        if (hp > maxHp || stats.Get(StatType.HealthAugment, baseMaxHp) > baseMaxHp + overhealBonus)
+        if (hp > maxHp)
         {
             hp = maxHp;
-            Debug.Log(stats.Get(StatType.HealthAugment, baseMaxHp));
         }
 
         unitHP = hp/maxHp;
@@ -298,9 +298,26 @@ public class MeowlMovement : MonoBehaviour
         invulnerableUntil = Time.time + invulnerabilityTime;
     }
 
+    bool ThickSkinHeal()
+    {
+        if (stats.Get(StatType.HealthAugment, baseMaxHp) > baseMaxHp + overhealBonus)
+        {
+            return true;
+        }
+        else
+        {
+            return false;
+        }
+    }
+
     public void Heal(float amount)
     {
         float space = maxHp - hp;
+        if (stats.Get(StatType.HealthAugment, baseMaxHp) > baseMaxHp + overhealBonus)
+        {
+            hp += space;
+            Debug.Log("Sapo");
+        }
         float used = MathF.Min(amount, space);
         hp += used;
 

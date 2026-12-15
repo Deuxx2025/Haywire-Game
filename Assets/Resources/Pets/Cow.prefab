@@ -126,10 +126,10 @@ MonoBehaviour:
   maxUpgrades: 4
   durationPerUpgrade: 3
   cooldownReductionPerUpgrade: 2
-  moveSpeed: 6
+  moveSpeed: 20
   EnemyLayer:
     serializedVersion: 2
-    m_Bits: 128
+    m_Bits: 4224
   animator: {fileID: 7457058313624284120}
   killZone: {fileID: 4045484371445084376}
   bodyCollider: {fileID: 557389097556271949}

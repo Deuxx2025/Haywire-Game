@@ -205,6 +205,10 @@ public class GameManager : MonoBehaviour
 
     IEnumerator RemoveAfter(Perks p, float seconds)
     {
+        if (p.healOnApply)
+        {
+            Player.GetComponent<MeowlMovement>().Heal(p.add);
+        }
         yield return new WaitForSeconds(seconds);
         RemovePerk(p);
     }

@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class CowPet : Pet
 {
-    public float moveSpeed = 6f;
+    public float moveSpeed;
 
     public LayerMask EnemyLayer;
     [SerializeField] private Animator animator;
