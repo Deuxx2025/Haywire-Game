@@ -1,7 +1,5 @@
 using UnityEngine;
 
-// On the enemy root. Flips the sprite to face the way it moves (so you only need
-// a "move right" animation) and tells the Animator whether the enemy is moving.
 public class EnemyAnimation : MonoBehaviour
 {
     [SerializeField] private SpriteRenderer spriteRenderer;
@@ -23,7 +21,6 @@ public class EnemyAnimation : MonoBehaviour
     {
         float vx = rb.linearVelocity.x;
 
-        // Flyers also count as moving when they only move up or down
         bool flies = enemy != null && enemy.data != null && enemy.data.flies;
         float speed = flies ? rb.linearVelocity.magnitude : Mathf.Abs(vx);
         bool moving = speed > 0.1f;
@@ -31,7 +28,6 @@ public class EnemyAnimation : MonoBehaviour
         if (animator != null)
             animator.SetBool("isMoving", moving);
 
-        // Sprites must face RIGHT by default, otherwise the enemy will moonwalk
         if (Mathf.Abs(vx) > 0.1f)
             spriteRenderer.flipX = vx < 0;
     }

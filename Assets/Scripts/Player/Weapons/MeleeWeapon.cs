@@ -2,10 +2,6 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-// Baseball Bat, Trowel, Pitchfork. Attacks toward the mouse.
-//   Slash:  hits everything inside an arc (Slash Arc) up to Range
-//   Pierce: hits everything inside a thin box (Pierce Width) up to Range
-// Each enemy is hit at most once per attack.
 public class MeleeWeapon : PlayerWeapon
 {
     [Header("Melee")]
@@ -39,7 +35,6 @@ public class MeleeWeapon : PlayerWeapon
 
     void OnDisable()
     {
-        // Switched weapons mid-swing: hide the effect
         if (effectRenderer != null) effectRenderer.enabled = false;
     }
 

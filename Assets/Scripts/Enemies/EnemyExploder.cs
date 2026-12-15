@@ -1,9 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Add-on for enemies with "Explodes" ticked in their EnemyData (Bomber).
-// The blast happens whenever the enemy dies, so killing a Bomber still sets it off.
-// RunnerBrain decides when it blows itself up by calling Detonate().
+// Add-on for enemies with "Explodes" ticked in their EnemyData.
 [RequireComponent(typeof(Enemy))]
 public class EnemyExploder : MonoBehaviour
 {
@@ -19,7 +17,7 @@ public class EnemyExploder : MonoBehaviour
         enemy.Died += OnEnemyDied;
     }
 
-    // Blow up on purpose (no points, since the player didn't kill it)
+    // Blow up on purpose
     public void Detonate()
     {
         if (!exploded)
@@ -49,7 +47,6 @@ public class EnemyExploder : MonoBehaviour
 
         foreach (Collider2D hit in hits)
         {
-            // The player has several colliders (body, weapons), so only damage once
             MeowlMovement playerScript = hit.GetComponentInParent<MeowlMovement>();
             if (playerScript != null)
             {

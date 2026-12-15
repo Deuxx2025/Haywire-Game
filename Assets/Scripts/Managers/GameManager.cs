@@ -10,12 +10,10 @@ public class GameManager : MonoBehaviour
 {
     [Header("Player")]
     public GameObject Player;
-    [Tooltip("Leave BOTH weapon objects active in the scene. GameManager switches the ranged one off at the start.")]
     [FormerlySerializedAs("MeleeWeapon")] public GameObject meleeWeaponObject;
     [FormerlySerializedAs("RangedWeapon")] public GameObject rangedWeaponObject;
 
     [Header("Pet")]
-    [Tooltip("Used when no pet was picked in a menu.")]
     public GameObject defaultPetPrefab;
 
     [Header("Perk")]

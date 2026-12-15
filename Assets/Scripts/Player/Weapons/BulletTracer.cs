@@ -1,7 +1,5 @@
 using UnityEngine;
 
-// Put on a prefab with a LineRenderer. RangedWeapon spawns one per bullet:
-// it draws a line from the muzzle to whatever the bullet hit, fades out quickly and deletes itself.
 [RequireComponent(typeof(LineRenderer))]
 public class BulletTracer : MonoBehaviour
 {

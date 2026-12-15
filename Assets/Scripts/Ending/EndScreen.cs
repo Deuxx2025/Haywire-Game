@@ -1,8 +1,6 @@
 using TMPro;
 using UnityEngine;
 
-// The end screen scene, used for both endings. Put it on the Canvas of the EndScreen scene.
-// It reads what happened from GameResult (filled in by GameEndManager).
 public class EndScreen : MonoBehaviour
 {
     [Header("Texts")]
@@ -26,7 +24,6 @@ public class EndScreen : MonoBehaviour
     public string roundFormat = "Round reached: {0}";
 
     [Header("Keyboard")]
-    [Tooltip("Enter (either Enter key) goes back to the main menu.")]
     public bool enterForMainMenu = true;
     [Tooltip("Seconds after the screen appears before Enter works, so it can't be skipped by accident.")]
     public float enterDelay = 0.75f;
@@ -45,7 +42,7 @@ public class EndScreen : MonoBehaviour
         if (!enterForMainMenu || Time.unscaledTime < enterAllowedAt) return;
         if (SceneTransition.IsTransitioning) return;   // still wiping in, or already leaving
 
-        if (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter))
+        if (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter) || Input.GetKeyDown(KeyCode.Space))
             BackToMenu();
     }
 
@@ -68,6 +65,5 @@ public class EndScreen : MonoBehaviour
         }
     }
 
-    // Hook these to the buttons' On Click
     public void BackToMenu() => SceneTransition.LoadScene(mainMenuSceneName);
 }

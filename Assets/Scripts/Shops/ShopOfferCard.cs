@@ -4,12 +4,6 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-// One option card in the shop. Put it on the card's root object, which needs an Image (the card background).
-// Do NOT add a Button component to the card: this script handles hover, click and the sprites itself.
-//   Normal   -> Normal Sprite
-//   Hovered  -> Hover Sprite
-//   Clicked  -> Selected Sprite (stays until another card is clicked)
-//   Disabled -> Disabled Sprite, or the Normal Sprite darkened (a fully upgraded item)
 public class ShopOfferCard : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler
 {
     [Header("Parts")]
@@ -50,9 +44,6 @@ public class ShopOfferCard : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
 
     bool coloursStored;
 
-    // Remember the text colours set in Unity, so disabled cards can be darkened and restored.
-    // Done on first use rather than in Awake: the cards sit in the hidden shop panel, so their
-    // Awake can run AFTER they're first filled in, and would then store white instead of your colours.
     void StoreColours()
     {
         if (coloursStored) return;
@@ -84,7 +75,6 @@ public class ShopOfferCard : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
         Refresh();
     }
 
-    // Can also be called from code to change what a card says
     public void SetText(string title, string description, string stats, string tag)
     {
         if (titleText != null) titleText.text = title;

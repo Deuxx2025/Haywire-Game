@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class CoreBotBrain : EnemyBrain
 {
-    [Tooltip("How long it freezes in surprise before running. Match it to the Startled animation's length.")]
+    [Tooltip("How long it freezes in surprise before running.")]
     public float startleTime = 0.5f;
 
     [Tooltip("Tag on the outer walls it runs through while fleeing.")]
@@ -22,12 +22,11 @@ public class CoreBotBrain : EnemyBrain
         mapBounds = FindMapBounds();
 
         if (mapBounds == null)
-            Debug.LogWarning("CoreBotBrain couldn't find MapBounds, so it will only escape by its Escape Time.");
+            Debug.LogWarning("CoreBotBrain couldn't find MapBounds.");
 
         ChangeState(new Wander(this));
     }
 
-    // Prefabs can't hold scene references, so borrow the one RoundSpawnManager already has
     static BoxCollider2D FindMapBounds()
     {
         RoundSpawnManager spawner = FindAnyObjectByType<RoundSpawnManager>();
@@ -69,7 +68,6 @@ public class CoreBotBrain : EnemyBrain
         return Mathf.Sign(transform.position.x - Player.position.x);
     }
 
-    // Lets it run straight through the outer walls
     public void IgnoreWalls()
     {
         GameObject[] walls;
@@ -127,7 +125,7 @@ public class CoreBotBrain : EnemyBrain
         }
     }
 
-    // Panics: sprints away from the player, through the walls and off the map
+    //Sprints away from the player, through the walls and off the map
     class Flee : EnemyState
     {
         private readonly CoreBotBrain owner;
@@ -139,7 +137,7 @@ public class CoreBotBrain : EnemyBrain
             brain.SetBool("isRunning", true);
             owner.IgnoreWalls();
 
-            // Checks from which side the player approaches and runs the other way, so it never hesitates
+            // Checks from which side the player approaches and runs the other way
             brain.Agent.CheckPlayerSide();
             brain.Agent.behavior = SteeringAgent.Behavior.MoveDirection;
             brain.Agent.maxSpeed = brain.Data.speed * brain.Data.runSpeedMultiplier;

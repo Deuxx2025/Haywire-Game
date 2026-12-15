@@ -1,6 +1,5 @@
 using UnityEngine;
 
-// One state of an enemy's finite state machine.
 public abstract class EnemyState
 {
     protected readonly EnemyBrain brain;
@@ -15,10 +14,6 @@ public abstract class EnemyState
     public virtual void Exit() { }    // runs once when the state ends
 }
 
-// Base class for every enemy "brain" (finite state machine).
-// A brain is an optional add-on on the enemy prefab. Enemy.Initialize() calls Setup(),
-// exactly like it does for EnemyShooter and EnemyExploder, and the EnemyData asset
-// supplies all the numbers.
 [RequireComponent(typeof(Enemy))]
 public abstract class EnemyBrain : MonoBehaviour
 {
@@ -82,7 +77,6 @@ public abstract class EnemyBrain : MonoBehaviour
         return Vector2.Distance(transform.position, Player.position);
     }
 
-    // Simple telegraph so the player can see an attack coming
     public void Tint(Color color)
     {
         if (sprite != null) sprite.color = color;

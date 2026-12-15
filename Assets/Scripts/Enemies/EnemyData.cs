@@ -15,29 +15,26 @@ public class EnemyData : ScriptableObject
     [Range(0f, 1f)] public float knockbackResistance = 0f;
     public int maxHp = 1;
     public int damage = 1;
-    [Tooltip("If off, HP and damage ignore the per-round scaling (TinyBot always dies in one hit).")]
     public bool scalesWithRound = true;
-    [Tooltip("Destroyed when it touches the player, no points given (AttackDrone).")]
+    [Tooltip("Destroyed when it touches the player, no points given.")]
     public bool dieOnPlayerHit;
     [Tooltip("Seconds between hits while an enemy stays in contact with the player.")]
     public float contactDamageInterval = 1f;
     public float explosionDamage = 6f;
 
     [Header("Death")]
-    [Tooltip("Spawned when the enemy is destroyed. Leave empty for the Bomber, which uses its Explosion Effect Prefab.")]
+    [Tooltip("Spawned when the enemy is destroyed.")]
     public GameObject deathEffectPrefab;
     [Tooltip("Size of the death effect. Bigger enemies, bigger boom.")]
     public float deathEffectScale = 1f;
     [Tooltip("Plays when it dies or blows up.")]
     public AudioClip deathSound;
-    [Tooltip("Plays when it starts an attack (AttackDrone lunge).")]
     public AudioClip attackSound;
 
     [Header("Movement")]
     public SteeringAgent.Behavior movementBehavior = SteeringAgent.Behavior.Seek;
     public float speed = 10f;
     public float maxForce = 20f;
-    [Tooltip("Chasers need a big value or they stand still when the player is far away.")]
     public float detectionRadius = 10f;
     public bool canJump = true;
     public bool usesPatrolNodes;
@@ -46,8 +43,8 @@ public class EnemyData : ScriptableObject
     [Tooltip("Height above the player to hover at. 0 = fly straight at the player.")]
     public float hoverHeight;
 
-    [Header("Firing distance (Gunner, Flying Gunner)")]
-    [Tooltip("Distance it settles at, used by the ArriveAtRange behavior.")]
+    [Header("Firing distance")]
+    [Tooltip("Distance it settles at.")]
     public float preferredDistance = 8f;
     public float distanceTolerance = 1f;
 
@@ -56,10 +53,10 @@ public class EnemyData : ScriptableObject
     public float runRange = 6f;
     public float runSpeedMultiplier = 2f;
 
-    [Header("Attack timing (AttackDrone, Gunner, Flying Gunner)")]
+    [Header("Attack timing")]
     [Tooltip("Starts its attack when the player is closer than this.")]
     public float attackRange = 10f;
-    [Tooltip("Telegraph time before the attack: drone windup, gunner charge.")]
+    [Tooltip("Telegraph time before the attack.")]
     public float windupTime = 0.8f;
     [Tooltip("Pause after an attack before it can attack again.")]
     public float attackCooldown = 1.5f;
@@ -82,7 +79,6 @@ public class EnemyData : ScriptableObject
 
     [Header("Explosion (only used if Explodes is on)")]
     public float explosionRadius = 3f;
-    [Tooltip("The Bomber detonates when the player gets this close.")]
     public float explodeTriggerDistance = 1.5f;
     public bool blastHurtsEnemies;
     public GameObject explosionEffectPrefab;

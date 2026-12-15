@@ -1,9 +1,5 @@
 using UnityEngine;
 
-// Put on the hit sprite prefab (a Sprite Renderer with your "hit" sprite).
-// Pops in at a random angle, grows a little, then fades out and deletes itself.
-// It runs on real time, so it keeps playing while HitFeedback freezes the game.
-// Draw the sprite WHITE so it can be tinted (yellow for hits, white for kills).
 [RequireComponent(typeof(SpriteRenderer))]
 public class HitSpark : MonoBehaviour
 {

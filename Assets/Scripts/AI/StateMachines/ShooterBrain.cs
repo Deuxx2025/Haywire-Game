@@ -1,12 +1,6 @@
 using UnityEngine;
 
-// Gunner and Flying Gunner share this brain, and EnemyData makes them different:
-//   Gunner:        Shots Per Burst 1, a longer Windup Time (the charge)
-//   Flying Gunner: Shots Per Burst 3, Flies ticked, short Windup Time
-//
-// Approach -> (in range) Charge -> Fire -> Cooldown -> Charge again while in range, else Approach
-// It stands still while attacking. Attack Range in EnemyData is the shooting radius.
-// Needs EnemyShooter on the prefab and "Shoots" ticked in the EnemyData.
+// Gunner and Flying Gunner share this brain
 public class ShooterBrain : EnemyBrain
 {
     public EnemyShooter Shooter { get; private set; }
@@ -25,7 +19,6 @@ public class ShooterBrain : EnemyBrain
         ChangeState(new Approach(this));
     }
 
-    // margin > 1 gives some leeway, so it doesn't flicker between standing and walking at the edge
     public bool InRange(float margin = 1f)
     {
         return DistanceToPlayer() <= Data.attackRange * margin;
@@ -50,7 +43,6 @@ public class ShooterBrain : EnemyBrain
         }
     }
 
-    // Stand still and flash while the shot charges
     class Charge : EnemyState
     {
         private readonly ShooterBrain owner;
@@ -75,7 +67,7 @@ public class ShooterBrain : EnemyBrain
         }
     }
 
-    // Fire Shots Per Burst projectiles, one every Shot Interval seconds
+    // Fire Shots Per Burst projectiles
     class Fire : EnemyState
     {
         private readonly ShooterBrain owner;
@@ -106,7 +98,6 @@ public class ShooterBrain : EnemyBrain
         }
     }
 
-    // Recharge, then shoot again if the player is still in range, otherwise go after them
     class Cooldown : EnemyState
     {
         private readonly ShooterBrain owner;

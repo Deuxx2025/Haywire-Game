@@ -14,11 +14,10 @@ public class Enemy : MonoBehaviour
     public float hp = 1;
     public int damage = 1;
 
-    // Fired just before the enemy is destroyed (EnemyExploder listens to this).
+    // Fired just before the enemy is destroyed
     public event Action<Enemy> Died;
 
     // Fired when an enemy survives its escapeTime (Core Bot).
-    // The enemy-adaptation system can subscribe to this later.
     public static event Action<Enemy> Escaped;
 
     private bool isDead;
@@ -31,7 +30,6 @@ public class Enemy : MonoBehaviour
     private MeowlMovement playerScript;
     private float contactTimer;
 
-    // Centre of the body, not the pivot
     Vector3 BodyCentre()
     {
         return myCollider != null ? myCollider.bounds.center : transform.position;
@@ -79,7 +77,6 @@ public class Enemy : MonoBehaviour
             steering.SetTarget(player);
         }
 
-        // Add-on behaviours: turned on by the flags in EnemyData
         EnemyShooter shooter = GetComponent<EnemyShooter>();
         if (data.shoots)
         {
@@ -102,7 +99,6 @@ public class Enemy : MonoBehaviour
             exploder.enabled = false;
         }
 
-        // Brain (finite state machine): optional, an enemy without one just uses its steering behavior
         EnemyBrain brain = GetComponent<EnemyBrain>();
         if (brain != null)
             brain.Setup(this, data, player);
@@ -145,8 +141,6 @@ public class Enemy : MonoBehaviour
         CheckPlayerContact();
     }
 
-    // Contact is checked by overlapping the two colliders' bounds, so it works even when
-    // Enemy/Player collision is switched off in the Layer Collision Matrix.
     void CheckPlayerContact()
     {
         if (data == null || myCollider == null || playerBody == null || playerScript == null)
@@ -157,26 +151,23 @@ public class Enemy : MonoBehaviour
 
         contactTimer -= Time.deltaTime;
 
-        // Real distance between the two shapes. Works whether or not they physically collide.
+        // Real distance between the two shapes
         ColliderDistance2D gap = myCollider.Distance(playerBody);
         if (!gap.isValid || gap.distance > ContactTolerance)
             return;
 
-        // Trample: running fast enough kills a trampleable enemy and costs no HP
         if (data.canBeTrampled && playerScript.CanTrample)
         {
             TakeDamage(hp);
             return;
         }
 
-        // Hits on the first touch, then once every contactDamageInterval seconds while still touching
         if (contactTimer > 0f)
             return;
 
         playerScript.TakeDamage(damage);
         contactTimer = data.contactDamageInterval;
 
-        // AttackDrone: crashes into the player and is destroyed
         if (data.dieOnPlayerHit)
             Die(false);
     }
@@ -196,8 +187,6 @@ public class Enemy : MonoBehaviour
 
         SpawnDeathEffect();
         Died?.Invoke(this);
-
-        // Destroyed instead of disabled so finished enemies don't pile up in the scene
         Destroy(gameObject);
     }
 
@@ -205,7 +194,6 @@ public class Enemy : MonoBehaviour
     {
         if (data == null || data.deathEffectPrefab == null) return;
 
-        // Centre of the body, not the pivot (which is often at the feet)
         Vector3 position = myCollider != null ? myCollider.bounds.center : transform.position;
 
         GameObject fx = Instantiate(data.deathEffectPrefab, position, Quaternion.identity);
@@ -238,7 +226,7 @@ public class Enemy : MonoBehaviour
 
         if (hp <= 0)
         {
-            Die();          // the kill effect plays instead of the hit effect
+            Die();
             return;
         }
 
@@ -256,7 +244,6 @@ public class Enemy : MonoBehaviour
 
         Vector2 push = direction.normalized;
 
-        // Walkers get a small hop so they don't just grind along the floor
         if (data == null || !data.flies)
             push = (push + Vector2.up * 0.3f).normalized;
 

@@ -36,7 +36,6 @@ public class SteeringAgent : MonoBehaviour
     public float obstacleCheckDistance = 0.6f;
     public float maxObstacleHeight = 2f; // Maximum Height
     public bool canJump = true;
-    [Tooltip("Surfaces flatter than this (a ground normal's Y) are walked up, not jumped over. 0.6 is about 53 degrees.")]
     public float walkableNormalY = 0.6f;
     [Tooltip("Logs what each jump was for, to find out why an enemy jumps.")]
     public bool debugJumps;
@@ -199,7 +198,6 @@ public class SteeringAgent : MonoBehaviour
         return filter;
     }
 
-    // Standing on something? Never counts the enemy's own collider.
     bool IsGrounded()
     {
         int count = Physics2D.BoxCast(
@@ -215,10 +213,6 @@ public class SteeringAgent : MonoBehaviour
         return false;
     }
 
-    // Finds something an enemy would have to JUMP over. Ignores:
-    //  - its own colliders,
-    //  - one-way platforms (it passes through their sides),
-    //  - gentle slopes (it walks up them).
     bool HitsSolid(Vector2 origin, Vector2 size, Vector2 direction, out RaycastHit2D solid)
     {
         int count = Physics2D.BoxCast(
@@ -229,7 +223,7 @@ public class SteeringAgent : MonoBehaviour
         {
             Collider2D other = castHits[i].collider;
 
-            if (other.attachedRigidbody == rb) continue;                  // our own collider
+            if (other.attachedRigidbody == rb) continue;                  
             if (other.usedByEffector) continue;                           // one-way platform
             if (castHits[i].normal.y >= walkableNormalY) continue;        // walkable slope
 
@@ -306,13 +300,10 @@ public class SteeringAgent : MonoBehaviour
         return Mathf.Clamp(steer, -maxForce, maxForce);
     }
 
-    // Arrival, but the goal is a point preferredDistance away from the player (on the enemy's side)
-    // instead of the player itself. It slows down smoothly as it gets there, and backs off if the
-    // player comes too close.
     float ArriveAtRange()
     {
         float offset = target.position.x - transform.position.x;
-        float side = Mathf.Sign(offset);                           // which side of the player we're on
+        float side = Mathf.Sign(offset);                           
         float goalX = target.position.x - side * preferredDistance;
         float toGoal = goalX - transform.position.x;
         float distance = Mathf.Abs(toGoal);
@@ -351,7 +342,7 @@ public class SteeringAgent : MonoBehaviour
         else if (distance < preferredDistance - distanceTolerance)
             desiredVelX = -dir * maxSpeed;          // too close: back away
         else
-            return Brake();                         // in the sweet spot: hold position
+            return Brake();                         // right area: brake
 
         float steer = desiredVelX - rb.linearVelocity.x;
         return Mathf.Clamp(steer, -maxForce, maxForce);
@@ -371,9 +362,7 @@ public class SteeringAgent : MonoBehaviour
 
     float Wander()
     {
-        // Spawned prefabs can't hold references to scene objects,
-        // so with no waypoints assigned it wanders to random points on screen
-        if (wanderNodes == null || wanderNodes.Length == 0)
+       if (wanderNodes == null || wanderNodes.Length == 0)
             return WanderFree();
 
         if (Time.time < freeWanderUntil)
@@ -387,7 +376,7 @@ public class SteeringAgent : MonoBehaviour
 
         float offset = wanderNodes[nodeIndex].position.x - transform.position.x;
 
-        // Reached the node: go to the next one
+        // Reached the node -> go to the next one
         if (Mathf.Abs(offset) <= nodeReachDistance)
         {
             SetTargetNode((nodeIndex + 1) % wanderNodes.Length);
@@ -482,7 +471,6 @@ public class SteeringAgent : MonoBehaviour
 
         float offset = wanderTargetX - transform.position.x;
 
-        // Reached it, or it's out of reach (behind a wall, up on a platform): pause, then pick another
         if (Mathf.Abs(offset) <= nodeReachDistance || Time.time >= wanderGiveUpAt)
         {
             hasWanderTarget = false;
@@ -561,16 +549,14 @@ public class SteeringAgent : MonoBehaviour
 
         float feetY = col.bounds.min.y;
 
-        // Only bother if the target is clearly above us
+        // Only bother if the target is clearly above
         if (target.position.y - feetY < platformJumpTrigger) return;
 
         float dir = Mathf.Sign(target.position.x - transform.position.x);
 
-        // Look for a platform right above us, then a bit ahead in the direction we're heading
         if (FindPlatformAbove(transform.position.x, feetY, out float surfaceY) ||
             FindPlatformAbove(transform.position.x + dir * platformLookAhead, feetY, out surfaceY))
         {
-            // Exactly enough upward speed to reach the platform: v = sqrt(2 * g * h)
             float height = surfaceY - feetY + jumpClearance;
             float gravity = Mathf.Abs(Physics2D.gravity.y) * rb.gravityScale;
             float jumpSpeed = Mathf.Sqrt(2f * gravity * height);
@@ -583,14 +569,12 @@ public class SteeringAgent : MonoBehaviour
         }
     }
 
-    // Looks straight down from just above the target's height to just above our feet.
-    // Returns the highest walkable surface in between (a platform we could land on).
     bool FindPlatformAbove(float x, float feetY, out float surfaceY)
     {
         surfaceY = 0f;
 
         float top = Mathf.Min(feetY + maxJumpHeight, target.position.y + 0.5f);
-        float bottom = feetY + 0.5f;      // ignores the ground we're standing on
+        float bottom = feetY + 0.5f;      // ignores the ground
         if (top <= bottom) return false;
 
         int count = Physics2D.Raycast(
@@ -602,9 +586,9 @@ public class SteeringAgent : MonoBehaviour
         {
             RaycastHit2D hit = rayHits[i];
 
-            if (hit.collider.attachedRigidbody == rb) continue;   // our own collider
+            if (hit.collider.attachedRigidbody == rb) continue;   // own collider
             if (hit.fraction <= 0f) continue;                     // ray started inside it
-            if (hit.normal.y < walkableNormalY) continue;         // a wall or steep side, not a floor
+            if (hit.normal.y < walkableNormalY) continue;         
 
             if (hit.point.y > best)
                 best = hit.point.y;

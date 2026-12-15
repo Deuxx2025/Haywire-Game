@@ -2,20 +2,12 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Audio;
 
-// Plays one-shot sound effects from any script:   SoundManager.Play(clip);
-// Nothing needs to be placed in a scene: it creates itself the first time it's used
-// and stays alive between scenes.
-//
-// Sounds go through the "Sound" group of the GameMixer, so the Sound slider controls them.
-// For that, the GameMixer asset must be inside a Resources folder (e.g. Assets/Audio/Resources/GameMixer).
 public static class SoundManager
 {
-    const string MixerName = "GameMixer";   // name of the Audio Mixer asset in a Resources folder
+    const string MixerName = "GameMixer";   // name of the Audio Mixer asset
     const string SoundGroupName = "Sounds";  // its group for sound effects
     const int Voices = 16;                  // how many sounds can play at the same time
 
-    // The same sound started twice within this many seconds only plays once
-    // (stops 20 enemies dying in the same frame from being 20x as loud)
     const float SameClipCooldown = 0.04f;
 
     static AudioSource[] sources;
@@ -83,7 +75,7 @@ public static class SoundManager
         {
             AudioSource source = root.AddComponent<AudioSource>();
             source.playOnAwake = false;
-            source.spatialBlend = 0f;   // 2D: same volume wherever it happens
+            source.spatialBlend = 0f;
             source.outputAudioMixerGroup = group;
             sources[i] = source;
         }

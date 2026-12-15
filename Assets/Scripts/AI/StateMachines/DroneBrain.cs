@@ -1,7 +1,5 @@
 using UnityEngine;
 
-// AttackDrone: Approach -> Windup -> Lunge -> Recover -> Approach ...
-// Needs the Enemy "Flies" and "Die On Player Hit" boxes ticked in its EnemyData.
 public class DroneBrain : EnemyBrain
 {
     protected override void OnSetup()
@@ -60,7 +58,7 @@ public class DroneBrain : EnemyBrain
         public override void Enter()
         {
             SoundManager.Play(brain.Data.attackSound);
-            brain.Agent.enabled = false;   // steering off, the lunge drives the movement
+            brain.Agent.enabled = false;
             direction = ((Vector2)brain.Player.position - (Vector2)brain.transform.position).normalized;
         }
 
@@ -73,7 +71,6 @@ public class DroneBrain : EnemyBrain
         }
     }
 
-    // Missed: slow down and catch its breath before trying again
     class Recover : EnemyState
     {
         public Recover(EnemyBrain b) : base(b) { }
